@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosito UX Guidelines</title>
+<meta name="description" content="Cosito design system: colors, type, components and placement rules for web and mobile.">
+<link rel="icon" href="assets/cosito-symbol.png">
+<link rel="alternate" type="text/markdown" href="guidelines.md" title="Guidelines for AI assistants">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>
+  .lg-row { display:flex; gap:var(--space-4); padding:var(--space-4); flex-wrap:wrap; }
+  .lg-tile { width:280px; height:150px; border-radius:var(--radius-xl); display:grid; place-items:center; box-shadow:var(--shadow-card); }
+  .lg-tile img { max-width:70%; max-height:56px; }
+  .lg-tile img.sym { max-height:72px; }
+  .lg-light { background:var(--card); }
+  .lg-brand { background:var(--primary); }
+  .lg-cap { font-size:12px; font-weight:500; color:var(--muted-foreground); margin-top:8px; }
+
+  html, body { margin:0; height:100%; }
+  body { background:var(--background); color:var(--foreground); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:300px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:300px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:300px; }
+  .brand { fill:var(--primary); }
+  .deep { fill:var(--primary-deep); }
+  .tint { fill:var(--primary-muted); }
+  .ink { fill:var(--foreground); }
+  .ok { fill:var(--success-bg); }
+  .card { fill:var(--card); }
+  .blk { rx:var(--radius-xl); }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:112px; line-height:.95; font-weight:700; letter-spacing:-.02em; color:var(--foreground); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--muted-foreground); }
+
+*{box-sizing:border-box} body{margin:0;font-family:var(--font-sans);background:var(--background);color:var(--foreground);font-size:14px;line-height:1.55}
+.side{position:fixed;top:0;left:0;bottom:0;width:240px;background:var(--card);border-right:1px solid var(--border);padding:22px 16px;overflow:auto}
+.side img{height:28px;margin:0 0 4px 6px} .side .sub{font-size:12px;color:var(--muted-foreground);margin:0 0 18px 8px}
+.side a{display:block;padding:6px 10px;border-radius:8px;color:var(--foreground);text-decoration:none;font-size:13px} .side a:hover{background:var(--primary-muted);color:var(--primary-deep)}
+.side .h{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground);margin:16px 10px 6px}
+main{margin-left:240px;padding:40px 48px 80px;max-width:1180px}
+.hero{background:var(--primary);color:#fff;border-radius:20px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.hero h1{margin:0 0 8px;font-size:32px} .hero p{margin:0;opacity:.9;max-width:560px} .hero img{height:150px}
+.ai{background:var(--card);border-radius:16px;box-shadow:var(--shadow-card);padding:20px 24px;margin-bottom:36px} .ai code{background:var(--primary-muted);color:var(--primary-deep);padding:2px 6px;border-radius:6px}
+.ai pre{background:var(--foreground);color:#fff;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:13px}
+h2.sec{font-size:26px;margin:56px 0 16px;padding-top:8px} h2.grp{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground);margin:36px 0 12px}
+.prose{background:var(--card);border-radius:16px;box-shadow:var(--shadow-card);padding:8px 32px 24px}
+.prose table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0} .prose th,.prose td{border-bottom:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+.prose code,.md code{background:var(--muted);padding:1px 5px;border-radius:5px;font-size:12.5px} .prose h2{margin-top:32px} .prose a{color:var(--primary)}
+.swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px} .sw{background:var(--card);border-radius:14px;box-shadow:var(--shadow-card);padding:12px}
+.sw .chip{height:56px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);margin-bottom:8px} .sw b{display:block;font-size:13px} .sw code{font-size:11px;color:var(--muted-foreground)} .sw p,.ty p{font-size:12px;color:var(--muted-foreground);margin:4px 0 0}
+.ty{background:var(--card);border-radius:14px;box-shadow:var(--shadow-card);padding:14px 18px;margin-bottom:10px} .ty code{font-size:11px;color:var(--muted-foreground)}
+.comp{background:var(--card);border-radius:16px;box-shadow:var(--shadow-card);margin-bottom:18px;overflow:hidden} .ch{display:flex;gap:12px;align-items:baseline;padding:16px 24px 0} .ch h3{margin:0;font-size:17px} .ch span{font-size:12px;color:var(--muted-foreground)}
+.cp{padding:8px 8px;background:var(--background);margin:12px 16px;border-radius:12px;overflow:auto} .md{padding:0 24px 16px;font-size:13px} .md h1{display:none}
+@media(max-width:860px){.side{position:static;width:auto} main{margin:0;padding:20px} .hero{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<nav class="side"><img src="assets/cosito-wordmark-purple.webp" alt="cosito"><div class="sub">UX Guidelines · web + mobile</div>
+<a href="#start">Start here</a><a href="#guidelines">Guidelines</a><a href="#where">Where actions go</a><a href="#colors">Colors</a><a href="#type">Type</a>
+<div class="h">Components</div><a href="#c-Logo">Logo</a><a href="#c-Button">Button</a><a href="#c-DropdownMenu">DropdownMenu</a><a href="#c-Pill">Pill</a><a href="#c-SaveBar">SaveBar</a><a href="#c-Combobox">Combobox</a><a href="#c-Input">Input</a><a href="#c-Select">Select</a><a href="#c-Switch">Switch</a><a href="#c-Sidebar">Sidebar</a><a href="#c-Tabs">Tabs</a><a href="#c-Card">Card</a><a href="#c-PageHeader">PageHeader</a><a href="#c-PlacementMap">PlacementMap</a><a href="#c-EmptyState">EmptyState</a><a href="#c-Table">Table</a><a href="#c-Dialog">Dialog</a><a href="#c-Tooltip">Tooltip</a><a href="#c-InspectionPointCard">InspectionPointCard</a><a href="#c-MobileButton">MobileButton</a><a href="#c-MobileDock">MobileDock</a><a href="#c-MobileOptionCard">MobileOptionCard</a><a href="#c-MobileSheet">MobileSheet</a><a href="#c-MobileStatusChip">MobileStatusChip</a><a href="#c-MobileTopBar">MobileTopBar</a><a href="#c-Badge">Badge</a><a href="#c-Progress">Progress</a></nav>
+<main>
+<div class="hero" id="start"><div><img src="assets/cosito-wordmark-white.webp" alt="cosito" style="height:40px;margin-bottom:16px"><h1>UX Guidelines</h1><p>One look and one set of rules for every Cosito app: Plant Inspections, Production Formats, Goods Movement and the mobile app. If two screens do the same thing, they look the same and the button is in the same place.</p></div><img src="assets/castor-cosito-compact.webp" alt=""></div>
+<div class="ai"><h3 style="margin-top:0">Using these guidelines with Claude Code</h3>
+<p>Point Claude Code to the machine-readable version: <code><a href="guidelines.md">https://cosito-ai.github.io/ux-guidelines/guidelines.md</a></code>. To make it automatic in a repo, add this to the repo's <code>CLAUDE.md</code>:</p>
+<pre>## Design
+Follow the Cosito UX Guidelines for every UI change: https://cosito-ai.github.io/ux-guidelines/guidelines.md
+Use its tokens (never hardcode colors), its components, and its "Where actions go" rules.
+If a request conflicts with them, say so before building.</pre>
+<p>Or just tell it in a prompt: <i>"Use https://cosito-ai.github.io/ux-guidelines/guidelines.md as the design guide."</i></p></div>
+<h2 class="sec" id="guidelines">Guidelines</h2><div class="prose" id="readme"></div>
+<h2 class="sec" id="colors">Colors</h2><div class="swg"><div class="sw"><div class="chip" style="background:var(--background)"></div><b>background</b><code>hsl(36 33% 97%)</code><p>Page background (#FAF7F2, warm cream) on web and mobile. Never pure white behind a page.</p></div><div class="sw"><div class="chip" style="background:var(--foreground)"></div><b>foreground</b><code>hsl(222 28% 13%)</code><p>Ink. All body text and headings, on background, card and inset.</p></div><div class="sw"><div class="chip" style="background:var(--card)"></div><b>card</b><code>#ffffff</code><p>Cards, tables, popovers, dialogs, mobile top bar and dock. Sits on background.</p></div><div class="sw"><div class="chip" style="background:var(--inset)"></div><b>inset</b><code>hsl(220 14% 98%)</code><p>Resting fill of inputs and selects; hover fill of ghost buttons; quoted/secondary blocks inside a card.</p></div><div class="sw"><div class="chip" style="background:var(--muted)"></div><b>muted</b><code>hsl(220 14% 96%)</code><p>Neutral badge fill, tab list track, secondary button fill.</p></div><div class="sw"><div class="chip" style="background:var(--muted-foreground)"></div><b>muted-foreground</b><code>hsl(220 9% 46%)</code><p>Secondary text: hints, meta lines, table headers, outline-button label. 4.5:1 on background and card.</p></div><div class="sw"><div class="chip" style="background:var(--border)"></div><b>border</b><code>hsl(220 13% 93%)</code><p>Every hairline: card edges, table rows, input borders, dividers. The ONLY border color (no #e3ddd1, #ECE7DD, #EAE6F2).</p></div><div class="sw"><div class="chip" style="background:var(--brand)"></div><b>brand</b><code>{primary}</code><p>The logo purple. Same value as primary (decided 17 Dec 2026): logo grounds, splash, marketing.</p></div><div class="sw"><div class="chip" style="background:var(--primary)"></div><b>primary</b><code>#8647e8</code><p>Cosito purple #8647E8, the logo&#x27;s purple, on web and mobile. Primary button, active nav item, selected state, links, focus ring. White text on it (5.1:1).</p></div><div class="sw"><div class="chip" style="background:var(--primary-deep)"></div><b>primary-deep</b><code>#6b2fc9</code><p>Hover/pressed of primary; text on primary-muted (badges, selected chips). 6.4:1 on primary-muted.</p></div><div class="sw"><div class="chip" style="background:var(--primary-soft)"></div><b>primary-soft</b><code>#d6c4f9</code><p>Hover/focus border of inputs and outline buttons; selected-row outline.</p></div><div class="sw"><div class="chip" style="background:var(--primary-muted)"></div><b>primary-muted</b><code>#f3ebfe</code><p>Tint behind icons (IconSquare), selected rows, primary badges, the current step.</p></div><div class="sw"><div class="chip" style="background:var(--ring)"></div><b>ring</b><code>{primary}</code><p>Focus ring, always 4px at 10–15% opacity (ring-4 ring-primary/15).</p></div><div class="sw"><div class="chip" style="background:var(--success-bg)"></div><b>success-bg</b><code>hsl(152 76% 90%)</code><p>Status: OK / Accepted / Done. Badge and alert fill only.</p></div><div class="sw"><div class="chip" style="background:var(--success-fg)"></div><b>success-fg</b><code>hsl(158 81% 20%)</code><p>Text and icon on success-bg; the OK color in progress bars.</p></div><div class="sw"><div class="chip" style="background:var(--warning-bg)"></div><b>warning-bg</b><code>hsl(48 96% 89%)</code><p>Status: Review / Partial / Pending approval. Badge and alert fill only.</p></div><div class="sw"><div class="chip" style="background:var(--warning-fg)"></div><b>warning-fg</b><code>hsl(28 80% 28%)</code><p>Text and icon on warning-bg.</p></div><div class="sw"><div class="chip" style="background:var(--danger-bg)"></div><b>danger-bg</b><code>hsl(0 93% 94%)</code><p>Status: Attention / Rejected / Out of range; destructive button fill; recording pill.</p></div><div class="sw"><div class="chip" style="background:var(--danger-fg)"></div><b>danger-fg</b><code>hsl(0 70% 36%)</code><p>Text and icon on danger-bg; error messages under fields.</p></div><div class="sw"><div class="chip" style="background:var(--danger-bg-hover)"></div><b>danger-bg-hover</b><code>#fecaca</code><p>Hover of the destructive button only.</p></div><div class="sw"><div class="chip" style="background:var(--info-bg)"></div><b>info-bg</b><code>#e7f0fe</code><p>NEW (from mobile): Status: Note / Info / Measured. Badge and alert fill only.</p></div><div class="sw"><div class="chip" style="background:var(--info-fg)"></div><b>info-fg</b><code>#1d4ed8</code><p>NEW (from mobile): text and icon on info-bg. Darker than mobile&#x27;s #2563EB to keep 4.5:1 on the tint.</p></div><div class="sw"><div class="chip" style="background:var(--overlay)"></div><b>overlay</b><code>rgba(0, 0, 0, 0.4)</code><p>Scrim behind dialogs, sheets and the mobile sidebar drawer.</p></div></div>
+<h2 class="sec" id="type">Type</h2><h3>Web</h3><div class="ty"><div style="font-size:28px;line-height:34px;font-weight:700">Equipment Hierarchy</div><code>display · 28px/34px · 700</code><p>Page title (h1), one per page. 24px below md breakpoint.</p></div><div class="ty"><div style="font-size:18px;line-height:26px;font-weight:600">Inspection route</div><code>title · 18px/26px · 600</code><p>Section and card titles, dialog titles.</p></div><div class="ty"><div style="font-size:15px;line-height:22px;font-weight:600">Compressor C-12</div><code>subtitle · 15px/22px · 600</code><p>Row titles, sidebar workspace name, list item names.</p></div><div class="ty"><div style="font-size:14px;line-height:20px;font-weight:400">Record the vibration on the motor bearing.</div><code>body · 14px/20px · 400</code><p>Default text, inputs, buttons, table cells.</p></div><div class="ty"><div style="font-size:13px;line-height:18px;font-weight:400">Last inspected 2 days ago</div><code>body-sm · 13px/18px · 400</code><p>Dense tables, helper text, dropdown items. Replaces 12.5px and 13.5px.</p></div><div class="ty"><div style="font-size:12px;line-height:16px;font-weight:500">ACME Corp · Ciudad Juárez Plant</div><code>caption · 12px/16px · 500</code><p>Meta lines, breadcrumbs, timestamps, small buttons. Replaces 11.5px.</p></div><div class="ty"><div style="font-size:11px;line-height:16px;font-weight:600">SETUP</div><code>overline · 11px/16px · 600</code><p>UPPERCASE section labels (sidebar groups, table headers, form groups).</p></div><div class="ty"><div style="font-size:10px;line-height:14px;font-weight:600">ACCEPTED</div><code>badge · 10px/14px · 600</code><p>UPPERCASE text inside Badge only. Nothing else goes below 11px.</p></div><h3>Mobile</h3><div class="ty"><div style="font-size:24px;line-height:29px;font-weight:700">Start inspection</div><code>m-title · 24px/29px · 700</code><p>Screen title on start/summary screens.</p></div><div class="ty"><div style="font-size:26px;line-height:30px;font-weight:700">Bearing temperature</div><code>m-hero · 26px/30px · 700</code><p>The one inspection point on screen (one-at-a-time mode).</p></div><div class="ty"><div style="font-size:44px;line-height:44px;font-weight:700">72.4</div><code>m-value · 44px/44px · 700</code><p>A measured number being captured. Tabular numerals.</p></div><div class="ty"><div style="font-size:16px;line-height:22px;font-weight:700">Compressor C-12</div><code>m-header · 16px/22px · 700</code><p>Equipment name in the top bar.</p></div><div class="ty"><div style="font-size:15px;line-height:22px;font-weight:500">Check oil level</div><code>m-body · 15px/22px · 500</code><p>Inspection point names, list rows, button labels. Mobile minimum for anything tappable.</p></div><div class="ty"><div style="font-size:13px;line-height:18px;font-weight:400">Motor · 3 of 21</div><code>m-meta · 13px/18px · 400</code><p>Hints and sub-lines. Replaces 12.5px.</p></div><div class="ty"><div style="font-size:12px;line-height:16px;font-weight:500">OK</div><code>m-chip · 12px/16px · 500</code><p>Chips and status pills. Replaces 11.5px.</p></div>
+<h2 class="sec" id="components">Components</h2><h2 class="grp" id="g-brand">Brand</h2><section class="comp" id="c-Logo"><div class="ch"><h3>Logo</h3><span>Symbol · purple wordmark · white wordmark</span></div><div class="cp">
+<div class="lg-row">
+  <div><div class="lg-tile lg-light"><img class="sym" src="assets/cosito-symbol.png" alt="Cosito symbol"></div><div class="lg-cap">Symbol · on white or cream</div></div>
+  <div><div class="lg-tile lg-light"><img src="assets/cosito-wordmark-purple.webp" alt="Cosito wordmark, purple"></div><div class="lg-cap">Wordmark purple · on white or cream</div></div>
+  <div><div class="lg-tile lg-brand"><img src="assets/cosito-wordmark-white.webp" alt="Cosito wordmark, white"></div><div class="lg-cap">Wordmark white · only on purple or dark</div></div>
+</div>
+</div><div class="md" data-md="# Logo
+The three logo files and the ground each one goes on. The white wordmark is invisible on white: it only goes on `primary` (#8647E8), `primary-deep` or a dark photo. Symbol for icons and the sidebar; wordmark for login, PDFs and documents. Never recolor, stretch or add a tagline (the old &quot;AI-Powered Sensors&quot; line is retired).
+"></div></section><h2 class="grp" id="g-actions">Actions</h2><section class="comp" id="c-Button"><div class="ch"><h3>Button</h3><span>primary · outline · secondary · ghost · destructive · link</span></div><div class="cp">
+<div class="ck-stage">
+<div class="ck-cap">Variants · default size 40px</div>
+<button class="ck-btn ck-btn-primary"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New route</button>
+<button class="ck-btn ck-btn-outline"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Export</button>
+<button class="ck-btn ck-btn-secondary">Duplicate</button>
+<button class="ck-btn ck-btn-ghost">Cancel</button>
+<button class="ck-btn ck-btn-destructive"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Delete</button>
+<button class="ck-btn ck-btn-link">View history</button>
+<div class="ck-cap">Sizes · sm 36 · default 40 · lg 48 · icon 40 · disabled</div>
+<button class="ck-btn ck-btn-primary ck-btn-sm">Save</button>
+<button class="ck-btn ck-btn-primary">Save</button>
+<button class="ck-btn ck-btn-primary ck-btn-lg">Save</button>
+<button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="More"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+<button class="ck-btn ck-btn-primary" disabled>Save</button>
+</div>
+</div><div class="md" data-md="# Button
+The one clickable action on web: `&lt;Button&gt;` from `@/components/ui/button`, never a hand-styled `&lt;button className=&quot;bg-… rounded-…&quot;&gt;`.
+
+| Variant | Use for | Rule |
+|---|---|---|
+| `default` (primary) | The action the page exists for: Save, New route, Start | **One per view.** |
+| `outline` | Second actions next to the primary: Export, Edit | Default choice when unsure. |
+| `secondary` | Neutral actions inside cards | |
+| `ghost` | Cancel, icon buttons in table rows, toolbar icons | |
+| `destructive` | Delete, Discard, Remove | Soft red fill (`danger-bg`), never solid red. Always behind a ConfirmDialog. |
+| `link` | Inline &quot;View history&quot; inside text | |
+
+Sizes: `sm` 36px (filters, toolbars), `default` 40px, `lg` 48px (auth, single-action screens), `icon` 40×40 (needs `aria-label`).
+
+- Labels: verb first, sentence case, 1–3 words (&quot;New route&quot;, not &quot;Create New Route&quot; or &quot;OK&quot;).
+- Icons: lucide-react at 16px, left of the label. No emoji.
+- Order in a row: Cancel/secondary on the left, primary on the right.
+- Loading: keep the width, swap the icon for `&lt;Spinner&gt;`, disable.
+"></div></section><section class="comp" id="c-DropdownMenu"><div class="ch"><h3>DropdownMenu</h3><span>Actions, not values · ⋯ button → menu</span></div><div class="cp">
+<div class="ck-stage" style="align-items:flex-start">
+<button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="Row actions"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+<div class="ck-menu">
+<div class="ck-item"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit route</div>
+<div class="ck-item is-hl"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Duplicate</div>
+<div class="ck-item"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Export PDF</div>
+<div class="ck-sep"></div>
+<div class="ck-item is-danger"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Delete</div>
+</div>
+</div>
+</div><div class="md" data-md="# DropdownMenu
+A list of ACTIONS behind a button, never a list of values (`@/components/ui/dropdown-menu`).
+
+- Trigger: an `outline` or `ghost` icon button with ⋯ (`MoreHorizontal`/`MoreVertical`), `aria-label` &quot;Actions&quot;.
+- Items: lucide icon 16px + verb (&quot;Edit route&quot;). Destructive items go last, after a separator, in `danger-fg`, and open a ConfirmDialog.
+- Max ~7 items. If you need a value picker, that is a Select.
+"></div></section><section class="comp" id="c-Pill"><div class="ch"><h3>Pill</h3><span></span></div><div class="cp">
+<div class="ck-stage">
+<div class="ck-cap">Filter pills · one row above a list</div>
+<button class="ck-pill ck-pill-on">All <span class="ck-n">21</span></button>
+<button class="ck-pill">Attention <span class="ck-n">3</span></button>
+<button class="ck-pill">Pending <span class="ck-n">12</span></button>
+<button class="ck-pill">Done <span class="ck-n">6</span></button>
+<button class="ck-pill"><svg class="ck-ic" width="14" height="14" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5Z"/></svg>More filters</button>
+</div>
+</div><div class="md" data-md="# Pill
+Rounded 32px chips for filters and quick toggles above a list (`@/components/ui/pill`). Selected = `primary` variant; others `outline`. Show the count inside. A row of Pills replaces a dropdown when there are ≤5 options that people switch between often. Not for actions that change data: use Button.
+"></div></section><section class="comp" id="c-SaveBar"><div class="ch"><h3>SaveBar</h3><span>Every page that edits: top-right, sticky</span></div><div class="cp">
+<div class="ck-stage" style="flex-direction:column;align-items:stretch;gap:20px">
+<div class="ck-cap">Nothing changed · Save disabled, no Discard</div>
+<div class="ck-savebar"><span class="ck-sticky-note">Sticky</span>
+  <div style="flex:1"><div class="ck-crumb">Routes</div><h2>Compressor round</h2></div>
+  <div class="ck-savebar-actions">
+  <span class="ck-status">All changes saved</span>
+  <button class="ck-btn ck-btn-primary" disabled>Save</button></div>
+</div>
+<div class="ck-cap">With edits</div>
+<div class="ck-savebar">
+  <div style="flex:1"><div class="ck-crumb">Routes</div><h2>Compressor round</h2></div>
+  <div class="ck-savebar-actions">
+  <span class="ck-status dirty">3 unsaved</span>
+  <button class="ck-btn ck-btn-outline">Discard changes</button>
+  <button class="ck-btn ck-btn-primary">Save</button></div>
+</div>
+<div class="ck-cap">A record that is filled and sent</div>
+<div class="ck-savebar">
+  <div style="flex:1"><div class="ck-crumb">PO 4512</div><h2>Receiving</h2></div>
+  <div class="ck-savebar-actions">
+  <span class="ck-status dirty">Draft</span>
+  <button class="ck-btn ck-btn-outline">Save draft</button>
+  <button class="ck-btn ck-btn-primary">Submit</button></div>
+</div>
+</div>
+</div><div class="md" data-md="# SaveBar
+Where Save lives on every web page that edits something: the page header, top-right, sticky while scrolling (`inspections-v2/SaveBar.tsx` `SaveControls`, `settings/SettingsSaveBar.tsx`).
+
+Order, left to right: status text (&quot;All changes saved&quot; / &quot;3 unsaved changes&quot; / &quot;Draft&quot;) → **Discard changes** (outline, only when there are edits) → **Save** (primary, disabled when nothing changed). For records: **Save draft** (outline) → **Submit** (primary).
+
+- One per page. Never a second Save at the bottom or a second bar that appears on scroll.
+- Labels never change per screen: &quot;Save&quot;, not &quot;Save hierarchy (3)&quot; — the count goes in the status text.
+- Leaving with unsaved changes asks &quot;Discard 3 unsaved changes?&quot;.
+- Page actions that are not saving (Export, Duplicate, Delete) go in a ⋯ menu to the left of the status.
+See the &quot;Where actions go&quot; section for drawers, dialogs, wizards and mobile.
+"></div></section><h2 class="grp" id="g-forms">Forms</h2><section class="comp" id="c-Combobox"><div class="ch"><h3>Combobox</h3><span>Searchable select: more than ~8 options</span></div><div class="cp">
+<div class="ck-stage" style="align-items:flex-start">
+<div class="ck-field"><span class="ck-label">Equipment</span>
+<button class="ck-input ck-select is-open"><span>Compressor C-12</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="ck-menu" style="margin-top:4px">
+<div class="ck-menu-search"><svg class="ck-ic" width="14" height="14" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search equipment…</span></div>
+<div class="ck-menu-label">Compressor room</div>
+<div class="ck-item is-sel">Compressor C-12<span class="ck-tick"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+<div class="ck-item">Compressor C-14</div>
+<div class="ck-menu-label">Boiler house</div>
+<div class="ck-item is-hl">Boiler B-2</div>
+</div></div>
+</div>
+</div><div class="md" data-md="# Combobox
+A searchable Select for long lists (equipment, users, timezones, master data). It is `CositoSelect` with `searchable`; use `&lt;Combobox&gt;` when values are not strings (ids). Group options with a section label (area, plant) when the list has a natural grouping.
+"></div></section><section class="comp" id="c-Input"><div class="ch"><h3>Input</h3><span>44px · inset fill · label above</span></div><div class="cp">
+<div class="ck-stage" style="align-items:flex-start">
+<label class="ck-field"><span class="ck-label">Route name</span><input class="ck-input" placeholder="e.g. Weekly compressor round"><span class="ck-help">Shown to technicians on mobile.</span></label>
+<label class="ck-field"><span class="ck-label">Equipment tag</span><input class="ck-input is-focus" value="C-12"><span class="ck-help">Focused</span></label>
+<label class="ck-field"><span class="ck-label">Max temperature (°C)</span><input class="ck-input is-invalid" value="abc"><span class="ck-err">Enter a number.</span></label>
+<label class="ck-field" style="width:580px"><span class="ck-label">Instructions</span><textarea class="ck-input" placeholder="What should the technician check?"></textarea></label>
+</div>
+</div><div class="md" data-md="# Input
+Text and number entry, 44px, `inset` fill that turns white on focus with a 4px soft purple ring (`@/components/ui/input`).
+
+- Label always above (13px, 500), never placeholder-as-label.
+- Helper text below in `muted-foreground`; error text below in `danger-fg`, and the field gets `aria-invalid`.
+- Numbers a person measured use `type=&quot;number&quot;` + `.no-spinner` (no arrows a thumb can nudge).
+- Textarea uses the same class, min 88px tall.
+- Same height as the Select next to it (both 44px, `md`).
+"></div></section><section class="comp" id="c-Select"><div class="ch"><h3>Select</h3><span>CositoSelect · the one dropdown for picking a value</span></div><div class="cp">
+<div class="ck-stage" style="align-items:flex-start">
+<div class="ck-field"><span class="ck-label">Area</span><button class="ck-input ck-select"><span>Compressor room</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
+<div class="ck-field"><span class="ck-label">Frequency</span><button class="ck-input ck-select"><span class="ck-placeholder">Select…</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
+<div class="ck-field"><span class="ck-label">Unit</span>
+<button class="ck-input ck-select is-open"><span>°C</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="ck-menu" style="margin-top:4px">
+<div class="ck-item is-sel">°C<span class="ck-tick"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+<div class="ck-item is-hl">°F</div>
+<div class="ck-item">K</div>
+</div></div>
+<div class="ck-col"><span class="ck-label">Filter sizes</span>
+<button class="ck-input ck-select ck-select-sm" style="width:180px"><span>Last 30 days</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<button class="ck-input ck-select ck-select-xs" style="width:140px"><span>Any status</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
+</div>
+</div><div class="md" data-md="# Select (dropdown)
+Pick ONE value from a list: `&lt;CositoSelect&gt;` from `@/components/ui/select`. **The only dropdown for values.** Never a native `&lt;select&gt;`, never a hand-made popover.
+
+Sizes match the control beside it: `md` 44px (forms, default), `sm` 36px (filter bars), `xs` 32px (inside table rows). `row` (40px) is only for the Goods Movement template editor.
+
+Tones: use `default`. `paper`, `violet` and `blue` exist only for legacy editors and must not be used in new screens (they hard-code #e3ddd1, #e0d4fb, #cfe8f7).
+
+- Placeholder &quot;Select…&quot; when empty.
+- More than ~8 options → `searchable` (see Combobox).
+- ≤5 options people toggle often → Pills or Tabs instead.
+- On mobile → Bottom sheet (MobileSheet), not a popover.
+"></div></section><section class="comp" id="c-Switch"><div class="ch"><h3>Switch</h3><span></span></div><div class="cp">
+<div class="ck-stage">
+<div class="ck-cap">Switch · applies immediately</div>
+<span class="ck-checkrow"><button class="ck-switch on" role="switch" aria-checked="true"><i></i></button>Photo required</span>
+<span class="ck-checkrow"><button class="ck-switch" role="switch" aria-checked="false"><i></i></button>Notify supervisor</span>
+<div class="ck-cap">Checkbox · part of a form that is saved</div>
+<span class="ck-checkrow"><span class="ck-check on"><svg class="ck-ic" width="12" height="12" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Motor</span>
+<span class="ck-checkrow"><span class="ck-check"></span>Gearbox</span>
+</div>
+</div><div class="md" data-md="# Switch &amp; Checkbox
+**Switch** = a setting that takes effect immediately (Photo required, Notify supervisor). **Checkbox** = choices inside a form that is saved with a button, or multi-select in a list. Label to the right, 14px. Never use a Switch for &quot;I agree&quot;.
+"></div></section><h2 class="grp" id="g-navigation">Navigation</h2><section class="comp" id="c-Sidebar"><div class="ch"><h3>Sidebar</h3><span></span></div><div class="cp">
+<div style="display:flex">
+<nav class="ck-side">
+<div class="ck-brand"><img src="assets/cosito-symbol.png" alt=""><div><b>ACME Corp</b><span>Ciudad Juárez Plant</span></div></div>
+<a class="ck-nav on"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+<a class="ck-nav"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Inspection routes</a>
+<a class="ck-nav"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Reports</a>
+<a class="ck-nav"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>Work orders</a>
+<div class="ck-navgroup">Setup</div>
+<a class="ck-nav"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v6a2 2 0 0 0 2 2h7"/></svg>Equipment hierarchy</a>
+</nav></div>
+</div><div class="md" data-md="# Sidebar
+Web navigation (`components/layout/Sidebar.tsx`): 240px white column, Cosito symbol (`cosito-symbol.png`, 32px) + workspace and plant, nav items 40px with lucide icon, active item = `primary-muted` fill + `primary-deep` text. Groups (&quot;SETUP&quot;) as 10px uppercase labels. Collapses to an icon rail; on phones it is a drawer over the `overlay` scrim. Every web app (Plant Inspections, Production Formats, Goods Movement) uses this same sidebar.
+"></div></section><section class="comp" id="c-Tabs"><div class="ch"><h3>Tabs</h3><span></span></div><div class="cp">
+<div class="ck-stage">
+<div class="ck-tabs"><button class="ck-tab on">Overview</button><button class="ck-tab">History</button><button class="ck-tab">Work orders</button></div>
+</div>
+</div><div class="md" data-md="# Tabs
+Switch between views of the SAME object (Overview / History / Work orders): segmented control on a `muted` track, 36px. Max 5 tabs. Not for navigation between pages (that is the Sidebar) and not for filtering a list (that is Pills).
+"></div></section><h2 class="grp" id="g-layout">Layout</h2><section class="comp" id="c-Card"><div class="ch"><h3>Card</h3><span></span></div><div class="cp">
+<div class="ck-stage" style="align-items:stretch">
+<div class="ck-card" style="width:300px"><div style="display:flex;gap:12px;align-items:center"><span class="ck-iconsq"><svg class="ck-ic" width="14" height="14" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><h3 class="ck-card-title">Weekly compressor round</h3></div><p class="ck-card-desc">21 inspection points · 3 equipment</p><div style="margin-top:16px;display:flex;gap:6px"><span class="ck-badge ck-tone-accept">Active</span></div></div>
+<div class="ck-card ck-card-hover" style="width:300px;box-shadow:var(--shadow-card-hover)"><h3 class="ck-card-title">Hover state</h3><p class="ck-card-desc">A clickable card lifts with a faint purple shadow. No border, no left stripe.</p></div>
+</div>
+</div><div class="md" data-md="# Card
+White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no border**, padding 24px (16px when dense). Clickable cards lift to `shadow-card-hover`. Title 18px/600; description 13px muted. An `IconSquare` (28px, primary-muted) may lead the title. Never: colored left stripes, gradients, nested cards.
+"></div></section><section class="comp" id="c-PageHeader"><div class="ch"><h3>PageHeader</h3><span></span></div><div class="cp">
+<div class="ck-page">
+<div class="ck-crumb">ACME Corp <span>›</span> Ciudad Juárez Plant</div>
+<div class="ck-ph"><div><h1 class="ck-h1">Inspection routes</h1><p class="ck-lead">Routes your technicians walk, in order.</p></div>
+<div class="ck-actions"><button class="ck-btn ck-btn-outline"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Export</button><button class="ck-btn ck-btn-primary"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New route</button></div></div>
+</div>
+</div><div class="md" data-md="# PageHeader
+Every web page starts the same: breadcrumb (12px muted, `Org › Plant`), H1 28px/700 (24px on small screens), one muted lead line, and actions on the right (outline first, primary last). Page padding 24px top, 32px sides. One H1 per page.
+"></div></section><section class="comp" id="c-PlacementMap"><div class="ch"><h3>PlacementMap</h3><span>Where Save / Submit / Finish go, web and mobile</span></div><div class="cp">
+<div class="ck-cap" style="padding:16px 16px 0">Web</div>
+<div class="pm">
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
+    <div class="pm-line" style="left:44px;top:14px;width:70px;height:9px;background:var(--foreground)"></div>
+    <div class="pm-out" style="left:140px;top:12px;width:34px"></div><div class="pm-btn pm-ring" style="left:180px;top:12px;width:30px"></div>
+    <div class="pm-line" style="left:44px;top:44px;width:160px"></div><div class="pm-line" style="left:44px;top:58px;width:140px"></div><div class="pm-line" style="left:44px;top:72px;width:150px"></div><div class="pm-line" style="left:44px;top:86px;width:120px"></div>
+  </div><div class="pm-t">Page that edits</div><div class="pm-s">SaveBar top-right, sticky: Discard · Save. Records: Save draft · Submit.</div></div>
+
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
+    <div class="pm-line" style="left:44px;top:14px;width:60px;height:9px;background:var(--foreground)"></div>
+    <div class="pm-line" style="left:44px;top:44px;width:70px"></div><div class="pm-line" style="left:44px;top:58px;width:60px"></div>
+    <div class="pm-drawer"><div class="pm-out" style="left:22px;top:10px;width:30px"></div><div class="pm-btn pm-ring" style="left:58px;top:10px;width:30px"></div>
+    <div class="pm-line" style="left:10px;top:40px;width:76px"></div><div class="pm-line" style="left:10px;top:54px;width:60px"></div></div>
+  </div><div class="pm-t">Side drawer that edits</div><div class="pm-s">Same corner as the page: drawer header, top-right.</div></div>
+
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div><div class="pm-scrim"></div>
+    <div class="pm-dlg" style="left:60px;top:30px;width:120px;height:86px">
+      <div class="pm-line" style="left:12px;top:12px;width:70px;height:8px;background:var(--foreground)"></div><div class="pm-line" style="left:12px;top:28px;width:96px"></div>
+      <div class="pm-out" style="left:44px;top:62px;width:30px"></div><div class="pm-btn pm-ring" style="left:80px;top:62px;width:30px"></div></div>
+  </div><div class="pm-t">Dialog (a question)</div><div class="pm-s">Footer bottom-right: Cancel · the verb ("Delete route").</div></div>
+
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
+    <div class="pm-line" style="left:44px;top:14px;width:60px;height:9px;background:var(--foreground)"></div>
+    <div class="pm-line" style="left:160px;top:16px;width:50px;height:6px;background:var(--success-bg)"></div>
+    <div class="pm-line" style="left:44px;top:44px;width:160px"></div><div class="pm-line" style="left:44px;top:58px;width:120px"></div>
+    <div class="pm-out" style="left:44px;top:126px;width:30px"></div><div class="pm-btn pm-ring" style="left:180px;top:126px;width:30px"></div>
+  </div><div class="pm-t">Wizard</div><div class="pm-s">Back left · Next right at the end of the step. Auto-saved badge top-right, no Save button.</div></div>
+</div>
+<div class="ck-cap" style="padding:0 16px">Mobile</div>
+<div class="pm">
+  <div class="pm-f"><div class="pm-ph" style="background:var(--overlay)"><div style="position:absolute;left:0;right:0;bottom:0;top:46px;background:var(--card);border-radius:12px 12px 0 0">
+    <div class="pm-line" style="left:8px;top:10px;width:20px"></div><div class="pm-btn pm-ring" style="left:58px;top:7px;width:26px"></div>
+    <div class="pm-line" style="left:8px;top:34px;width:74px"></div><div class="pm-line" style="left:8px;top:48px;width:60px"></div></div>
+  </div><div class="pm-t">Edit sheet</div><div class="pm-s">Cancel left · Save top-right, like web.</div></div>
+
+  <div class="pm-f"><div class="pm-ph"><div class="pm-bar"></div>
+    <div class="pm-line" style="left:8px;top:10px;width:10px"></div><div class="pm-line" style="left:24px;top:10px;width:22px;background:var(--danger-bg)"></div><div class="pm-btn pm-ring" style="left:56px;top:7px;width:28px"></div>
+    <div class="pm-line" style="left:8px;top:40px;width:76px;height:18px;background:var(--inset)"></div><div class="pm-line" style="left:8px;top:64px;width:76px;height:18px;background:var(--inset)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:40px;border-top:1px solid var(--border)"><div class="pm-dot" style="left:37px;top:10px"></div></div>
+  </div><div class="pm-t">Capturing</div><div class="pm-s">Finish top-right. Dock = capture only.</div></div>
+
+  <div class="pm-f"><div class="pm-ph"><div class="pm-bar"></div>
+    <div class="pm-line" style="left:8px;top:38px;width:76px"></div><div class="pm-line" style="left:8px;top:52px;width:60px"></div><div class="pm-line" style="left:8px;top:66px;width:70px"></div>
+    <div class="pm-out" style="left:8px;top:122px;width:76px;height:14px"></div><div class="pm-btn pm-ring" style="left:8px;top:142px;width:76px;height:16px"></div>
+  </div><div class="pm-t">Review · send</div><div class="pm-s">One full-width primary at the bottom: Send inspection / Submit.</div></div>
+</div>
+</div><div class="md" data-md="# PlacementMap
+Where the commit action goes on each kind of screen. Anything that edits saves **top-right** (page SaveBar, drawer header, mobile sheet header, mobile Finish). A dialog that asks a question answers **bottom-right**. A phone **sends** with one full-width button at the bottom of the review screen. Full rules, labels and the list of screens to fix: the &quot;Where actions go&quot; section.
+"></div></section><h2 class="grp" id="g-data">Data</h2><section class="comp" id="c-EmptyState"><div class="ch"><h3>EmptyState</h3><span></span></div><div class="cp">
+<div class="ck-stage" style="flex-direction:column"><div class="ck-cap">Everyday empty list</div><div class="ck-empty">
+<span class="ck-iconsq"><svg class="ck-ic" width="22" height="22" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg></span><h4>No work orders yet</h4>
+<p>Work orders appear here when an inspection finds something out of range.</p>
+<button class="ck-btn ck-btn-primary"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create work order</button>
+</div>
+<div class="ck-cap">First run · with Castor Cosito</div><div class="ck-empty"><img src="assets/castor-cosito-compact.webp" alt="" style="height:150px;width:auto"><h4>Start your first inspection</h4>
+<p>Pick a route on your phone and talk while you walk. Cosito fills in every point for you.</p>
+<button class="ck-btn ck-btn-primary">Choose a route</button></div>
+</div>
+</div><div class="md" data-md="# EmptyState
+When a list has nothing yet: centred inside a card, 48px IconSquare, 15px/600 title saying what is missing (&quot;No work orders yet&quot;), one 13px sentence saying when it will appear, and at most one primary Button.
+
+**First-run variant:** when the user has never done this (no routes, no inspections yet), replace the IconSquare with Castor Cosito (`castor-cosito-compact.webp`, 120–160px tall) and make the title an invitation (&quot;Start your first inspection&quot;). Use it once per product area, not for filtered lists that happen to be empty.
+"></div></section><section class="comp" id="c-Table"><div class="ch"><h3>Table</h3><span></span></div><div class="cp">
+<div class="ck-stage">
+<table class="ck-table">
+<thead><tr><th>Inspection point</th><th>Component</th><th>Status</th><th class="ck-num">Value</th><th></th></tr></thead>
+<tbody>
+<tr><td><div class="ck-strong">Bearing temperature</div><div class="ck-sub">Measurement · °C</div></td><td>Motor</td><td><span class="ck-badge ck-tone-reject">Attention</span></td><td class="ck-num">92.4</td><td style="width:48px"><button class="ck-btn ck-btn-ghost ck-btn-icon" aria-label="Actions"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+<tr><td><div class="ck-strong">Oil level</div><div class="ck-sub">Condition</div></td><td>Gearbox</td><td><span class="ck-badge ck-tone-accept">OK</span></td><td class="ck-num">—</td><td><button class="ck-btn ck-btn-ghost ck-btn-icon" aria-label="Actions"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+<tr><td><div class="ck-strong">Belt tension</div><div class="ck-sub">Observation</div></td><td>Drive</td><td><span class="ck-badge">Pending</span></td><td class="ck-num">—</td><td><button class="ck-btn ck-btn-ghost ck-btn-icon" aria-label="Actions"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td></tr>
+</tbody></table>
+</div>
+</div><div class="md" data-md="# Table
+Lists of records on web: white card (`rounded-xl`, `shadow-card`), header row on `inset` with 11px uppercase labels, rows 13px with 12×16 padding and a `border` hairline. Row hover = `inset`. Numbers right-aligned, tabular. Status column = Badge. Row actions = a ghost ⋯ icon button → DropdownMenu at the far right. Name column carries a 12px muted sub-line. No zebra stripes, no vertical lines.
+"></div></section><h2 class="grp" id="g-overlays">Overlays</h2><section class="comp" id="c-Dialog"><div class="ch"><h3>Dialog</h3><span>ConfirmDialog · max 420px</span></div><div class="cp">
+<div class="ck-scrim">
+<div class="ck-dialog">
+<span class="ck-dialog-x"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+<div class="ck-dialog-head"><span class="ck-dialog-ic" style="background:var(--danger-bg);color:var(--danger-fg)"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+<div><h3>Delete this route?</h3><p>Technicians will stop seeing it on mobile. Past inspections are kept.</p></div></div>
+<div class="ck-dialog-note">Weekly compressor round · 21 points</div>
+<div class="ck-dialog-foot"><button class="ck-btn ck-btn-outline">Cancel</button><button class="ck-btn ck-btn-destructive">Delete route</button></div>
+</div></div>
+</div><div class="md" data-md="# Dialog
+Modal for a decision or a short form (`@/components/ui/dialog`, `confirm-dialog`). Max 420px (`max-w-md`) for confirms, 560px for forms; `rounded-2xl`, scrim `overlay`.
+
+- Confirm: tone icon in a 40px tinted square, title as a question (&quot;Delete this route?&quot;), one sentence of consequence, optional `inset` note naming the object.
+- Footer right-aligned: Cancel (`outline`) then the action, labelled with the verb (&quot;Delete route&quot;, never &quot;OK&quot;/&quot;Yes&quot;).
+- Long forms are pages, not dialogs. On mobile use a bottom sheet.
+"></div></section><section class="comp" id="c-Tooltip"><div class="ch"><h3>Tooltip</h3><span></span></div><div class="cp">
+<div class="ck-stage"><button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="Settings"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><span class="ck-tip">Route settings</span></div>
+</div><div class="md" data-md="# Tooltip
+Ink background, white 12px text, `radius-md`. Only to name an icon-only button or explain a truncated value. Never holds information you can&#x27;t get otherwise (touch devices don&#x27;t hover).
+"></div></section><h2 class="grp" id="g-mobile">Mobile</h2><section class="comp" id="c-InspectionPointCard"><div class="ch"><h3>InspectionPointCard</h3><span>Checklist row · current point outlined</span></div><div class="cp">
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<div class="m-pc now"><div class="m-pc-h"><span class="m-tag m-tag-m">M</span><span class="m-tag m-tag-c">Motor</span><span class="m-st m-st-pend">Pending</span></div>
+<div class="m-pc-n">Bearing temperature</div><div class="m-pc-hint">Normal 40–85 °C</div><div class="m-pc-v">— °C</div></div>
+<div class="m-pc"><div class="m-pc-h"><span class="m-tag m-tag-c">Gearbox</span><span class="m-st m-st-ok">OK</span></div>
+<div class="m-pc-n">Oil level</div><div class="m-seg"><button class="sel">Normal</button><button>Low</button><button>Empty</button></div></div>
+</div></div></div>
+</div><div class="md" data-md="# InspectionPointCard
+One inspection point in the mobile checklist: white card, `radius-lg`, 12px padding. Header: type tag (M measurement / C condition / O observation) + component tag + status chip at the right. Name 15px/500, hint 13px muted, captured value 16px/700 tabular. The point being captured now gets a primary outline. Condition options are 36px segmented buttons; the chosen one turns ink (or danger for a bad condition).
+"></div></section><section class="comp" id="c-MobileButton"><div class="ch"><h3>MobileButton</h3><span>52px · full width · radius-lg</span></div><div class="cp">
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<button class="m-btn m-btn-pri"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5"/></svg>Start inspection</button>
+<button class="m-btn m-btn-sec">Choose another route</button>
+<button class="m-btn m-btn-danger">Discard recording</button>
+<button class="m-btn m-btn-pri" disabled>Finish</button>
+</div></div></div>
+</div><div class="md" data-md="# MobileButton
+Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the action that sends (Send inspection, Submit): one per screen, pinned at the bottom of the review screen, in reach of the thumb. Saving an edit is not a MobileButton: it is the top-right Save of the sheet, `secondary` (white + border) for the alternative, soft `danger` for discard. Same purple as web: `primary`, #8647E8.
+"></div></section><section class="comp" id="c-MobileDock"><div class="ch"><h3>MobileDock</h3><span>Bottom capture dock · 68px shutter</span></div><div class="cp">
+<div class="ck-stage"><div class="m-phone"><div class="m-dock m-pad">
+<div class="m-ctrl"><span class="m-side"><svg class="ck-ic" width="24" height="24" style="width:24px;height:24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Photo</span><button class="m-shutter" aria-label="Record"><svg class="ck-ic" width="28" height="28" style="width:28px;height:28px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5"/></svg></button><span class="m-side"><svg class="ck-ic" width="24" height="24" style="width:24px;height:24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v6h6"/></svg>Note</span></div>
+</div></div></div>
+</div><div class="md" data-md="# MobileDock
+Bottom capture bar during an inspection: white, top hairline, `shadow-dock`, respects the safe area. Center: 68px round primary shutter (record/capture) with a 5px primary-muted halo. Sides: icon + 12px label (Photo, Note). Nothing else lives here.
+"></div></section><section class="comp" id="c-MobileOptionCard"><div class="ch"><h3>MobileOptionCard</h3><span>Pick one from a list (replaces dropdowns on mobile)</span></div><div class="cp">
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<button class="m-opt on"><span class="m-oi"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span><div class="m-ot">Weekly compressor round</div><div class="m-os">21 points · ~25 min</div></span><span class="m-radio"></span></button>
+<button class="m-opt"><span class="m-oi"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span><div class="m-ot">Boiler daily check</div><div class="m-os">9 points · ~10 min</div></span><span class="m-radio"></span></button>
+<div style="display:flex;gap:6px;margin-top:4px"><span class="m-chip on">Español</span><span class="m-chip">English</span><span class="m-chip">Português</span></div>
+</div></div></div>
+</div><div class="md" data-md="# MobileOptionCard
+Choosing one item from a short list on mobile (route, equipment, layout): a white card per option, 40px icon tile, 15px title, 13px sub-line, radio at the right. Selected = primary outline + soft tint. Languages and other tiny choices use chips (32px). This replaces dropdowns on phones.
+"></div></section><section class="comp" id="c-MobileSheet"><div class="ch"><h3>MobileSheet</h3><span>Bottom sheet: the mobile dropdown</span></div><div class="cp">
+<div class="ck-stage"><div class="m-phone" style="background:var(--overlay);padding-top:40px">
+<div class="m-sheet"><div class="m-grab"></div><h4>Unit</h4>
+<div class="m-row">°C<span class="ck-tick"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+<div class="m-row">°F</div>
+<div class="m-row">K</div>
+</div></div></div>
+</div><div class="md" data-md="# MobileSheet
+Bottom sheet = the mobile dropdown and the mobile dialog. White, top corners `radius-2xl`, grab handle, 16px/700 title, rows at least 48px with the selected one marked by a primary ✓. Opens over the `overlay` scrim; closes on swipe down or scrim tap.
+"></div></section><section class="comp" id="c-MobileStatusChip"><div class="ch"><h3>MobileStatusChip</h3><span>Same tones as the web Badge</span></div><div class="cp">
+<div class="ck-stage">
+<span class="m-st m-st-ok">OK</span><span class="m-st m-st-att">Attention</span><span class="m-st m-st-part">Partial</span><span class="m-st m-st-note">Note</span><span class="m-st m-st-pend">Pending</span>
+</div>
+</div><div class="md" data-md="# MobileStatusChip
+The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on small screens). Same tones and words as the web Badge table: OK = success, Attention = danger, Partial = warning, Note = info, Pending = muted.
+"></div></section><section class="comp" id="c-MobileTopBar"><div class="ch"><h3>MobileTopBar</h3><span>Top bar · progress sub-bar</span></div><div class="cp">
+<div class="ck-stage"><div class="m-phone">
+<div class="m-top m-pad"><button class="m-ib" aria-label="Back"><svg class="ck-ic" width="22" height="22" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="m-tt"><b>Compressor C-12</b><span>Weekly compressor round</span></div><span class="m-rec">04:12</span><button class="ck-btn ck-btn-link" style="font-size:15px;height:44px;padding:0 4px 0 10px">Finish</button></div>
+<div class="m-sub m-pad"><span><b>8</b> of 21</span><span class="m-bar"><i style="width:38%"></i></span></div>
+</div></div>
+</div><div class="md" data-md="# MobileTopBar
+Fixed white bar: 44px back/close icon button, equipment name 16px/700 with route name 12px muted below, and on the right the recording pill (`danger-bg`/`danger-fg`, tabular timer) and the **Finish** text button (primary color, 44px tap area). On edit screens the right slot is **Save**. The back arrow only leaves (with a confirm); it never finishes. Under it an optional sub-bar with &quot;8 of 21&quot; and a 6px progress bar.
+"></div></section><h2 class="grp" id="g-status">Status</h2><section class="comp" id="c-Badge"><div class="ch"><h3>Badge</h3><span>accept · review · reject · info · neutral · primary</span></div><div class="cp">
+<div class="ck-stage">
+<div class="ck-cap">Status · always the same word ↔ tone</div>
+<span class="ck-badge ck-tone-accept">OK</span>
+<span class="ck-badge ck-tone-review">Review</span>
+<span class="ck-badge ck-tone-reject">Attention</span>
+<span class="ck-badge ck-tone-info">Note</span>
+<span class="ck-badge">Pending</span>
+<span class="ck-badge ck-tone-primary">In progress</span>
+<span class="ck-badge ck-tone-primary nodot">Beta</span>
+</div>
+</div><div class="md" data-md="# Badge
+Status of a thing, read-only (`@/components/ui/badge`): pill, 10px uppercase, dot in front.
+
+| Tone | Words (always these) |
+|---|---|
+| `accept` | OK, Done, Accepted, Active |
+| `review` | Review, Partial, Pending approval |
+| `reject` | Attention, Rejected, Out of range, Overdue |
+| `info` (new) | Note, Measured |
+| `neutral` | Pending, Draft, Not started |
+| `primary` | In progress, New, Beta (no dot) |
+
+State colors live ONLY in badges, status chips and alerts: never as a button color, a heading color or a card background. The same status uses the same tone in every app, web and mobile.
+"></div></section><section class="comp" id="c-Progress"><div class="ch"><h3>Progress</h3><span>Progress · Stepper</span></div><div class="cp">
+<div class="ck-stage" style="flex-direction:column;align-items:flex-start">
+<div class="ck-progress"><i style="width:62%"></i></div>
+<div class="ck-steps" style="max-width:640px">
+<div class="ck-step done"><span class="ck-step-dot">✓</span><div><div class="ck-step-k">Step 1</div><div class="ck-step-t">Equipment</div></div></div><span class="ck-step-line"></span>
+<div class="ck-step now"><span class="ck-step-dot">2</span><div><div class="ck-step-k">Step 2</div><div class="ck-step-t">Inspection points</div></div></div><span class="ck-step-line"></span>
+<div class="ck-step"><span class="ck-step-dot">3</span><div><div class="ck-step-k">Step 3</div><div class="ck-step-t">Schedule</div></div></div>
+</div></div>
+</div><div class="md" data-md="# Progress &amp; Stepper
+Progress bar: 8px, `muted` track, `primary` fill (on mobile route progress the fill is `success-fg`). Stepper for multi-step wizards: numbered 28px dots, done = primary-muted with ✓, current = primary, next = muted; each step has a 10px uppercase &quot;Step N&quot; and a 13px name.
+"></div></section>
+<p style="margin-top:48px;color:var(--muted-foreground);font-size:12px">Cosito UX Guidelines · source: Cosito UX Kit · updated 17 Dec 2026</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script>
+const README="# Cosito UX Kit\n\nOne look for every Cosito app: Plant Inspections, Production Formats, Goods Movement, the console and the mobile capture app, on web and on phones. It is built from **Plant Inspections** (`Cosito-ai/plant-inspections-prototype`), whose tokens and `src/components/ui` primitives are the production console's. When this kit and an app disagree, the kit wins; when the kit says nothing, copy Plant Inspections web.\n\n## Why this exists (what the audit found, 17 Dec 2026)\n\nThe apps are forks of one codebase: Tailwind config, tokens and almost all `ui/*` primitives are byte-identical across Plant Inspections, Production Formats and Goods Movement. The drift is not between apps. Inside every app there are **three visual systems for the same things**:\n\n| | A \u00b7 Console (Tailwind + shadcn) | B \u00b7 `GM` inline-style object | C \u00b7 Mobile capture app |\n|---|---|---|---|\n| Where | console, inspections-v2 | `goodsMovementTokens.ts`, GM pages, Production Formats (`pfUi.tsx`) | `mobile/index.html`, `capture.js` (from ux-mobile-test v85) |\n| Purple | `#7C3AED` | `#7c3aed` / `#6d28d9` | `#8647E8` / `#6B2FC9` |\n| Ink | `#1F2937` | `#20243f` | `#1F1A2E` and `#1A1B2F` |\n| Border | `#ECECF1` | `#ece7dd`, `#e3ddd1` | `#EAE6F2` and `#E5E7EB` |\n| Success / danger | `#065F46` / `#991B1B` | `#1f8a4c` / `#c0392b` | `#1D9A6C` / `#E5484D` |\n| Font | Poppins | Poppins (+ JetBrains Mono) | **Roboto** |\n| Icons | lucide-react | lucide-react | **Material Icons** |\n\nAnd inside system A:\n\n- **756 hand-styled `<button>` vs 355 `<Button>`**; Goods Movement has 201 raw buttons and 2 `<Button>`. Production Formats has its own private Button, Select, Pill and Card in `pfUi.tsx`.\n- **Dropdowns:** `CositoSelect` is the standard (109 uses), but native `<select>` remains (HistoryPage, StartFromPaperPage, ManageEquipmentPage, `pfUi.tsx`, `pfPhone.tsx`) and GM uses chip filters.\n- **Four modal patterns:** `ui/dialog` (overlay 80% black), raw Radix (40%/30%), hand-rolled `fixed inset-0` divs, and GM inline modals (`rgba(32,36,63,.42)`).\n- **1,835 arbitrary font sizes**: 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15, 16, 18, 26px.\n- **Control heights don't line up:** Button 40px sits next to Input and Select 44px; call sites override to 28px and 32px.\n- **Status chips:** `<Badge>` used 6 times, ~70 ad-hoc chips, 435 raw Tailwind palette classes (`bg-amber-50`, `text-emerald-700`\u2026).\n- **Three empty-state components, 22 tables each styled locally, 14 hand-rolled tab bars.**\n- Goods Movement alone still has the grid background; the others removed it.\n- Production Formats simulates mobile with its own phone (solid violet header, bottom tab bar, 10\u201312px text, 36px buttons), which does not match the real mobile app.\n\n## The decisions\n\n1. **One token set.** System A's tokens (this kit's `tokens.json`) are the only colors. `GM.*` and the mobile `--Purple/--Ink/--Line\u2026` variables get mapped onto them and then deleted. One UI purple everywhere, web and mobile: `primary` = **#8647E8**, the logo's purple (decided 17 Dec 2026). It replaces the console's #7C3AED and GM's #7c3aed/#6d28d9; hover is `primary-deep` #6B2FC9.\n2. **One font: Poppins.** Mobile moves off Roboto. Numbers people measured use tabular numerals.\n3. **One icon set: lucide**, 16px on web, 20\u201324px on mobile, stroke 2. No Material Icons, no emoji.\n4. **One component per job.** Use the React primitive from `src/components/ui`; a `className` may set layout (width, margin), never color, radius, height or font size. Private kits (`pfUi.tsx`, inline `GM` buttons) are retired.\n5. **One type scale**: 8 web steps, 7 mobile steps (see Typography). Half-pixel sizes are gone: 12.5 \u2192 13 (or 12), 11.5 \u2192 12, 10.5 \u2192 11, 13.5 \u2192 13 or 14. Nothing below 10px.\n6. **One modal**: `ui/dialog` / `ConfirmDialog`, overlay at 40% black (`overlay` token). On mobile: bottom sheet.\n7. **One status vocabulary** (Badge on web, StatusChip on mobile): OK = success, Review/Partial = warning, Attention = danger, Note = info, Pending = neutral, In progress = primary. State colors appear only in badges, chips and alerts.\n8. **Plain cream background** (`background`, no grid) in every app.\n9. **One place for Save.** Anything that edits saves top-right (page SaveBar, drawer header, mobile sheet header); a dialog answers bottom-right; a phone sends with one full-width button at the bottom of the review screen. Labels: Save, Discard changes, Save draft, Submit, Finish. Details and the list of screens to fix: **Where actions go**.\n\n## Content and voice\n\n- English UI (this is the product's language), sentence case everywhere: \"New route\", \"Inspection points\".\n- Buttons are verbs (\"Delete route\", \"Start inspection\"), never \"OK\", \"Yes\", \"Submit\".\n- Name the plant's own things: equipment, component, inspection point, route, work order. Don't invent synonyms per app (\"asset\", \"item\", \"check\").\n- Errors say what to do: \"Enter a number.\" not \"Invalid input\".\n- Numbers carry their unit (\"92.4 \u00b0C\"); empty values show \"\u2014\".\n\n## Visual foundations\n\n**Color.** Cream `background` (#FAF7F2) behind every page; white `card` for anything that holds content; `inset` for input fills; `border` for every hairline. Purple `primary` (#8647E8) marks the one primary action, the active nav item, selection and focus. `primary-muted` tints icon tiles and selected rows. Never use raw Tailwind palette colors (`amber-50`, `emerald-700`, `violet-100`) or hex in a component.\n\n**Type.** Poppins 400/500/600/700. Web: display 28 (page H1), title 18, subtitle 15, body 14, body-sm 13, caption 12, overline 11 uppercase, badge 10 uppercase. Mobile: m-title 24, m-hero 26, m-value 44, m-header 16, m-body 15, m-meta 13, m-chip 12. Anything tappable on mobile is at least 15px.\n\n**Shape.** `radius-lg` (14px) is the default for buttons, inputs and mobile cards; web cards and tables 18px (`radius-xl`); dialogs and sheets 20px; pills and badges full. No `rounded-[Npx]`.\n\n**Depth.** Cards have no border: `shadow-card` is their edge. Popovers `shadow-popover`, dialogs `shadow-dialog`, the mobile dock `shadow-dock`. No colored glows except the documented hover.\n\n**Sizes.** Controls: 32 (xs) \u00b7 36 (sm, filter bars) \u00b7 40 (button default) \u00b7 44 (inputs, selects; also the minimum touch target) \u00b7 48 (lg) \u00b7 52 (mobile buttons) \u00b7 68 (mobile shutter). In a form row, put the Button at the same height as the Input beside it.\n\n**Spacing.** 4px grid: 4 \u00b7 8 \u00b7 12 \u00b7 16 \u00b7 20 \u00b7 24 \u00b7 32 \u00b7 48. Web page padding 24 top / 32 sides; card padding 24; mobile side padding 16.\n\n**Focus.** Every interactive element shows the 4px soft purple ring (`ring-4 ring-primary/15`) on keyboard focus.\n\n## Which component? (the questions that keep coming up)\n\n| I need to\u2026 | Web | Mobile |\n|---|---|---|\n| Save an edit | **SaveBar**, top-right of the page or drawer | Save, top-right of the sheet / top bar |\n| Send a record (submit, send inspection) | SaveBar: Save draft \u00b7 Submit | MobileButton primary, bottom of the review screen |\n| Trigger the page's main action | Button `default` (one per view) | MobileButton primary, bottom of screen |\n| Trigger a secondary action | Button `outline` | MobileButton secondary |\n| Pick one value from a list | **Select** (`CositoSelect`) | **MobileOptionCard** list, or **MobileSheet** |\n| \u2026from a long list (> 8) | Combobox (searchable Select) | MobileSheet with search |\n| Run an action on a row | \u22ef ghost icon Button \u2192 **DropdownMenu** | Swipe or \u22ef \u2192 MobileSheet |\n| Filter a list by status | **Pill** row (\u2264 5 options) or Select `sm` | Chips row |\n| Switch views of one object | Tabs | Segmented tabs (44px) |\n| Turn a setting on/off now | Switch | Switch |\n| Confirm a destructive action | ConfirmDialog | MobileSheet with danger MobileButton |\n| Show a status | Badge | MobileStatusChip |\n| Show a list of records | Table | InspectionPointCard / list rows |\n| Show \"nothing here yet\" | EmptyState | EmptyState (same parts, 16px padding) |\n\n## Iconography\n\nlucide-react only (already the only library on web). Size 16px in buttons, menus and tables; 20px in dialog headers; 22\u201324px in mobile bars and the dock. Icon-only buttons always have an `aria-label`. Inspection point types use letter tags (M measurement, C condition, O observation), not icons.\n\n## Logo and mascot\n\nThe brand purple of the logo is **#8647E8**, and it is also the UI `primary`. See the Logos and Mascot asset groups for files and rules.\n\n- **Symbol** (`cosito-symbol.png`, flat purple C): app icon, favicon, sidebar, mobile splash.\n- **Wordmark** (`cosito-wordmark-purple.webp` on light grounds, `cosito-wordmark-white.webp` on purple or dark): login, PDFs, documents, website.\n- **Castor Cosito** (the beaver mascot): onboarding, first-run empty states, \"route finished\" success, the AI voice assistant's avatar, login and videos. Never in tables, forms, menus or errors; one per screen; on `background` or `card`, not on purple.\n- **Retired:** the old gradient C and the \"Cosito \u00b7 AI-Powered Sensors\" lockup. \"AI-Powered Sensors\" is no longer used anywhere; the console's `public/logo.svg` and `public/icon.svg` must be replaced with the files above.\n\n\n## Where actions go\n\nThe same action is always in the same place, in every app. This page decides where. It formalises the rule Andrea set on 1 Nov 2026 in inspections-v2 (\"one title per page, never a second Save bar\") and extends it to Production Formats, Goods Movement and the mobile app.\n\n### The rule in one line\n\n**Anything that edits saves top-right. A dialog that asks a question answers bottom-right. A phone sends at the bottom.**\n\n### Web\n\n| You are in\u2026 | Where the commit action goes | What it looks like |\n|---|---|---|\n| **A page that edits something** (editor, settings, template, hierarchy, attributes, layout, master list, record) | **SaveBar** in the page header, **top-right**, sticky while you scroll | `[Unsaved changes]  [Discard changes]  [Save]` \u2014 status text, outline Discard (only when there are edits), primary Save last |\n| **A record that is filled and then sent** (GM record, production format, inspection sheet) | The same SaveBar slot, top-right | `[Save draft]  [Submit]` \u2014 draft is outline, Submit is primary |\n| **A side drawer that edits** (field editor, reusable items, hierarchy alias) | Drawer header, **top-right**, like a page | `[Discard]  [Save]` |\n| **A dialog** (a question or a short form: confirm delete, create group, PO form) | Footer, **bottom-right** | `[Cancel]  [Delete route]` \u2014 Cancel outline on the left, the verb on the right |\n| **A wizard** (step 1 \u2192 2 \u2192 3) | Footer of each step: Back left, Next right; last step's primary says what it does (\"Publish format\") | Saving is automatic: an \"Auto-saved \u00b7 2 min ago\" badge sits top-right next to the H1 |\n| **One row edited in place** (history, comments, a cell) | At the end of the row | \u2713 save \u00b7 \u2715 cancel icon buttons |\n| **A switch or toggle** | Nowhere: it saves itself | A \"Saved\" toast confirms |\n\nNever:\n- Save twice on one screen (top **and** bottom), or a second sticky Save bar that appears on scroll.\n- Save at the end of a long page, where nobody sees it.\n- Save styled as outline. Save is always the primary (purple) button of its bar.\n- Page-level actions mixed into the SaveBar. Export, Duplicate, Delete go in the \u22ef menu or to the left of Discard as ghost buttons; New \u2026 lives on list pages, not editors.\n\n### Mobile\n\n| You are in\u2026 | Where | What it looks like |\n|---|---|---|\n| **A sheet or screen that edits one thing** (a row card, a photo, a field) | **Top-right of the sheet/top bar**, text button | `Cancel          Edit reading          Save` \u2014 same corner as web |\n| **Capturing an inspection** | Top bar: \u2190 leaves (asks to confirm); **Finish** text button top-right, next to the recording pill. The bottom dock is only for capture (photo \u00b7 record \u00b7 note) | Finish takes you to the review screen; it never sends anything by itself |\n| **The review screen / end of a form** | **Bottom**, full-width primary MobileButton, pinned above the safe area | `Send inspection` (one primary). Secondary above it as outline: `Keep recording` / `Save draft` |\n| **A confirmation** | Bottom sheet, buttons stacked at the bottom | primary on top, Cancel below |\n\nWhy mobile sends at the bottom: on the review screen you read down the list and end at the button, and a full-width 52px button at the bottom is what a gloved thumb hits. Saving an edit, which you do many times, stays top-right as on web.\n\n### One word per action\n\n| Use | Not |\n|---|---|\n| **Save** | Save changes, Save hierarchy (3), Save route, Save list, Save layout, Save columns, Confirm route, Add and update |\n| **Discard changes** (pages) / **Cancel** (dialogs, sheets) | Reset, Back, Close when it throws work away |\n| **Save draft** + **Submit** (records) | Save as draft, Finish and submit, Submit inspection |\n| **Finish** (mobile capture) \u2192 **Send inspection** (review) | Done, back arrow that secretly finishes |\n| **Next** / **Back** (wizards), last step = the real verb | Next \u2192 on the last step, Save & continue later twice |\n\nA count of pending edits goes in the status text (\"3 unsaved changes\"), not in the button.\n\n### Screens to fix (from the 17 Dec 2026 audit)\n\n**Plant Inspections (web)**\n- Hierarchy builder: Save hierarchy is a raw button in a 5-button toolbar, not sticky, no Discard \u2192 use SaveBar.\n- Equipment attributes, Before Cosito, Report-style editors: \"Cancel\" \u2192 \"Discard changes\"; move into SaveBar.\n- Route builder and View picker: Save at the bottom of a side panel \u2192 SaveBar top-right.\n- Custom attribute form, Severity scale card, Correlation note: Save at the end of a section \u2192 if it is a page section, SaveBar; if it is a small card, make it a dialog.\n- Work order detail: \"Save changes\" is outline \u2192 primary, in SaveBar.\n- Sheet review: Save changes in a non-sticky card \u2192 SaveBar.\n- Reusable items drawer: Save in the footer \u2192 drawer header, top-right.\n- Legacy wizard: \"Save & continue later\" twice \u2192 remove both, auto-save badge.\n- Start-from-paper wizard: outline Save beside Next \u2192 remove, auto-save.\n\n**Goods Movement**\n- Template editor: header Save **plus** a second sticky Save pill on scroll, no Discard \u2192 one sticky SaveBar.\n- Field editor drawer: Save + Discard at the top \u2713 (this is the drawer pattern).\n- Record fill: Save draft + Submit inspection already top-right \u2713 \u2192 rename to Save draft + Submit.\n- Print layout, Master list, Report header: OK in the header; make it sticky and add Discard.\n\n**Production Formats**\n- Template editor (edit mode): Save at top **and** bottom \u2192 keep top only.\n- New template wizard: OK (Back / Next / last step \"Save production format\" \u2192 \"Create format\").\n- Filling a format on the web: Save as draft + Finish and submit at the bottom of a long form \u2192 SaveBar top-right: Save draft + Submit.\n- Simulated phone: keep the bottom pair, renamed Save draft / Submit.\n\n**Mobile app**\n- Default layout (D) has no visible Finish, only a back arrow labelled \"Finish\" \u2192 add Finish top-right; \u2190 only leaves.\n- Layouts A\u2013C put Finish in the dock \u2192 move to top-right; dock is capture only.\n- Unclear-value and Photo sheets put Save at the bottom \u2192 top-right, like the row-card sheet.\n\n## Migration order (suggested)\n\n1. **Primitives first** (one PR per app, same diff): set `--primary` to `#8647E8` (hsl 264 78% 59%), `--primary-deep` `#6B2FC9`, `--primary-muted` `#F3EBFE`, `--primary-soft` `#D6C4F9` in `src/index.css`, and `GM.violet`/`violetDeep` to the same; Button gets an `md` size of 44px for forms; `ui/dialog` overlay \u2192 40%; remove the `paper/violet/blue` tones from `CositoSelect` after their call sites move; add the `info` tone to Badge.\n2. **Mobile app (system C):** swap its `:root` variables to this kit's values, Roboto \u2192 Poppins, Material Icons \u2192 lucide SVGs.\n3. **Goods Movement + Production Formats (system B):** replace `pfUi.tsx` and inline `GM` buttons/selects/modals with the shared primitives; point `GM.*` colors at the tokens, then delete them.\n4. **inspections-v2:** replace native selects, ad-hoc chips and the 14 hand-made tab bars; collapse the three EmptyStates into one; map font sizes onto the scale.\n5. Add a lint rule that fails on `text-[`, `rounded-[`, `bg-[#`, raw palette classes and `<select` in feature code.\n\n## Open questions for the team\n\n- Button default stays 40px (toolbars) with a new 44px `md` for forms, or move the default to 44px everywhere?\n- Mobile route progress uses green (`success-fg`); web progress uses purple. Keep both meanings (done-ness vs. step) or unify?\n- `info` (blue) is new on web; confirm it is wanted, or fold \"Note\" into `neutral`.\n";
+const r=document.getElementById('readme'); r.innerHTML=marked.parse(README.replace(/^# .*\n/,''));
+r.querySelectorAll('h2').forEach(h=>{ if(/Where actions go/.test(h.textContent)) h.id='where'; });
+document.querySelectorAll('.md').forEach(d=>d.innerHTML=marked.parse(d.dataset.md));
+</script>
+</body></html>

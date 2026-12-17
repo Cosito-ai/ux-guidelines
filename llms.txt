@@ -1,0 +1,8 @@
+# Cosito UX Guidelines
+
+> Design system for Cosito apps (Plant Inspections, Production Formats, Goods Movement, mobile capture app). Web + mobile.
+
+- [Full guidelines (markdown, read this)](https://cosito-ai.github.io/ux-guidelines/guidelines.md): decisions, colors, type, components, where Save/Submit/Finish go, screens to fix.
+- [Design tokens JSON](https://cosito-ai.github.io/ux-guidelines/tokens.json)
+- [Design tokens CSS variables](https://cosito-ai.github.io/ux-guidelines/tokens.css)
+- [Component CSS reference](https://cosito-ai.github.io/ux-guidelines/components.css)
