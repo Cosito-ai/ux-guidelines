@@ -5,6 +5,8 @@
 
 **For Claude Code / AI assistants:** follow these rules when building or changing any Cosito screen. Use the tokens (never hardcode colors), the components listed below, and the "Where actions go" placement rules. If a request conflicts with these guidelines, say so before building.
 
+**How to read the code blocks:** in the web apps (React + Tailwind + shadcn/ui), always use the **React** component shown for each piece — it already carries the right look. The **HTML reference** only shows the intended result (class names from components.css); never paste it into a React app, or you create one more visual system. Exception: the mobile capture app is plain HTML/JS, so there the HTML reference is the pattern to follow.
+
 
 One look for every Cosito app: Plant Inspections, Production Formats, Goods Movement, the console and the mobile capture app, on web and on phones. It is built from **Plant Inspections** (`Cosito-ai/plant-inspections-prototype`), whose tokens and `src/components/ui` primitives are the production console's. When this kit and an app disagree, the kit wins; when the kit says nothing, copy Plant Inspections web.
 
@@ -214,6 +216,31 @@ Status of a thing, read-only (`@/components/ui/badge`): pill, 10px uppercase, do
 
 State colors live ONLY in badges, status chips and alerts: never as a button color, a heading color or a card background. The same status uses the same tone in every app, web and mobile.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+<Badge tone="accept">OK</Badge>      {/* tone: accept | review | reject | primary | neutral */}
+<Badge tone="review">Review</Badge>
+<Badge tone="reject">Attention</Badge>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<div class="ck-cap">Status · always the same word ↔ tone</div>
+<span class="ck-badge ck-tone-accept">OK</span>
+<span class="ck-badge ck-tone-review">Review</span>
+<span class="ck-badge ck-tone-reject">Attention</span>
+<span class="ck-badge ck-tone-info">Note</span>
+<span class="ck-badge">Pending</span>
+<span class="ck-badge ck-tone-primary">In progress</span>
+<span class="ck-badge ck-tone-primary nodot">Beta</span>
+</div>
+```
+
 ### Button
 
 The one clickable action on web: `<Button>` from `@/components/ui/button`, never a hand-styled `<button className="bg-… rounded-…">`.
@@ -234,13 +261,88 @@ Sizes: `sm` 36px (filters, toolbars), `default` 40px, `lg` 48px (auth, single-ac
 - Order in a row: Cancel/secondary on the left, primary on the right.
 - Loading: keep the width, swap the icon for `<Spinner>`, disable.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button>New route</Button>                       {/* primary: one per view */}
+<Button variant="outline">Export</Button>
+<Button variant="ghost">Cancel</Button>
+<Button variant="destructive">Delete</Button>
+<Button variant="link">View history</Button>
+<Button size="sm">Save</Button>   {/* sizes: sm 36 · default 40 · lg 48 · icon 40 */}
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<div class="ck-cap">Variants · default size 40px</div>
+<button class="ck-btn ck-btn-primary"><svg class="ck-ic"><!-- lucide icon --></svg>New route</button>
+<button class="ck-btn ck-btn-outline"><svg class="ck-ic"><!-- lucide icon --></svg>Export</button>
+<button class="ck-btn ck-btn-secondary">Duplicate</button>
+<button class="ck-btn ck-btn-ghost">Cancel</button>
+<button class="ck-btn ck-btn-destructive"><svg class="ck-ic"><!-- lucide icon --></svg>Delete</button>
+<button class="ck-btn ck-btn-link">View history</button>
+<div class="ck-cap">Sizes · sm 36 · default 40 · lg 48 · icon 40 · disabled</div>
+<button class="ck-btn ck-btn-primary ck-btn-sm">Save</button>
+<button class="ck-btn ck-btn-primary">Save</button>
+<button class="ck-btn ck-btn-primary ck-btn-lg">Save</button>
+<button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="More"><svg class="ck-ic"><!-- lucide icon --></svg></button>
+<button class="ck-btn ck-btn-primary" disabled>Save</button>
+</div>
+```
+
 ### Card
 
 White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no border**, padding 24px (16px when dense). Clickable cards lift to `shadow-card-hover`. Title 18px/600; description 13px muted. An `IconSquare` (28px, primary-muted) may lead the title. Never: colored left stripes, gradients, nested cards.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Card } from "@/pages/inspections-v2/ui";   // or "@/components/ui/card"
+
+<Card>…</Card>   {/* white, radius-2xl, shadow-card, no border */}
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="align-items:stretch">
+<div class="ck-card" style="width:300px"><div style="display:flex;gap:12px;align-items:center"><span class="ck-iconsq"><svg class="ck-ic"><!-- lucide icon --></svg></span><h3 class="ck-card-title">Weekly compressor round</h3></div><p class="ck-card-desc">21 inspection points · 3 equipment</p><div style="margin-top:16px;display:flex;gap:6px"><span class="ck-badge ck-tone-accept">Active</span></div></div>
+<div class="ck-card ck-card-hover" style="width:300px;box-shadow:var(--shadow-card-hover)"><h3 class="ck-card-title">Hover state</h3><p class="ck-card-desc">A clickable card lifts with a faint purple shadow. No border, no left stripe.</p></div>
+</div>
+```
+
 ### Combobox
 
 A searchable Select for long lists (equipment, users, timezones, master data). It is `CositoSelect` with `searchable`; use `<Combobox>` when values are not strings (ids). Group options with a section label (area, plant) when the list has a natural grouping.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Combobox } from "@/components/ui/combobox";
+
+<Combobox items={equipmentItems} value={equipmentId} onChange={setEquipmentId} placeholder="Search equipment…" />
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="align-items:flex-start">
+<div class="ck-field"><span class="ck-label">Equipment</span>
+<button class="ck-input ck-select is-open"><span>Compressor C-12</span><span class="ck-chev"><svg class="ck-ic"><!-- lucide icon --></svg></span></button>
+<div class="ck-menu" style="margin-top:4px">
+<div class="ck-menu-search"><svg class="ck-ic"><!-- lucide icon --></svg><span>Search equipment…</span></div>
+<div class="ck-menu-label">Compressor room</div>
+<div class="ck-item is-sel">Compressor C-12<span class="ck-tick"><svg class="ck-ic"><!-- lucide icon --></svg></span></div>
+<div class="ck-item">Compressor C-14</div>
+<div class="ck-menu-label">Boiler house</div>
+<div class="ck-item is-hl">Boiler B-2</div>
+</div></div>
+</div>
+```
 
 ### Dialog
 
@@ -250,6 +352,34 @@ Modal for a decision or a short form (`@/components/ui/dialog`, `confirm-dialog`
 - Footer right-aligned: Cancel (`outline`) then the action, labelled with the verb ("Delete route", never "OK"/"Yes").
 - Long forms are pages, not dialogs. On mobile use a bottom sheet.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+
+{/* A question: Cancel left, the verb right, bottom-right. */}
+<ConfirmDialog
+  open={open} onOpenChange={setOpen}
+  title="Delete this route?"
+  description="Technicians will stop seeing it on mobile. Past inspections are kept."
+  confirmLabel="Delete route" tone="destructive"
+  onConfirm={deleteRoute}
+/>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-scrim">
+<div class="ck-dialog">
+<span class="ck-dialog-x"><svg class="ck-ic"><!-- lucide icon --></svg></span>
+<div class="ck-dialog-head"><span class="ck-dialog-ic" style="background:var(--danger-bg);color:var(--danger-fg)"><svg class="ck-ic"><!-- lucide icon --></svg></span>
+<div><h3>Delete this route?</h3><p>Technicians will stop seeing it on mobile. Past inspections are kept.</p></div></div>
+<div class="ck-dialog-note">Weekly compressor round · 21 points</div>
+<div class="ck-dialog-foot"><button class="ck-btn ck-btn-outline">Cancel</button><button class="ck-btn ck-btn-destructive">Delete route</button></div>
+</div></div>
+```
+
 ### DropdownMenu
 
 A list of ACTIONS behind a button, never a list of values (`@/components/ui/dropdown-menu`).
@@ -258,11 +388,65 @@ A list of ACTIONS behind a button, never a list of values (`@/components/ui/drop
 - Items: lucide icon 16px + verb ("Edit route"). Destructive items go last, after a separator, in `danger-fg`, and open a ConfirmDialog.
 - Max ~7 items. If you need a value picker, that is a Select.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+
+{/* Menus of ACTIONS. To pick a value use CositoSelect. */}
+<DropdownMenu>
+  <DropdownMenuTrigger asChild><Button variant="outline" size="icon" aria-label="More"><MoreVertical /></Button></DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuItem>Edit route</DropdownMenuItem>
+    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem className="text-danger-fg">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="align-items:flex-start">
+<button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="Row actions"><svg class="ck-ic"><!-- lucide icon --></svg></button>
+<div class="ck-menu">
+<div class="ck-item"><svg class="ck-ic"><!-- lucide icon --></svg>Edit route</div>
+<div class="ck-item is-hl"><svg class="ck-ic"><!-- lucide icon --></svg>Duplicate</div>
+<div class="ck-item"><svg class="ck-ic"><!-- lucide icon --></svg>Export PDF</div>
+<div class="ck-sep"></div>
+<div class="ck-item is-danger"><svg class="ck-ic"><!-- lucide icon --></svg>Delete</div>
+</div>
+</div>
+```
+
 ### EmptyState
 
 When a list has nothing yet: centred inside a card, 48px IconSquare, 15px/600 title saying what is missing ("No work orders yet"), one 13px sentence saying when it will appear, and at most one primary Button.
 
 **First-run variant:** when the user has never done this (no routes, no inspections yet), replace the IconSquare with Castor Cosito (`castor-cosito-compact.webp`, 120–160px tall) and make the title an invitation ("Start your first inspection"). Use it once per product area, not for filtered lists that happen to be empty.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { EmptyState } from "@/pages/inspections-v2/ui";
+
+<EmptyState>No work orders yet.</EmptyState>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="flex-direction:column"><div class="ck-cap">Everyday empty list</div><div class="ck-empty">
+<span class="ck-iconsq"><svg class="ck-ic"><!-- lucide icon --></svg></span><h4>No work orders yet</h4>
+<p>Work orders appear here when an inspection finds something out of range.</p>
+<button class="ck-btn ck-btn-primary"><svg class="ck-ic"><!-- lucide icon --></svg>Create work order</button>
+</div>
+<div class="ck-cap">First run · with Castor Cosito</div><div class="ck-empty"><img src="assets/castor-cosito-compact.webp" alt="" style="height:150px;width:auto"><h4>Start your first inspection</h4>
+<p>Pick a route on your phone and talk while you walk. Cosito fills in every point for you.</p>
+<button class="ck-btn ck-btn-primary">Choose a route</button></div>
+</div>
+```
 
 ### Input
 
@@ -274,9 +458,49 @@ Text and number entry, 44px, `inset` fill that turns white on focus with a 4px s
 - Textarea uses the same class, min 88px tall.
 - Same height as the Select next to it (both 44px, `md`).
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+<Label htmlFor="route-name">Route name</Label>
+<Input id="route-name" placeholder="e.g. Weekly compressor round" />
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="align-items:flex-start">
+<label class="ck-field"><span class="ck-label">Route name</span><input class="ck-input" placeholder="e.g. Weekly compressor round"><span class="ck-help">Shown to technicians on mobile.</span></label>
+<label class="ck-field"><span class="ck-label">Equipment tag</span><input class="ck-input is-focus" value="C-12"><span class="ck-help">Focused</span></label>
+<label class="ck-field"><span class="ck-label">Max temperature (°C)</span><input class="ck-input is-invalid" value="abc"><span class="ck-err">Enter a number.</span></label>
+<label class="ck-field" style="width:580px"><span class="ck-label">Instructions</span><textarea class="ck-input" placeholder="What should the technician check?"></textarea></label>
+</div>
+```
+
 ### InspectionPointCard
 
 One inspection point in the mobile checklist: white card, `radius-lg`, 12px padding. Header: type tag (M measurement / C condition / O observation) + component tag + status chip at the right. Name 15px/500, hint 13px muted, captured value 16px/700 tabular. The point being captured now gets a primary outline. Condition options are 36px segmented buttons; the chosen one turns ink (or danger for a bad condition).
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<div class="m-pc now"><div class="m-pc-h"><span class="m-tag m-tag-m">M</span><span class="m-tag m-tag-c">Motor</span><span class="m-st m-st-pend">Pending</span></div>
+<div class="m-pc-n">Bearing temperature</div><div class="m-pc-hint">Normal 40–85 °C</div><div class="m-pc-v">— °C</div></div>
+<div class="m-pc"><div class="m-pc-h"><span class="m-tag m-tag-c">Gearbox</span><span class="m-st m-st-ok">OK</span></div>
+<div class="m-pc-n">Oil level</div><div class="m-seg"><button class="sel">Normal</button><button>Low</button><button>Empty</button></div></div>
+</div></div></div>
+```
 
 ### Logo
 
@@ -286,41 +510,258 @@ The three logo files and the ground each one goes on. The white wordmark is invi
 
 Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the action that sends (Send inspection, Submit): one per screen, pinned at the bottom of the review screen, in reach of the thumb. Saving an edit is not a MobileButton: it is the top-right Save of the sheet, `secondary` (white + border) for the alternative, soft `danger` for discard. Same purple as web: `primary`, #8647E8.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<button class="m-btn m-btn-pri"><svg class="ck-ic"><!-- lucide icon --></svg>Start inspection</button>
+<button class="m-btn m-btn-sec">Choose another route</button>
+<button class="m-btn m-btn-danger">Discard recording</button>
+<button class="m-btn m-btn-pri" disabled>Finish</button>
+</div></div></div>
+```
+
 ### MobileDock
 
 Bottom capture bar during an inspection: white, top hairline, `shadow-dock`, respects the safe area. Center: 68px round primary shutter (record/capture) with a 5px primary-muted halo. Sides: icon + 12px label (Photo, Note). Nothing else lives here.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone"><div class="m-dock m-pad">
+<div class="m-ctrl"><span class="m-side"><svg class="ck-ic"><!-- lucide icon --></svg>Photo</span><button class="m-shutter" aria-label="Record"><svg class="ck-ic"><!-- lucide icon --></svg></button><span class="m-side"><svg class="ck-ic"><!-- lucide icon --></svg>Note</span></div>
+</div></div></div>
+```
 
 ### MobileOptionCard
 
 Choosing one item from a short list on mobile (route, equipment, layout): a white card per option, 40px icon tile, 15px title, 13px sub-line, radio at the right. Selected = primary outline + soft tint. Languages and other tiny choices use chips (32px). This replaces dropdowns on phones.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<button class="m-opt on"><span class="m-oi"><svg class="ck-ic"><!-- lucide icon --></svg></span><span><div class="m-ot">Weekly compressor round</div><div class="m-os">21 points · ~25 min</div></span><span class="m-radio"></span></button>
+<button class="m-opt"><span class="m-oi"><svg class="ck-ic"><!-- lucide icon --></svg></span><span><div class="m-ot">Boiler daily check</div><div class="m-os">9 points · ~10 min</div></span><span class="m-radio"></span></button>
+<div style="display:flex;gap:6px;margin-top:4px"><span class="m-chip on">Español</span><span class="m-chip">English</span><span class="m-chip">Português</span></div>
+</div></div></div>
+```
+
 ### MobileSheet
 
 Bottom sheet = the mobile dropdown and the mobile dialog. White, top corners `radius-2xl`, grab handle, 16px/700 title, rows at least 48px with the selected one marked by a primary ✓. Opens over the `overlay` scrim; closes on swipe down or scrim tap.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone" style="background:var(--overlay);padding-top:40px">
+<div class="m-sheet"><div class="m-grab"></div><h4>Unit</h4>
+<div class="m-row">°C<span class="ck-tick"><svg class="ck-ic"><!-- lucide icon --></svg></span></div>
+<div class="m-row">°F</div>
+<div class="m-row">K</div>
+</div></div></div>
+```
 
 ### MobileStatusChip
 
 The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on small screens). Same tones and words as the web Badge table: OK = success, Attention = danger, Partial = warning, Note = info, Pending = muted.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<span class="m-st m-st-ok">OK</span><span class="m-st m-st-att">Attention</span><span class="m-st m-st-part">Partial</span><span class="m-st m-st-note">Note</span><span class="m-st m-st-pend">Pending</span>
+</div>
+```
+
 ### MobileTopBar
 
 Fixed white bar: 44px back/close icon button, equipment name 16px/700 with route name 12px muted below, and on the right the recording pill (`danger-bg`/`danger-fg`, tabular timer) and the **Finish** text button (primary color, 44px tap area). On edit screens the right slot is **Save**. The back arrow only leaves (with a confirm); it never finishes. Under it an optional sub-bar with "8 of 21" and a 6px progress bar.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit's CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone">
+<div class="m-top m-pad"><button class="m-ib" aria-label="Back"><svg class="ck-ic"><!-- lucide icon --></svg></button><div class="m-tt"><b>Compressor C-12</b><span>Weekly compressor round</span></div><span class="m-rec">04:12</span><button class="ck-btn ck-btn-link" style="font-size:15px;height:44px;padding:0 4px 0 10px">Finish</button></div>
+<div class="m-sub m-pad"><span><b>8</b> of 21</span><span class="m-bar"><i style="width:38%"></i></span></div>
+</div></div>
+```
 
 ### PageHeader
 
 Every web page starts the same: breadcrumb (12px muted, `Org › Plant`), H1 28px/700 (24px on small screens), one muted lead line, and actions on the right (outline first, primary last). Page padding 24px top, 32px sides. One H1 per page.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { PageHeader } from "@/pages/inspections-v2/ui";
+
+<PageHeader icon={Route} title="Inspection routes" subtitle="Weekly rounds for the compressor room" actions={<Button>New route</Button>} />
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-page">
+<div class="ck-crumb">ACME Corp <span>›</span> Ciudad Juárez Plant</div>
+<div class="ck-ph"><div><h1 class="ck-h1">Inspection routes</h1><p class="ck-lead">Routes your technicians walk, in order.</p></div>
+<div class="ck-actions"><button class="ck-btn ck-btn-outline"><svg class="ck-ic"><!-- lucide icon --></svg>Export</button><button class="ck-btn ck-btn-primary"><svg class="ck-ic"><!-- lucide icon --></svg>New route</button></div></div>
+</div>
+```
+
 ### Pill
 
 Rounded 32px chips for filters and quick toggles above a list (`@/components/ui/pill`). Selected = `primary` variant; others `outline`. Show the count inside. A row of Pills replaces a dropdown when there are ≤5 options that people switch between often. Not for actions that change data: use Button.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Pill } from "@/components/ui/pill";
+
+<Pill>All</Pill>                      {/* variant: outline (default) | primary | success | danger | ghost */}
+<Pill variant="primary">This week</Pill>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<div class="ck-cap">Filter pills · one row above a list</div>
+<button class="ck-pill ck-pill-on">All <span class="ck-n">21</span></button>
+<button class="ck-pill">Attention <span class="ck-n">3</span></button>
+<button class="ck-pill">Pending <span class="ck-n">12</span></button>
+<button class="ck-pill">Done <span class="ck-n">6</span></button>
+<button class="ck-pill"><svg class="ck-ic"><!-- lucide icon --></svg>More filters</button>
+</div>
+```
 
 ### PlacementMap
 
 Where the commit action goes on each kind of screen. Anything that edits saves **top-right** (page SaveBar, drawer header, mobile sheet header, mobile Finish). A dialog that asks a question answers **bottom-right**. A phone **sends** with one full-width button at the bottom of the review screen. Full rules, labels and the list of screens to fix: the "Where actions go" section.
 
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-cap" style="padding:16px 16px 0">Web</div>
+<div class="pm">
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
+    <div class="pm-line" style="left:44px;top:14px;width:70px;height:9px;background:var(--foreground)"></div>
+    <div class="pm-out" style="left:140px;top:12px;width:34px"></div><div class="pm-btn pm-ring" style="left:180px;top:12px;width:30px"></div>
+    <div class="pm-line" style="left:44px;top:44px;width:160px"></div><div class="pm-line" style="left:44px;top:58px;width:140px"></div><div class="pm-line" style="left:44px;top:72px;width:150px"></div><div class="pm-line" style="left:44px;top:86px;width:120px"></div>
+  </div><div class="pm-t">Page that edits</div><div class="pm-s">SaveBar top-right, sticky: Discard · Save. Records: Save draft · Submit.</div></div>
+
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
+    <div class="pm-line" style="left:44px;top:14px;width:60px;height:9px;background:var(--foreground)"></div>
+    <div class="pm-line" style="left:44px;top:44px;width:70px"></div><div class="pm-line" style="left:44px;top:58px;width:60px"></div>
+    <div class="pm-drawer"><div class="pm-out" style="left:22px;top:10px;width:30px"></div><div class="pm-btn pm-ring" style="left:58px;top:10px;width:30px"></div>
+    <div class="pm-line" style="left:10px;top:40px;width:76px"></div><div class="pm-line" style="left:10px;top:54px;width:60px"></div></div>
+  </div><div class="pm-t">Side drawer that edits</div><div class="pm-s">Same corner as the page: drawer header, top-right.</div></div>
+
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div><div class="pm-scrim"></div>
+    <div class="pm-dlg" style="left:60px;top:30px;width:120px;height:86px">
+      <div class="pm-line" style="left:12px;top:12px;width:70px;height:8px;background:var(--foreground)"></div><div class="pm-line" style="left:12px;top:28px;width:96px"></div>
+      <div class="pm-out" style="left:44px;top:62px;width:30px"></div><div class="pm-btn pm-ring" style="left:80px;top:62px;width:30px"></div></div>
+  </div><div class="pm-t">Dialog (a question)</div><div class="pm-s">Footer bottom-right: Cancel · the verb ("Delete route").</div></div>
+
+  <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
+    <div class="pm-line" style="left:44px;top:14px;width:60px;height:9px;background:var(--foreground)"></div>
+    <div class="pm-line" style="left:160px;top:16px;width:50px;height:6px;background:var(--success-bg)"></div>
+    <div class="pm-line" style="left:44px;top:44px;width:160px"></div><div class="pm-line" style="left:44px;top:58px;width:120px"></div>
+    <div class="pm-out" style="left:44px;top:126px;width:30px"></div><div class="pm-btn pm-ring" style="left:180px;top:126px;width:30px"></div>
+  </div><div class="pm-t">Wizard</div><div class="pm-s">Back left · Next right at the end of the step. Auto-saved badge top-right, no Save button.</div></div>
+</div>
+<div class="ck-cap" style="padding:0 16px">Mobile</div>
+<div class="pm">
+  <div class="pm-f"><div class="pm-ph" style="background:var(--overlay)"><div style="position:absolute;left:0;right:0;bottom:0;top:46px;background:var(--card);border-radius:12px 12px 0 0">
+    <div class="pm-line" style="left:8px;top:10px;width:20px"></div><div class="pm-btn pm-ring" style="left:58px;top:7px;width:26px"></div>
+    <div class="pm-line" style="left:8px;top:34px;width:74px"></div><div class="pm-line" style="left:8px;top:48px;width:60px"></div></div>
+  </div><div class="pm-t">Edit sheet</div><div class="pm-s">Cancel left · Save top-right, like web.</div></div>
+
+  <div class="pm-f"><div class="pm-ph"><div class="pm-bar"></div>
+    <div class="pm-line" style="left:8px;top:10px;width:10px"></div><div class="pm-line" style="left:24px;top:10px;width:22px;background:var(--danger-bg)"></div><div class="pm-btn pm-ring" style="left:56px;top:7px;width:28px"></div>
+    <div class="pm-line" style="left:8px;top:40px;width:76px;height:18px;background:var(--inset)"></div><div class="pm-line" style="left:8px;top:64px;width:76px;height:18px;background:var(--inset)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:40px;border-top:1px solid var(--border)"><div class="pm-dot" style="left:37px;top:10px"></div></div>
+  </div><div class="pm-t">Capturing</div><div class="pm-s">Finish top-right. Dock = capture only.</div></div>
+
+  <div class="pm-f"><div class="pm-ph"><div class="pm-bar"></div>
+    <div class="pm-line" style="left:8px;top:38px;width:76px"></div><div class="pm-line" style="left:8px;top:52px;width:60px"></div><div class="pm-line" style="left:8px;top:66px;width:70px"></div>
+    <div class="pm-out" style="left:8px;top:122px;width:76px;height:14px"></div><div class="pm-btn pm-ring" style="left:8px;top:142px;width:76px;height:16px"></div>
+  </div><div class="pm-t">Review · send</div><div class="pm-s">One full-width primary at the bottom: Send inspection / Submit.</div></div>
+</div>
+```
+
 ### Progress
 
 Progress bar: 8px, `muted` track, `primary` fill (on mobile route progress the fill is `success-fg`). Stepper for multi-step wizards: numbered 28px dots, done = primary-muted with ✓, current = primary, next = muted; each step has a 10px uppercase "Step N" and a 13px name.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+import { Stepper } from "@/components/ui/stepper";
+
+<Progress value={60} />
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="flex-direction:column;align-items:flex-start">
+<div class="ck-progress"><i style="width:62%"></i></div>
+<div class="ck-steps" style="max-width:640px">
+<div class="ck-step done"><span class="ck-step-dot">✓</span><div><div class="ck-step-k">Step 1</div><div class="ck-step-t">Equipment</div></div></div><span class="ck-step-line"></span>
+<div class="ck-step now"><span class="ck-step-dot">2</span><div><div class="ck-step-k">Step 2</div><div class="ck-step-t">Inspection points</div></div></div><span class="ck-step-line"></span>
+<div class="ck-step"><span class="ck-step-dot">3</span><div><div class="ck-step-k">Step 3</div><div class="ck-step-t">Schedule</div></div></div>
+</div></div>
+```
 
 ### SaveBar
 
@@ -333,6 +774,57 @@ Order, left to right: status text ("All changes saved" / "3 unsaved changes" / "
 - Leaving with unsaved changes asks "Discard 3 unsaved changes?".
 - Page actions that are not saving (Export, Duplicate, Delete) go in a ⋯ menu to the left of the status.
 See the "Where actions go" section for drawers, dialogs, wizards and mobile.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { PageHeader } from "@/pages/inspections-v2/ui";
+import { SaveControls, WithSaveBar } from "@/pages/inspections-v2/SaveBar";
+
+{/* Every page that edits: Save lives in the sticky header, top-right. Never a second Save. */}
+<WithSaveBar>
+  <PageHeader
+    icon={UserCheck}
+    title="Route access"
+    sticky
+    actions={<>
+      <Button asChild variant="outline"><Link to={back.to}><ArrowLeft /> {back.label}</Link></Button>
+      <SaveControls />   {/* status · Discard changes · Save */}
+    </>}
+  />
+  …
+</WithSaveBar>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="flex-direction:column;align-items:stretch;gap:20px">
+<div class="ck-cap">Nothing changed · Save disabled, no Discard</div>
+<div class="ck-savebar"><span class="ck-sticky-note">Sticky</span>
+  <div style="flex:1"><div class="ck-crumb">Routes</div><h2>Compressor round</h2></div>
+  <div class="ck-savebar-actions">
+  <span class="ck-status">All changes saved</span>
+  <button class="ck-btn ck-btn-primary" disabled>Save</button></div>
+</div>
+<div class="ck-cap">With edits</div>
+<div class="ck-savebar">
+  <div style="flex:1"><div class="ck-crumb">Routes</div><h2>Compressor round</h2></div>
+  <div class="ck-savebar-actions">
+  <span class="ck-status dirty">3 unsaved</span>
+  <button class="ck-btn ck-btn-outline">Discard changes</button>
+  <button class="ck-btn ck-btn-primary">Save</button></div>
+</div>
+<div class="ck-cap">A record that is filled and sent</div>
+<div class="ck-savebar">
+  <div style="flex:1"><div class="ck-crumb">PO 4512</div><h2>Receiving</h2></div>
+  <div class="ck-savebar-actions">
+  <span class="ck-status dirty">Draft</span>
+  <button class="ck-btn ck-btn-outline">Save draft</button>
+  <button class="ck-btn ck-btn-primary">Submit</button></div>
+</div>
+</div>
+```
 
 ### Select
 
@@ -347,25 +839,148 @@ Tones: use `default`. `paper`, `violet` and `blue` exist only for legacy editors
 - ≤5 options people toggle often → Pills or Tabs instead.
 - On mobile → Bottom sheet (MobileSheet), not a popover.
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { CositoSelect } from "@/components/ui/select";
+
+{/* The ONLY value dropdown. Never a native <select> or a Radix Select. */}
+<CositoSelect
+  value={unit}
+  onValueChange={setUnit}
+  options={[{ value: "C", label: "°C" }, { value: "F", label: "°F" }]}
+  size="md"          // md 44 (forms) · row 40 · sm 36 (filters) · xs 32 (in-row)
+  searchable={false} // true for long lists (equipment, timezones)
+/>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage" style="align-items:flex-start">
+<div class="ck-field"><span class="ck-label">Area</span><button class="ck-input ck-select"><span>Compressor room</span><span class="ck-chev"><svg class="ck-ic"><!-- lucide icon --></svg></span></button></div>
+<div class="ck-field"><span class="ck-label">Frequency</span><button class="ck-input ck-select"><span class="ck-placeholder">Select…</span><span class="ck-chev"><svg class="ck-ic"><!-- lucide icon --></svg></span></button></div>
+<div class="ck-field"><span class="ck-label">Unit</span>
+<button class="ck-input ck-select is-open"><span>°C</span><span class="ck-chev"><svg class="ck-ic"><!-- lucide icon --></svg></span></button>
+<div class="ck-menu" style="margin-top:4px">
+<div class="ck-item is-sel">°C<span class="ck-tick"><svg class="ck-ic"><!-- lucide icon --></svg></span></div>
+<div class="ck-item is-hl">°F</div>
+<div class="ck-item">K</div>
+</div></div>
+<div class="ck-col"><span class="ck-label">Filter sizes</span>
+<button class="ck-input ck-select ck-select-sm" style="width:180px"><span>Last 30 days</span><span class="ck-chev"><svg class="ck-ic"><!-- lucide icon --></svg></span></button>
+<button class="ck-input ck-select ck-select-xs" style="width:140px"><span>Any status</span><span class="ck-chev"><svg class="ck-ic"><!-- lucide icon --></svg></span></button></div>
+</div>
+```
+
 ### Sidebar
 
 Web navigation (`components/layout/Sidebar.tsx`): 240px white column, Cosito symbol (`cosito-symbol.png`, 32px) + workspace and plant, nav items 40px with lucide icon, active item = `primary-muted` fill + `primary-deep` text. Groups ("SETUP") as 10px uppercase labels. Collapses to an icon rail; on phones it is a drawer over the `overlay` scrim. Every web app (Plant Inspections, Production Formats, Goods Movement) uses this same sidebar.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// The app shell already renders it: src/components/layout/Sidebar.tsx (inside AppShell). Do not build another.
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div style="display:flex">
+<nav class="ck-side">
+<div class="ck-brand"><img src="assets/cosito-symbol.png" alt=""><div><b>ACME Corp</b><span>Ciudad Juárez Plant</span></div></div>
+<a class="ck-nav on"><svg class="ck-ic"><!-- lucide icon --></svg>Home</a>
+<a class="ck-nav"><svg class="ck-ic"><!-- lucide icon --></svg>Inspection routes</a>
+<a class="ck-nav"><svg class="ck-ic"><!-- lucide icon --></svg>Reports</a>
+<a class="ck-nav"><svg class="ck-ic"><!-- lucide icon --></svg>Work orders</a>
+<div class="ck-navgroup">Setup</div>
+<a class="ck-nav"><svg class="ck-ic"><!-- lucide icon --></svg>Equipment hierarchy</a>
+</nav></div>
+```
 
 ### Switch
 
 **Switch** = a setting that takes effect immediately (Photo required, Notify supervisor). **Checkbox** = choices inside a form that is saved with a button, or multi-select in a list. Label to the right, 14px. Never use a Switch for "I agree".
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Switch } from "@/components/ui/switch";
+
+<Switch checked={enabled} onCheckedChange={setEnabled} />  {/* saves itself; confirm with a "Saved" toast */}
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<div class="ck-cap">Switch · applies immediately</div>
+<span class="ck-checkrow"><button class="ck-switch on" role="switch" aria-checked="true"><i></i></button>Photo required</span>
+<span class="ck-checkrow"><button class="ck-switch" role="switch" aria-checked="false"><i></i></button>Notify supervisor</span>
+<div class="ck-cap">Checkbox · part of a form that is saved</div>
+<span class="ck-checkrow"><span class="ck-check on"><svg class="ck-ic"><!-- lucide icon --></svg></span>Motor</span>
+<span class="ck-checkrow"><span class="ck-check"></span>Gearbox</span>
+</div>
+```
+
 ### Table
 
 Lists of records on web: white card (`rounded-xl`, `shadow-card`), header row on `inset` with 11px uppercase labels, rows 13px with 12×16 padding and a `border` hairline. Row hover = `inset`. Numbers right-aligned, tabular. Status column = Badge. Row actions = a ghost ⋯ icon button → DropdownMenu at the far right. Name column carries a 12px muted sub-line. No zebra stripes, no vertical lines.
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<table class="ck-table">
+<thead><tr><th>Inspection point</th><th>Component</th><th>Status</th><th class="ck-num">Value</th><th></th></tr></thead>
+<tbody>
+<tr><td><div class="ck-strong">Bearing temperature</div><div class="ck-sub">Measurement · °C</div></td><td>Motor</td><td><span class="ck-badge ck-tone-reject">Attention</span></td><td class="ck-num">92.4</td><td style="width:48px"><button class="ck-btn ck-btn-ghost ck-btn-icon" aria-label="Actions"><svg class="ck-ic"><!-- lucide icon --></svg></button></td></tr>
+<tr><td><div class="ck-strong">Oil level</div><div class="ck-sub">Condition</div></td><td>Gearbox</td><td><span class="ck-badge ck-tone-accept">OK</span></td><td class="ck-num">—</td><td><button class="ck-btn ck-btn-ghost ck-btn-icon" aria-label="Actions"><svg class="ck-ic"><!-- lucide icon --></svg></button></td></tr>
+<tr><td><div class="ck-strong">Belt tension</div><div class="ck-sub">Observation</div></td><td>Drive</td><td><span class="ck-badge">Pending</span></td><td class="ck-num">—</td><td><button class="ck-btn ck-btn-ghost ck-btn-icon" aria-label="Actions"><svg class="ck-ic"><!-- lucide icon --></svg></button></td></tr>
+</tbody></table>
+</div>
+```
 
 ### Tabs
 
 Switch between views of the SAME object (Overview / History / Work orders): segmented control on a `muted` track, 36px. Max 5 tabs. Not for navigation between pages (that is the Sidebar) and not for filtering a list (that is Pills).
 
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+<Tabs defaultValue="routes">
+  <TabsList><TabsTrigger value="routes">Routes</TabsTrigger><TabsTrigger value="history">History</TabsTrigger></TabsList>
+  <TabsContent value="routes">…</TabsContent>
+</Tabs>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage">
+<div class="ck-tabs"><button class="ck-tab on">Overview</button><button class="ck-tab">History</button><button class="ck-tab">Work orders</button></div>
+</div>
+```
+
 ### Tooltip
 
 Ink background, white 12px text, `radius-md`. Only to name an icon-only button or explain a truncated value. Never holds information you can't get otherwise (touch devices don't hover).
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+
+<Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label="Export"><Download /></Button></TooltipTrigger><TooltipContent>Export</TooltipContent></Tooltip>
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="Settings"><svg class="ck-ic"><!-- lucide icon --></svg></button><span class="ck-tip">Route settings</span></div>
+```
 
 ## Tokens
 

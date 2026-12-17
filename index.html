@@ -48,7 +48,7 @@ h2.sec{font-size:26px;margin:56px 0 16px;padding-top:8px} h2.grp{font-size:13px;
 .sw .chip{height:56px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);margin-bottom:8px} .sw b{display:block;font-size:13px} .sw code{font-size:11px;color:var(--muted-foreground)} .sw p,.ty p{font-size:12px;color:var(--muted-foreground);margin:4px 0 0}
 .ty{background:var(--card);border-radius:14px;box-shadow:var(--shadow-card);padding:14px 18px;margin-bottom:10px} .ty code{font-size:11px;color:var(--muted-foreground)}
 .comp{background:var(--card);border-radius:16px;box-shadow:var(--shadow-card);margin-bottom:18px;overflow:hidden} .ch{display:flex;gap:12px;align-items:baseline;padding:16px 24px 0} .ch h3{margin:0;font-size:17px} .ch span{font-size:12px;color:var(--muted-foreground)}
-.cp{padding:8px 8px;background:var(--background);margin:12px 16px;border-radius:12px;overflow:auto} .md{padding:0 24px 16px;font-size:13px} .md h1{display:none}
+.cp{padding:8px 8px;background:var(--background);margin:12px 16px;border-radius:12px;overflow:auto} .md{padding:0 24px 16px;font-size:13px} .md h1{display:none} .tools{display:flex;gap:8px;align-items:center;padding:0 24px 18px} .tb{font:inherit;font-size:12px;font-weight:500;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);cursor:pointer} .tb:hover{background:var(--primary-muted);color:var(--primary-deep)} .ok{font-size:12px;color:var(--success-fg)} .code{padding:0 24px 20px} .code pre{background:#14161f;color:#e7e9f2;border-radius:10px;padding:14px;overflow:auto;font-size:12px;line-height:1.5;margin:4px 0 12px} .cl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
 @media(max-width:860px){.side{position:static;width:auto} main{margin:0;padding:20px} .hero{flex-direction:column;align-items:flex-start}}
 </style></head><body>
 <nav class="side"><img src="assets/cosito-wordmark-purple.webp" alt="cosito"><div class="sub">UX Guidelines · web + mobile</div>
@@ -74,7 +74,14 @@ If a request conflicts with them, say so before building.</pre>
 </div>
 </div><div class="md" data-md="# Logo
 The three logo files and the ground each one goes on. The white wordmark is invisible on white: it only goes on `primary` (#8647E8), `primary-deep` or a dark photo. Symbol for icons and the sidebar; wordmark for login, PDFs and documents. Never recolor, stretch or add a tagline (the old &quot;AI-Powered Sensors&quot; line is retired).
-"></div></section><h2 class="grp" id="g-actions">Actions</h2><section class="comp" id="c-Button"><div class="ch"><h3>Button</h3><span>primary · outline · secondary · ghost · destructive · link</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;lg-row&quot;&gt;
+  &lt;div&gt;&lt;div class=&quot;lg-tile lg-light&quot;&gt;&lt;img class=&quot;sym&quot; src=&quot;assets/cosito-symbol.png&quot; alt=&quot;Cosito symbol&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lg-cap&quot;&gt;Symbol · on white or cream&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;lg-tile lg-light&quot;&gt;&lt;img src=&quot;assets/cosito-wordmark-purple.webp&quot; alt=&quot;Cosito wordmark, purple&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lg-cap&quot;&gt;Wordmark purple · on white or cream&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;lg-tile lg-brand&quot;&gt;&lt;img src=&quot;assets/cosito-wordmark-white.webp&quot; alt=&quot;Cosito wordmark, white&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lg-cap&quot;&gt;Wordmark white · only on purple or dark&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Logo
+
+The three logo files and the ground each one goes on. The white wordmark is invisible on white: it only goes on `primary` (#8647E8), `primary-deep` or a dark photo. Symbol for icons and the sidebar; wordmark for login, PDFs and documents. Never recolor, stretch or add a tagline (the old &quot;AI-Powered Sensors&quot; line is retired).
+</textarea></section><h2 class="grp" id="g-actions">Actions</h2><section class="comp" id="c-Button"><div class="ch"><h3>Button</h3><span>primary · outline · secondary · ghost · destructive · link</span></div><div class="cp">
 <div class="ck-stage">
 <div class="ck-cap">Variants · default size 40px</div>
 <button class="ck-btn ck-btn-primary"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New route</button>
@@ -108,7 +115,80 @@ Sizes: `sm` 36px (filters, toolbars), `default` 40px, `lg` 48px (auth, single-ac
 - Icons: lucide-react at 16px, left of the label. No emoji.
 - Order in a row: Cancel/secondary on the left, primary on the right.
 - Loading: keep the width, swap the icon for `&lt;Spinner&gt;`, disable.
-"></div></section><section class="comp" id="c-DropdownMenu"><div class="ch"><h3>DropdownMenu</h3><span>Actions, not values · ⋯ button → menu</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Button } from &quot;@/components/ui/button&quot;;
+
+&lt;Button&gt;New route&lt;/Button&gt;                       {/* primary: one per view */}
+&lt;Button variant=&quot;outline&quot;&gt;Export&lt;/Button&gt;
+&lt;Button variant=&quot;ghost&quot;&gt;Cancel&lt;/Button&gt;
+&lt;Button variant=&quot;destructive&quot;&gt;Delete&lt;/Button&gt;
+&lt;Button variant=&quot;link&quot;&gt;View history&lt;/Button&gt;
+&lt;Button size=&quot;sm&quot;&gt;Save&lt;/Button&gt;   {/* sizes: sm 36 · default 40 · lg 48 · icon 40 */}</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Variants · default size 40px&lt;/div&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;New route&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Export&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-secondary&quot;&gt;Duplicate&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-ghost&quot;&gt;Cancel&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-destructive&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Delete&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-link&quot;&gt;View history&lt;/button&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Sizes · sm 36 · default 40 · lg 48 · icon 40 · disabled&lt;/div&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary ck-btn-sm&quot;&gt;Save&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Save&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary ck-btn-lg&quot;&gt;Save&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-outline ck-btn-icon&quot; aria-label=&quot;More&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot; disabled&gt;Save&lt;/button&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Button
+
+The one clickable action on web: `&lt;Button&gt;` from `@/components/ui/button`, never a hand-styled `&lt;button className=&quot;bg-… rounded-…&quot;&gt;`.
+
+| Variant | Use for | Rule |
+|---|---|---|
+| `default` (primary) | The action the page exists for: Save, New route, Start | **One per view.** |
+| `outline` | Second actions next to the primary: Export, Edit | Default choice when unsure. |
+| `secondary` | Neutral actions inside cards | |
+| `ghost` | Cancel, icon buttons in table rows, toolbar icons | |
+| `destructive` | Delete, Discard, Remove | Soft red fill (`danger-bg`), never solid red. Always behind a ConfirmDialog. |
+| `link` | Inline &quot;View history&quot; inside text | |
+
+Sizes: `sm` 36px (filters, toolbars), `default` 40px, `lg` 48px (auth, single-action screens), `icon` 40×40 (needs `aria-label`).
+
+- Labels: verb first, sentence case, 1–3 words (&quot;New route&quot;, not &quot;Create New Route&quot; or &quot;OK&quot;).
+- Icons: lucide-react at 16px, left of the label. No emoji.
+- Order in a row: Cancel/secondary on the left, primary on the right.
+- Loading: keep the width, swap the icon for `&lt;Spinner&gt;`, disable.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Button } from &quot;@/components/ui/button&quot;;
+
+&lt;Button&gt;New route&lt;/Button&gt;                       {/* primary: one per view */}
+&lt;Button variant=&quot;outline&quot;&gt;Export&lt;/Button&gt;
+&lt;Button variant=&quot;ghost&quot;&gt;Cancel&lt;/Button&gt;
+&lt;Button variant=&quot;destructive&quot;&gt;Delete&lt;/Button&gt;
+&lt;Button variant=&quot;link&quot;&gt;View history&lt;/Button&gt;
+&lt;Button size=&quot;sm&quot;&gt;Save&lt;/Button&gt;   {/* sizes: sm 36 · default 40 · lg 48 · icon 40 */}
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Variants · default size 40px&lt;/div&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;New route&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Export&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-secondary&quot;&gt;Duplicate&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-ghost&quot;&gt;Cancel&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-destructive&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Delete&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-link&quot;&gt;View history&lt;/button&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Sizes · sm 36 · default 40 · lg 48 · icon 40 · disabled&lt;/div&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary ck-btn-sm&quot;&gt;Save&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Save&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary ck-btn-lg&quot;&gt;Save&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-outline ck-btn-icon&quot; aria-label=&quot;More&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot; disabled&gt;Save&lt;/button&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-DropdownMenu"><div class="ch"><h3>DropdownMenu</h3><span>Actions, not values · ⋯ button → menu</span></div><div class="cp">
 <div class="ck-stage" style="align-items:flex-start">
 <button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="Row actions"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
 <div class="ck-menu">
@@ -125,7 +205,66 @@ A list of ACTIONS behind a button, never a list of values (`@/components/ui/drop
 - Trigger: an `outline` or `ghost` icon button with ⋯ (`MoreHorizontal`/`MoreVertical`), `aria-label` &quot;Actions&quot;.
 - Items: lucide icon 16px + verb (&quot;Edit route&quot;). Destructive items go last, after a separator, in `danger-fg`, and open a ConfirmDialog.
 - Max ~7 items. If you need a value picker, that is a Select.
-"></div></section><section class="comp" id="c-Pill"><div class="ch"><h3>Pill</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from &quot;@/components/ui/dropdown-menu&quot;;
+
+{/* Menus of ACTIONS. To pick a value use CositoSelect. */}
+&lt;DropdownMenu&gt;
+  &lt;DropdownMenuTrigger asChild&gt;&lt;Button variant=&quot;outline&quot; size=&quot;icon&quot; aria-label=&quot;More&quot;&gt;&lt;MoreVertical /&gt;&lt;/Button&gt;&lt;/DropdownMenuTrigger&gt;
+  &lt;DropdownMenuContent align=&quot;end&quot;&gt;
+    &lt;DropdownMenuItem&gt;Edit route&lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuItem&gt;Duplicate&lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuSeparator /&gt;
+    &lt;DropdownMenuItem className=&quot;text-danger-fg&quot;&gt;Delete&lt;/DropdownMenuItem&gt;
+  &lt;/DropdownMenuContent&gt;
+&lt;/DropdownMenu&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;button class=&quot;ck-btn ck-btn-outline ck-btn-icon&quot; aria-label=&quot;Row actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div class=&quot;ck-menu&quot;&gt;
+&lt;div class=&quot;ck-item&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Edit route&lt;/div&gt;
+&lt;div class=&quot;ck-item is-hl&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+&lt;div class=&quot;ck-item&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Export PDF&lt;/div&gt;
+&lt;div class=&quot;ck-sep&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-item is-danger&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Delete&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### DropdownMenu
+
+A list of ACTIONS behind a button, never a list of values (`@/components/ui/dropdown-menu`).
+
+- Trigger: an `outline` or `ghost` icon button with ⋯ (`MoreHorizontal`/`MoreVertical`), `aria-label` &quot;Actions&quot;.
+- Items: lucide icon 16px + verb (&quot;Edit route&quot;). Destructive items go last, after a separator, in `danger-fg`, and open a ConfirmDialog.
+- Max ~7 items. If you need a value picker, that is a Select.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from &quot;@/components/ui/dropdown-menu&quot;;
+
+{/* Menus of ACTIONS. To pick a value use CositoSelect. */}
+&lt;DropdownMenu&gt;
+  &lt;DropdownMenuTrigger asChild&gt;&lt;Button variant=&quot;outline&quot; size=&quot;icon&quot; aria-label=&quot;More&quot;&gt;&lt;MoreVertical /&gt;&lt;/Button&gt;&lt;/DropdownMenuTrigger&gt;
+  &lt;DropdownMenuContent align=&quot;end&quot;&gt;
+    &lt;DropdownMenuItem&gt;Edit route&lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuItem&gt;Duplicate&lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuSeparator /&gt;
+    &lt;DropdownMenuItem className=&quot;text-danger-fg&quot;&gt;Delete&lt;/DropdownMenuItem&gt;
+  &lt;/DropdownMenuContent&gt;
+&lt;/DropdownMenu&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;button class=&quot;ck-btn ck-btn-outline ck-btn-icon&quot; aria-label=&quot;Row actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div class=&quot;ck-menu&quot;&gt;
+&lt;div class=&quot;ck-item&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Edit route&lt;/div&gt;
+&lt;div class=&quot;ck-item is-hl&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Duplicate&lt;/div&gt;
+&lt;div class=&quot;ck-item&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Export PDF&lt;/div&gt;
+&lt;div class=&quot;ck-sep&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-item is-danger&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Delete&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Pill"><div class="ch"><h3>Pill</h3><span></span></div><div class="cp">
 <div class="ck-stage">
 <div class="ck-cap">Filter pills · one row above a list</div>
 <button class="ck-pill ck-pill-on">All <span class="ck-n">21</span></button>
@@ -136,7 +275,42 @@ A list of ACTIONS behind a button, never a list of values (`@/components/ui/drop
 </div>
 </div><div class="md" data-md="# Pill
 Rounded 32px chips for filters and quick toggles above a list (`@/components/ui/pill`). Selected = `primary` variant; others `outline`. Show the count inside. A row of Pills replaces a dropdown when there are ≤5 options that people switch between often. Not for actions that change data: use Button.
-"></div></section><section class="comp" id="c-SaveBar"><div class="ch"><h3>SaveBar</h3><span>Every page that edits: top-right, sticky</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Pill } from &quot;@/components/ui/pill&quot;;
+
+&lt;Pill&gt;All&lt;/Pill&gt;                      {/* variant: outline (default) | primary | success | danger | ghost */}
+&lt;Pill variant=&quot;primary&quot;&gt;This week&lt;/Pill&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Filter pills · one row above a list&lt;/div&gt;
+&lt;button class=&quot;ck-pill ck-pill-on&quot;&gt;All &lt;span class=&quot;ck-n&quot;&gt;21&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;Attention &lt;span class=&quot;ck-n&quot;&gt;3&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;Pending &lt;span class=&quot;ck-n&quot;&gt;12&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;Done &lt;span class=&quot;ck-n&quot;&gt;6&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;More filters&lt;/button&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Pill
+
+Rounded 32px chips for filters and quick toggles above a list (`@/components/ui/pill`). Selected = `primary` variant; others `outline`. Show the count inside. A row of Pills replaces a dropdown when there are ≤5 options that people switch between often. Not for actions that change data: use Button.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Pill } from &quot;@/components/ui/pill&quot;;
+
+&lt;Pill&gt;All&lt;/Pill&gt;                      {/* variant: outline (default) | primary | success | danger | ghost */}
+&lt;Pill variant=&quot;primary&quot;&gt;This week&lt;/Pill&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Filter pills · one row above a list&lt;/div&gt;
+&lt;button class=&quot;ck-pill ck-pill-on&quot;&gt;All &lt;span class=&quot;ck-n&quot;&gt;21&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;Attention &lt;span class=&quot;ck-n&quot;&gt;3&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;Pending &lt;span class=&quot;ck-n&quot;&gt;12&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;Done &lt;span class=&quot;ck-n&quot;&gt;6&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-pill&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;More filters&lt;/button&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-SaveBar"><div class="ch"><h3>SaveBar</h3><span>Every page that edits: top-right, sticky</span></div><div class="cp">
 <div class="ck-stage" style="flex-direction:column;align-items:stretch;gap:20px">
 <div class="ck-cap">Nothing changed · Save disabled, no Discard</div>
 <div class="ck-savebar"><span class="ck-sticky-note">Sticky</span>
@@ -172,7 +346,108 @@ Order, left to right: status text (&quot;All changes saved&quot; / &quot;3 unsav
 - Leaving with unsaved changes asks &quot;Discard 3 unsaved changes?&quot;.
 - Page actions that are not saving (Export, Duplicate, Delete) go in a ⋯ menu to the left of the status.
 See the &quot;Where actions go&quot; section for drawers, dialogs, wizards and mobile.
-"></div></section><h2 class="grp" id="g-forms">Forms</h2><section class="comp" id="c-Combobox"><div class="ch"><h3>Combobox</h3><span>Searchable select: more than ~8 options</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { PageHeader } from &quot;@/pages/inspections-v2/ui&quot;;
+import { SaveControls, WithSaveBar } from &quot;@/pages/inspections-v2/SaveBar&quot;;
+
+{/* Every page that edits: Save lives in the sticky header, top-right. Never a second Save. */}
+&lt;WithSaveBar&gt;
+  &lt;PageHeader
+    icon={UserCheck}
+    title=&quot;Route access&quot;
+    sticky
+    actions={&lt;&gt;
+      &lt;Button asChild variant=&quot;outline&quot;&gt;&lt;Link to={back.to}&gt;&lt;ArrowLeft /&gt; {back.label}&lt;/Link&gt;&lt;/Button&gt;
+      &lt;SaveControls /&gt;   {/* status · Discard changes · Save */}
+    &lt;/&gt;}
+  /&gt;
+  …
+&lt;/WithSaveBar&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;flex-direction:column;align-items:stretch;gap:20px&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Nothing changed · Save disabled, no Discard&lt;/div&gt;
+&lt;div class=&quot;ck-savebar&quot;&gt;&lt;span class=&quot;ck-sticky-note&quot;&gt;Sticky&lt;/span&gt;
+  &lt;div style=&quot;flex:1&quot;&gt;&lt;div class=&quot;ck-crumb&quot;&gt;Routes&lt;/div&gt;&lt;h2&gt;Compressor round&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck-savebar-actions&quot;&gt;
+  &lt;span class=&quot;ck-status&quot;&gt;All changes saved&lt;/span&gt;
+  &lt;button class=&quot;ck-btn ck-btn-primary&quot; disabled&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;With edits&lt;/div&gt;
+&lt;div class=&quot;ck-savebar&quot;&gt;
+  &lt;div style=&quot;flex:1&quot;&gt;&lt;div class=&quot;ck-crumb&quot;&gt;Routes&lt;/div&gt;&lt;h2&gt;Compressor round&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck-savebar-actions&quot;&gt;
+  &lt;span class=&quot;ck-status dirty&quot;&gt;3 unsaved&lt;/span&gt;
+  &lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;Discard changes&lt;/button&gt;
+  &lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;A record that is filled and sent&lt;/div&gt;
+&lt;div class=&quot;ck-savebar&quot;&gt;
+  &lt;div style=&quot;flex:1&quot;&gt;&lt;div class=&quot;ck-crumb&quot;&gt;PO 4512&lt;/div&gt;&lt;h2&gt;Receiving&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck-savebar-actions&quot;&gt;
+  &lt;span class=&quot;ck-status dirty&quot;&gt;Draft&lt;/span&gt;
+  &lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;Save draft&lt;/button&gt;
+  &lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Submit&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### SaveBar
+
+Where Save lives on every web page that edits something: the page header, top-right, sticky while scrolling (`inspections-v2/SaveBar.tsx` `SaveControls`, `settings/SettingsSaveBar.tsx`).
+
+Order, left to right: status text (&quot;All changes saved&quot; / &quot;3 unsaved changes&quot; / &quot;Draft&quot;) → **Discard changes** (outline, only when there are edits) → **Save** (primary, disabled when nothing changed). For records: **Save draft** (outline) → **Submit** (primary).
+
+- One per page. Never a second Save at the bottom or a second bar that appears on scroll.
+- Labels never change per screen: &quot;Save&quot;, not &quot;Save hierarchy (3)&quot; — the count goes in the status text.
+- Leaving with unsaved changes asks &quot;Discard 3 unsaved changes?&quot;.
+- Page actions that are not saving (Export, Duplicate, Delete) go in a ⋯ menu to the left of the status.
+See the &quot;Where actions go&quot; section for drawers, dialogs, wizards and mobile.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { PageHeader } from &quot;@/pages/inspections-v2/ui&quot;;
+import { SaveControls, WithSaveBar } from &quot;@/pages/inspections-v2/SaveBar&quot;;
+
+{/* Every page that edits: Save lives in the sticky header, top-right. Never a second Save. */}
+&lt;WithSaveBar&gt;
+  &lt;PageHeader
+    icon={UserCheck}
+    title=&quot;Route access&quot;
+    sticky
+    actions={&lt;&gt;
+      &lt;Button asChild variant=&quot;outline&quot;&gt;&lt;Link to={back.to}&gt;&lt;ArrowLeft /&gt; {back.label}&lt;/Link&gt;&lt;/Button&gt;
+      &lt;SaveControls /&gt;   {/* status · Discard changes · Save */}
+    &lt;/&gt;}
+  /&gt;
+  …
+&lt;/WithSaveBar&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;flex-direction:column;align-items:stretch;gap:20px&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Nothing changed · Save disabled, no Discard&lt;/div&gt;
+&lt;div class=&quot;ck-savebar&quot;&gt;&lt;span class=&quot;ck-sticky-note&quot;&gt;Sticky&lt;/span&gt;
+  &lt;div style=&quot;flex:1&quot;&gt;&lt;div class=&quot;ck-crumb&quot;&gt;Routes&lt;/div&gt;&lt;h2&gt;Compressor round&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck-savebar-actions&quot;&gt;
+  &lt;span class=&quot;ck-status&quot;&gt;All changes saved&lt;/span&gt;
+  &lt;button class=&quot;ck-btn ck-btn-primary&quot; disabled&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;With edits&lt;/div&gt;
+&lt;div class=&quot;ck-savebar&quot;&gt;
+  &lt;div style=&quot;flex:1&quot;&gt;&lt;div class=&quot;ck-crumb&quot;&gt;Routes&lt;/div&gt;&lt;h2&gt;Compressor round&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck-savebar-actions&quot;&gt;
+  &lt;span class=&quot;ck-status dirty&quot;&gt;3 unsaved&lt;/span&gt;
+  &lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;Discard changes&lt;/button&gt;
+  &lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;A record that is filled and sent&lt;/div&gt;
+&lt;div class=&quot;ck-savebar&quot;&gt;
+  &lt;div style=&quot;flex:1&quot;&gt;&lt;div class=&quot;ck-crumb&quot;&gt;PO 4512&lt;/div&gt;&lt;h2&gt;Receiving&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck-savebar-actions&quot;&gt;
+  &lt;span class=&quot;ck-status dirty&quot;&gt;Draft&lt;/span&gt;
+  &lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;Save draft&lt;/button&gt;
+  &lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Submit&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-forms">Forms</h2><section class="comp" id="c-Combobox"><div class="ch"><h3>Combobox</h3><span>Searchable select: more than ~8 options</span></div><div class="cp">
 <div class="ck-stage" style="align-items:flex-start">
 <div class="ck-field"><span class="ck-label">Equipment</span>
 <button class="ck-input ck-select is-open"><span>Compressor C-12</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
@@ -187,7 +462,48 @@ See the &quot;Where actions go&quot; section for drawers, dialogs, wizards and m
 </div>
 </div><div class="md" data-md="# Combobox
 A searchable Select for long lists (equipment, users, timezones, master data). It is `CositoSelect` with `searchable`; use `&lt;Combobox&gt;` when values are not strings (ids). Group options with a section label (area, plant) when the list has a natural grouping.
-"></div></section><section class="comp" id="c-Input"><div class="ch"><h3>Input</h3><span>44px · inset fill · label above</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Combobox } from &quot;@/components/ui/combobox&quot;;
+
+&lt;Combobox items={equipmentItems} value={equipmentId} onChange={setEquipmentId} placeholder=&quot;Search equipment…&quot; /&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Equipment&lt;/span&gt;
+&lt;button class=&quot;ck-input ck-select is-open&quot;&gt;&lt;span&gt;Compressor C-12&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;ck-menu&quot; style=&quot;margin-top:4px&quot;&gt;
+&lt;div class=&quot;ck-menu-search&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;span&gt;Search equipment…&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-menu-label&quot;&gt;Compressor room&lt;/div&gt;
+&lt;div class=&quot;ck-item is-sel&quot;&gt;Compressor C-12&lt;span class=&quot;ck-tick&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-item&quot;&gt;Compressor C-14&lt;/div&gt;
+&lt;div class=&quot;ck-menu-label&quot;&gt;Boiler house&lt;/div&gt;
+&lt;div class=&quot;ck-item is-hl&quot;&gt;Boiler B-2&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Combobox
+
+A searchable Select for long lists (equipment, users, timezones, master data). It is `CositoSelect` with `searchable`; use `&lt;Combobox&gt;` when values are not strings (ids). Group options with a section label (area, plant) when the list has a natural grouping.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Combobox } from &quot;@/components/ui/combobox&quot;;
+
+&lt;Combobox items={equipmentItems} value={equipmentId} onChange={setEquipmentId} placeholder=&quot;Search equipment…&quot; /&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Equipment&lt;/span&gt;
+&lt;button class=&quot;ck-input ck-select is-open&quot;&gt;&lt;span&gt;Compressor C-12&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;ck-menu&quot; style=&quot;margin-top:4px&quot;&gt;
+&lt;div class=&quot;ck-menu-search&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;span&gt;Search equipment…&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-menu-label&quot;&gt;Compressor room&lt;/div&gt;
+&lt;div class=&quot;ck-item is-sel&quot;&gt;Compressor C-12&lt;span class=&quot;ck-tick&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-item&quot;&gt;Compressor C-14&lt;/div&gt;
+&lt;div class=&quot;ck-menu-label&quot;&gt;Boiler house&lt;/div&gt;
+&lt;div class=&quot;ck-item is-hl&quot;&gt;Boiler B-2&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Input"><div class="ch"><h3>Input</h3><span>44px · inset fill · label above</span></div><div class="cp">
 <div class="ck-stage" style="align-items:flex-start">
 <label class="ck-field"><span class="ck-label">Route name</span><input class="ck-input" placeholder="e.g. Weekly compressor round"><span class="ck-help">Shown to technicians on mobile.</span></label>
 <label class="ck-field"><span class="ck-label">Equipment tag</span><input class="ck-input is-focus" value="C-12"><span class="ck-help">Focused</span></label>
@@ -202,7 +518,46 @@ Text and number entry, 44px, `inset` fill that turns white on focus with a 4px s
 - Numbers a person measured use `type=&quot;number&quot;` + `.no-spinner` (no arrows a thumb can nudge).
 - Textarea uses the same class, min 88px tall.
 - Same height as the Select next to it (both 44px, `md`).
-"></div></section><section class="comp" id="c-Select"><div class="ch"><h3>Select</h3><span>CositoSelect · the one dropdown for picking a value</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Input } from &quot;@/components/ui/input&quot;;
+import { Label } from &quot;@/components/ui/label&quot;;
+
+&lt;Label htmlFor=&quot;route-name&quot;&gt;Route name&lt;/Label&gt;
+&lt;Input id=&quot;route-name&quot; placeholder=&quot;e.g. Weekly compressor round&quot; /&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;label class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Route name&lt;/span&gt;&lt;input class=&quot;ck-input&quot; placeholder=&quot;e.g. Weekly compressor round&quot;&gt;&lt;span class=&quot;ck-help&quot;&gt;Shown to technicians on mobile.&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Equipment tag&lt;/span&gt;&lt;input class=&quot;ck-input is-focus&quot; value=&quot;C-12&quot;&gt;&lt;span class=&quot;ck-help&quot;&gt;Focused&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Max temperature (°C)&lt;/span&gt;&lt;input class=&quot;ck-input is-invalid&quot; value=&quot;abc&quot;&gt;&lt;span class=&quot;ck-err&quot;&gt;Enter a number.&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;ck-field&quot; style=&quot;width:580px&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Instructions&lt;/span&gt;&lt;textarea class=&quot;ck-input&quot; placeholder=&quot;What should the technician check?&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Input
+
+Text and number entry, 44px, `inset` fill that turns white on focus with a 4px soft purple ring (`@/components/ui/input`).
+
+- Label always above (13px, 500), never placeholder-as-label.
+- Helper text below in `muted-foreground`; error text below in `danger-fg`, and the field gets `aria-invalid`.
+- Numbers a person measured use `type=&quot;number&quot;` + `.no-spinner` (no arrows a thumb can nudge).
+- Textarea uses the same class, min 88px tall.
+- Same height as the Select next to it (both 44px, `md`).
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Input } from &quot;@/components/ui/input&quot;;
+import { Label } from &quot;@/components/ui/label&quot;;
+
+&lt;Label htmlFor=&quot;route-name&quot;&gt;Route name&lt;/Label&gt;
+&lt;Input id=&quot;route-name&quot; placeholder=&quot;e.g. Weekly compressor round&quot; /&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;label class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Route name&lt;/span&gt;&lt;input class=&quot;ck-input&quot; placeholder=&quot;e.g. Weekly compressor round&quot;&gt;&lt;span class=&quot;ck-help&quot;&gt;Shown to technicians on mobile.&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Equipment tag&lt;/span&gt;&lt;input class=&quot;ck-input is-focus&quot; value=&quot;C-12&quot;&gt;&lt;span class=&quot;ck-help&quot;&gt;Focused&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Max temperature (°C)&lt;/span&gt;&lt;input class=&quot;ck-input is-invalid&quot; value=&quot;abc&quot;&gt;&lt;span class=&quot;ck-err&quot;&gt;Enter a number.&lt;/span&gt;&lt;/label&gt;
+&lt;label class=&quot;ck-field&quot; style=&quot;width:580px&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Instructions&lt;/span&gt;&lt;textarea class=&quot;ck-input&quot; placeholder=&quot;What should the technician check?&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Select"><div class="ch"><h3>Select</h3><span>CositoSelect · the one dropdown for picking a value</span></div><div class="cp">
 <div class="ck-stage" style="align-items:flex-start">
 <div class="ck-field"><span class="ck-label">Area</span><button class="ck-input ck-select"><span>Compressor room</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
 <div class="ck-field"><span class="ck-label">Frequency</span><button class="ck-input ck-select"><span class="ck-placeholder">Select…</span><span class="ck-chev"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
@@ -228,7 +583,75 @@ Tones: use `default`. `paper`, `violet` and `blue` exist only for legacy editors
 - More than ~8 options → `searchable` (see Combobox).
 - ≤5 options people toggle often → Pills or Tabs instead.
 - On mobile → Bottom sheet (MobileSheet), not a popover.
-"></div></section><section class="comp" id="c-Switch"><div class="ch"><h3>Switch</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { CositoSelect } from &quot;@/components/ui/select&quot;;
+
+{/* The ONLY value dropdown. Never a native &lt;select&gt; or a Radix Select. */}
+&lt;CositoSelect
+  value={unit}
+  onValueChange={setUnit}
+  options={[{ value: &quot;C&quot;, label: &quot;°C&quot; }, { value: &quot;F&quot;, label: &quot;°F&quot; }]}
+  size=&quot;md&quot;          // md 44 (forms) · row 40 · sm 36 (filters) · xs 32 (in-row)
+  searchable={false} // true for long lists (equipment, timezones)
+/&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Area&lt;/span&gt;&lt;button class=&quot;ck-input ck-select&quot;&gt;&lt;span&gt;Compressor room&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Frequency&lt;/span&gt;&lt;button class=&quot;ck-input ck-select&quot;&gt;&lt;span class=&quot;ck-placeholder&quot;&gt;Select…&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Unit&lt;/span&gt;
+&lt;button class=&quot;ck-input ck-select is-open&quot;&gt;&lt;span&gt;°C&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;ck-menu&quot; style=&quot;margin-top:4px&quot;&gt;
+&lt;div class=&quot;ck-item is-sel&quot;&gt;°C&lt;span class=&quot;ck-tick&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-item is-hl&quot;&gt;°F&lt;/div&gt;
+&lt;div class=&quot;ck-item&quot;&gt;K&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-col&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Filter sizes&lt;/span&gt;
+&lt;button class=&quot;ck-input ck-select ck-select-sm&quot; style=&quot;width:180px&quot;&gt;&lt;span&gt;Last 30 days&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-input ck-select ck-select-xs&quot; style=&quot;width:140px&quot;&gt;&lt;span&gt;Any status&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Select
+
+Pick ONE value from a list: `&lt;CositoSelect&gt;` from `@/components/ui/select`. **The only dropdown for values.** Never a native `&lt;select&gt;`, never a hand-made popover.
+
+Sizes match the control beside it: `md` 44px (forms, default), `sm` 36px (filter bars), `xs` 32px (inside table rows). `row` (40px) is only for the Goods Movement template editor.
+
+Tones: use `default`. `paper`, `violet` and `blue` exist only for legacy editors and must not be used in new screens (they hard-code #e3ddd1, #e0d4fb, #cfe8f7).
+
+- Placeholder &quot;Select…&quot; when empty.
+- More than ~8 options → `searchable` (see Combobox).
+- ≤5 options people toggle often → Pills or Tabs instead.
+- On mobile → Bottom sheet (MobileSheet), not a popover.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { CositoSelect } from &quot;@/components/ui/select&quot;;
+
+{/* The ONLY value dropdown. Never a native &lt;select&gt; or a Radix Select. */}
+&lt;CositoSelect
+  value={unit}
+  onValueChange={setUnit}
+  options={[{ value: &quot;C&quot;, label: &quot;°C&quot; }, { value: &quot;F&quot;, label: &quot;°F&quot; }]}
+  size=&quot;md&quot;          // md 44 (forms) · row 40 · sm 36 (filters) · xs 32 (in-row)
+  searchable={false} // true for long lists (equipment, timezones)
+/&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Area&lt;/span&gt;&lt;button class=&quot;ck-input ck-select&quot;&gt;&lt;span&gt;Compressor room&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Frequency&lt;/span&gt;&lt;button class=&quot;ck-input ck-select&quot;&gt;&lt;span class=&quot;ck-placeholder&quot;&gt;Select…&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-field&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Unit&lt;/span&gt;
+&lt;button class=&quot;ck-input ck-select is-open&quot;&gt;&lt;span&gt;°C&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;ck-menu&quot; style=&quot;margin-top:4px&quot;&gt;
+&lt;div class=&quot;ck-item is-sel&quot;&gt;°C&lt;span class=&quot;ck-tick&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-item is-hl&quot;&gt;°F&lt;/div&gt;
+&lt;div class=&quot;ck-item&quot;&gt;K&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-col&quot;&gt;&lt;span class=&quot;ck-label&quot;&gt;Filter sizes&lt;/span&gt;
+&lt;button class=&quot;ck-input ck-select ck-select-sm&quot; style=&quot;width:180px&quot;&gt;&lt;span&gt;Last 30 days&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ck-input ck-select ck-select-xs&quot; style=&quot;width:140px&quot;&gt;&lt;span&gt;Any status&lt;/span&gt;&lt;span class=&quot;ck-chev&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Switch"><div class="ch"><h3>Switch</h3><span></span></div><div class="cp">
 <div class="ck-stage">
 <div class="ck-cap">Switch · applies immediately</div>
 <span class="ck-checkrow"><button class="ck-switch on" role="switch" aria-checked="true"><i></i></button>Photo required</span>
@@ -239,7 +662,40 @@ Tones: use `default`. `paper`, `violet` and `blue` exist only for legacy editors
 </div>
 </div><div class="md" data-md="# Switch &amp; Checkbox
 **Switch** = a setting that takes effect immediately (Photo required, Notify supervisor). **Checkbox** = choices inside a form that is saved with a button, or multi-select in a list. Label to the right, 14px. Never use a Switch for &quot;I agree&quot;.
-"></div></section><h2 class="grp" id="g-navigation">Navigation</h2><section class="comp" id="c-Sidebar"><div class="ch"><h3>Sidebar</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Switch } from &quot;@/components/ui/switch&quot;;
+
+&lt;Switch checked={enabled} onCheckedChange={setEnabled} /&gt;  {/* saves itself; confirm with a &quot;Saved&quot; toast */}</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Switch · applies immediately&lt;/div&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;button class=&quot;ck-switch on&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;Photo required&lt;/span&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;button class=&quot;ck-switch&quot; role=&quot;switch&quot; aria-checked=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;Notify supervisor&lt;/span&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Checkbox · part of a form that is saved&lt;/div&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;span class=&quot;ck-check on&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;Motor&lt;/span&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;span class=&quot;ck-check&quot;&gt;&lt;/span&gt;Gearbox&lt;/span&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Switch
+
+**Switch** = a setting that takes effect immediately (Photo required, Notify supervisor). **Checkbox** = choices inside a form that is saved with a button, or multi-select in a list. Label to the right, 14px. Never use a Switch for &quot;I agree&quot;.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Switch } from &quot;@/components/ui/switch&quot;;
+
+&lt;Switch checked={enabled} onCheckedChange={setEnabled} /&gt;  {/* saves itself; confirm with a &quot;Saved&quot; toast */}
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Switch · applies immediately&lt;/div&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;button class=&quot;ck-switch on&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;Photo required&lt;/span&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;button class=&quot;ck-switch&quot; role=&quot;switch&quot; aria-checked=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;Notify supervisor&lt;/span&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Checkbox · part of a form that is saved&lt;/div&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;span class=&quot;ck-check on&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;Motor&lt;/span&gt;
+&lt;span class=&quot;ck-checkrow&quot;&gt;&lt;span class=&quot;ck-check&quot;&gt;&lt;/span&gt;Gearbox&lt;/span&gt;
+&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-navigation">Navigation</h2><section class="comp" id="c-Sidebar"><div class="ch"><h3>Sidebar</h3><span></span></div><div class="cp">
 <div style="display:flex">
 <nav class="ck-side">
 <div class="ck-brand"><img src="assets/cosito-symbol.png" alt=""><div><b>ACME Corp</b><span>Ciudad Juárez Plant</span></div></div>
@@ -252,20 +708,107 @@ Tones: use `default`. `paper`, `violet` and `blue` exist only for legacy editors
 </nav></div>
 </div><div class="md" data-md="# Sidebar
 Web navigation (`components/layout/Sidebar.tsx`): 240px white column, Cosito symbol (`cosito-symbol.png`, 32px) + workspace and plant, nav items 40px with lucide icon, active item = `primary-muted` fill + `primary-deep` text. Groups (&quot;SETUP&quot;) as 10px uppercase labels. Collapses to an icon rail; on phones it is a drawer over the `overlay` scrim. Every web app (Plant Inspections, Production Formats, Goods Movement) uses this same sidebar.
-"></div></section><section class="comp" id="c-Tabs"><div class="ch"><h3>Tabs</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// The app shell already renders it: src/components/layout/Sidebar.tsx (inside AppShell). Do not build another.</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div style=&quot;display:flex&quot;&gt;
+&lt;nav class=&quot;ck-side&quot;&gt;
+&lt;div class=&quot;ck-brand&quot;&gt;&lt;img src=&quot;assets/cosito-symbol.png&quot; alt=&quot;&quot;&gt;&lt;div&gt;&lt;b&gt;ACME Corp&lt;/b&gt;&lt;span&gt;Ciudad Juárez Plant&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;a class=&quot;ck-nav on&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Home&lt;/a&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Inspection routes&lt;/a&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Reports&lt;/a&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Work orders&lt;/a&gt;
+&lt;div class=&quot;ck-navgroup&quot;&gt;Setup&lt;/div&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Equipment hierarchy&lt;/a&gt;
+&lt;/nav&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Sidebar
+
+Web navigation (`components/layout/Sidebar.tsx`): 240px white column, Cosito symbol (`cosito-symbol.png`, 32px) + workspace and plant, nav items 40px with lucide icon, active item = `primary-muted` fill + `primary-deep` text. Groups (&quot;SETUP&quot;) as 10px uppercase labels. Collapses to an icon rail; on phones it is a drawer over the `overlay` scrim. Every web app (Plant Inspections, Production Formats, Goods Movement) uses this same sidebar.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// The app shell already renders it: src/components/layout/Sidebar.tsx (inside AppShell). Do not build another.
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div style=&quot;display:flex&quot;&gt;
+&lt;nav class=&quot;ck-side&quot;&gt;
+&lt;div class=&quot;ck-brand&quot;&gt;&lt;img src=&quot;assets/cosito-symbol.png&quot; alt=&quot;&quot;&gt;&lt;div&gt;&lt;b&gt;ACME Corp&lt;/b&gt;&lt;span&gt;Ciudad Juárez Plant&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;a class=&quot;ck-nav on&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Home&lt;/a&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Inspection routes&lt;/a&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Reports&lt;/a&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Work orders&lt;/a&gt;
+&lt;div class=&quot;ck-navgroup&quot;&gt;Setup&lt;/div&gt;
+&lt;a class=&quot;ck-nav&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Equipment hierarchy&lt;/a&gt;
+&lt;/nav&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Tabs"><div class="ch"><h3>Tabs</h3><span></span></div><div class="cp">
 <div class="ck-stage">
 <div class="ck-tabs"><button class="ck-tab on">Overview</button><button class="ck-tab">History</button><button class="ck-tab">Work orders</button></div>
 </div>
 </div><div class="md" data-md="# Tabs
 Switch between views of the SAME object (Overview / History / Work orders): segmented control on a `muted` track, 36px. Max 5 tabs. Not for navigation between pages (that is the Sidebar) and not for filtering a list (that is Pills).
-"></div></section><h2 class="grp" id="g-layout">Layout</h2><section class="comp" id="c-Card"><div class="ch"><h3>Card</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Tabs, TabsList, TabsTrigger, TabsContent } from &quot;@/components/ui/tabs&quot;;
+
+&lt;Tabs defaultValue=&quot;routes&quot;&gt;
+  &lt;TabsList&gt;&lt;TabsTrigger value=&quot;routes&quot;&gt;Routes&lt;/TabsTrigger&gt;&lt;TabsTrigger value=&quot;history&quot;&gt;History&lt;/TabsTrigger&gt;&lt;/TabsList&gt;
+  &lt;TabsContent value=&quot;routes&quot;&gt;…&lt;/TabsContent&gt;
+&lt;/Tabs&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-tabs&quot;&gt;&lt;button class=&quot;ck-tab on&quot;&gt;Overview&lt;/button&gt;&lt;button class=&quot;ck-tab&quot;&gt;History&lt;/button&gt;&lt;button class=&quot;ck-tab&quot;&gt;Work orders&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Tabs
+
+Switch between views of the SAME object (Overview / History / Work orders): segmented control on a `muted` track, 36px. Max 5 tabs. Not for navigation between pages (that is the Sidebar) and not for filtering a list (that is Pills).
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from &quot;@/components/ui/tabs&quot;;
+
+&lt;Tabs defaultValue=&quot;routes&quot;&gt;
+  &lt;TabsList&gt;&lt;TabsTrigger value=&quot;routes&quot;&gt;Routes&lt;/TabsTrigger&gt;&lt;TabsTrigger value=&quot;history&quot;&gt;History&lt;/TabsTrigger&gt;&lt;/TabsList&gt;
+  &lt;TabsContent value=&quot;routes&quot;&gt;…&lt;/TabsContent&gt;
+&lt;/Tabs&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-tabs&quot;&gt;&lt;button class=&quot;ck-tab on&quot;&gt;Overview&lt;/button&gt;&lt;button class=&quot;ck-tab&quot;&gt;History&lt;/button&gt;&lt;button class=&quot;ck-tab&quot;&gt;Work orders&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-layout">Layout</h2><section class="comp" id="c-Card"><div class="ch"><h3>Card</h3><span></span></div><div class="cp">
 <div class="ck-stage" style="align-items:stretch">
 <div class="ck-card" style="width:300px"><div style="display:flex;gap:12px;align-items:center"><span class="ck-iconsq"><svg class="ck-ic" width="14" height="14" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><h3 class="ck-card-title">Weekly compressor round</h3></div><p class="ck-card-desc">21 inspection points · 3 equipment</p><div style="margin-top:16px;display:flex;gap:6px"><span class="ck-badge ck-tone-accept">Active</span></div></div>
 <div class="ck-card ck-card-hover" style="width:300px;box-shadow:var(--shadow-card-hover)"><h3 class="ck-card-title">Hover state</h3><p class="ck-card-desc">A clickable card lifts with a faint purple shadow. No border, no left stripe.</p></div>
 </div>
 </div><div class="md" data-md="# Card
 White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no border**, padding 24px (16px when dense). Clickable cards lift to `shadow-card-hover`. Title 18px/600; description 13px muted. An `IconSquare` (28px, primary-muted) may lead the title. Never: colored left stripes, gradients, nested cards.
-"></div></section><section class="comp" id="c-PageHeader"><div class="ch"><h3>PageHeader</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Card } from &quot;@/pages/inspections-v2/ui&quot;;   // or &quot;@/components/ui/card&quot;
+
+&lt;Card&gt;…&lt;/Card&gt;   {/* white, radius-2xl, shadow-card, no border */}</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:stretch&quot;&gt;
+&lt;div class=&quot;ck-card&quot; style=&quot;width:300px&quot;&gt;&lt;div style=&quot;display:flex;gap:12px;align-items:center&quot;&gt;&lt;span class=&quot;ck-iconsq&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h3 class=&quot;ck-card-title&quot;&gt;Weekly compressor round&lt;/h3&gt;&lt;/div&gt;&lt;p class=&quot;ck-card-desc&quot;&gt;21 inspection points · 3 equipment&lt;/p&gt;&lt;div style=&quot;margin-top:16px;display:flex;gap:6px&quot;&gt;&lt;span class=&quot;ck-badge ck-tone-accept&quot;&gt;Active&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-card ck-card-hover&quot; style=&quot;width:300px;box-shadow:var(--shadow-card-hover)&quot;&gt;&lt;h3 class=&quot;ck-card-title&quot;&gt;Hover state&lt;/h3&gt;&lt;p class=&quot;ck-card-desc&quot;&gt;A clickable card lifts with a faint purple shadow. No border, no left stripe.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Card
+
+White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no border**, padding 24px (16px when dense). Clickable cards lift to `shadow-card-hover`. Title 18px/600; description 13px muted. An `IconSquare` (28px, primary-muted) may lead the title. Never: colored left stripes, gradients, nested cards.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Card } from &quot;@/pages/inspections-v2/ui&quot;;   // or &quot;@/components/ui/card&quot;
+
+&lt;Card&gt;…&lt;/Card&gt;   {/* white, radius-2xl, shadow-card, no border */}
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;align-items:stretch&quot;&gt;
+&lt;div class=&quot;ck-card&quot; style=&quot;width:300px&quot;&gt;&lt;div style=&quot;display:flex;gap:12px;align-items:center&quot;&gt;&lt;span class=&quot;ck-iconsq&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h3 class=&quot;ck-card-title&quot;&gt;Weekly compressor round&lt;/h3&gt;&lt;/div&gt;&lt;p class=&quot;ck-card-desc&quot;&gt;21 inspection points · 3 equipment&lt;/p&gt;&lt;div style=&quot;margin-top:16px;display:flex;gap:6px&quot;&gt;&lt;span class=&quot;ck-badge ck-tone-accept&quot;&gt;Active&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-card ck-card-hover&quot; style=&quot;width:300px;box-shadow:var(--shadow-card-hover)&quot;&gt;&lt;h3 class=&quot;ck-card-title&quot;&gt;Hover state&lt;/h3&gt;&lt;p class=&quot;ck-card-desc&quot;&gt;A clickable card lifts with a faint purple shadow. No border, no left stripe.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-PageHeader"><div class="ch"><h3>PageHeader</h3><span></span></div><div class="cp">
 <div class="ck-page">
 <div class="ck-crumb">ACME Corp <span>›</span> Ciudad Juárez Plant</div>
 <div class="ck-ph"><div><h1 class="ck-h1">Inspection routes</h1><p class="ck-lead">Routes your technicians walk, in order.</p></div>
@@ -273,7 +816,34 @@ White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no 
 </div>
 </div><div class="md" data-md="# PageHeader
 Every web page starts the same: breadcrumb (12px muted, `Org › Plant`), H1 28px/700 (24px on small screens), one muted lead line, and actions on the right (outline first, primary last). Page padding 24px top, 32px sides. One H1 per page.
-"></div></section><section class="comp" id="c-PlacementMap"><div class="ch"><h3>PlacementMap</h3><span>Where Save / Submit / Finish go, web and mobile</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { PageHeader } from &quot;@/pages/inspections-v2/ui&quot;;
+
+&lt;PageHeader icon={Route} title=&quot;Inspection routes&quot; subtitle=&quot;Weekly rounds for the compressor room&quot; actions={&lt;Button&gt;New route&lt;/Button&gt;} /&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-page&quot;&gt;
+&lt;div class=&quot;ck-crumb&quot;&gt;ACME Corp &lt;span&gt;›&lt;/span&gt; Ciudad Juárez Plant&lt;/div&gt;
+&lt;div class=&quot;ck-ph&quot;&gt;&lt;div&gt;&lt;h1 class=&quot;ck-h1&quot;&gt;Inspection routes&lt;/h1&gt;&lt;p class=&quot;ck-lead&quot;&gt;Routes your technicians walk, in order.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-actions&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Export&lt;/button&gt;&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;New route&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### PageHeader
+
+Every web page starts the same: breadcrumb (12px muted, `Org › Plant`), H1 28px/700 (24px on small screens), one muted lead line, and actions on the right (outline first, primary last). Page padding 24px top, 32px sides. One H1 per page.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { PageHeader } from &quot;@/pages/inspections-v2/ui&quot;;
+
+&lt;PageHeader icon={Route} title=&quot;Inspection routes&quot; subtitle=&quot;Weekly rounds for the compressor room&quot; actions={&lt;Button&gt;New route&lt;/Button&gt;} /&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-page&quot;&gt;
+&lt;div class=&quot;ck-crumb&quot;&gt;ACME Corp &lt;span&gt;›&lt;/span&gt; Ciudad Juárez Plant&lt;/div&gt;
+&lt;div class=&quot;ck-ph&quot;&gt;&lt;div&gt;&lt;h1 class=&quot;ck-h1&quot;&gt;Inspection routes&lt;/h1&gt;&lt;p class=&quot;ck-lead&quot;&gt;Routes your technicians walk, in order.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-actions&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Export&lt;/button&gt;&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;New route&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-PlacementMap"><div class="ch"><h3>PlacementMap</h3><span>Where Save / Submit / Finish go, web and mobile</span></div><div class="cp">
 <div class="ck-cap" style="padding:16px 16px 0">Web</div>
 <div class="pm">
   <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
@@ -322,7 +892,106 @@ Every web page starts the same: breadcrumb (12px muted, `Org › Plant`), H1 28p
 </div>
 </div><div class="md" data-md="# PlacementMap
 Where the commit action goes on each kind of screen. Anything that edits saves **top-right** (page SaveBar, drawer header, mobile sheet header, mobile Finish). A dialog that asks a question answers **bottom-right**. A phone **sends** with one full-width button at the bottom of the review screen. Full rules, labels and the list of screens to fix: the &quot;Where actions go&quot; section.
-"></div></section><h2 class="grp" id="g-data">Data</h2><section class="comp" id="c-EmptyState"><div class="ch"><h3>EmptyState</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-cap&quot; style=&quot;padding:16px 16px 0&quot;&gt;Web&lt;/div&gt;
+&lt;div class=&quot;pm&quot;&gt;
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:14px;width:70px;height:9px;background:var(--foreground)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-out&quot; style=&quot;left:140px;top:12px;width:34px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:180px;top:12px;width:30px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:44px;width:160px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:58px;width:140px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:72px;width:150px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:86px;width:120px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Page that edits&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;SaveBar top-right, sticky: Discard · Save. Records: Save draft · Submit.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:14px;width:60px;height:9px;background:var(--foreground)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:44px;width:70px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:58px;width:60px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-drawer&quot;&gt;&lt;div class=&quot;pm-out&quot; style=&quot;left:22px;top:10px;width:30px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:58px;top:10px;width:30px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:10px;top:40px;width:76px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:10px;top:54px;width:60px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Side drawer that edits&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Same corner as the page: drawer header, top-right.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-scrim&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-dlg&quot; style=&quot;left:60px;top:30px;width:120px;height:86px&quot;&gt;
+      &lt;div class=&quot;pm-line&quot; style=&quot;left:12px;top:12px;width:70px;height:8px;background:var(--foreground)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:12px;top:28px;width:96px&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;pm-out&quot; style=&quot;left:44px;top:62px;width:30px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:80px;top:62px;width:30px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Dialog (a question)&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Footer bottom-right: Cancel · the verb (&quot;Delete route&quot;).&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:14px;width:60px;height:9px;background:var(--foreground)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:160px;top:16px;width:50px;height:6px;background:var(--success-bg)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:44px;width:160px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:58px;width:120px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-out&quot; style=&quot;left:44px;top:126px;width:30px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:180px;top:126px;width:30px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Wizard&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Back left · Next right at the end of the step. Auto-saved badge top-right, no Save button.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot; style=&quot;padding:0 16px&quot;&gt;Mobile&lt;/div&gt;
+&lt;div class=&quot;pm&quot;&gt;
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-ph&quot; style=&quot;background:var(--overlay)&quot;&gt;&lt;div style=&quot;position:absolute;left:0;right:0;bottom:0;top:46px;background:var(--card);border-radius:12px 12px 0 0&quot;&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:10px;width:20px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:58px;top:7px;width:26px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:34px;width:74px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:48px;width:60px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Edit sheet&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Cancel left · Save top-right, like web.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-ph&quot;&gt;&lt;div class=&quot;pm-bar&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:10px;width:10px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:24px;top:10px;width:22px;background:var(--danger-bg)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:56px;top:7px;width:28px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:40px;width:76px;height:18px;background:var(--inset)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:64px;width:76px;height:18px;background:var(--inset)&quot;&gt;&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;left:0;right:0;bottom:0;height:40px;border-top:1px solid var(--border)&quot;&gt;&lt;div class=&quot;pm-dot&quot; style=&quot;left:37px;top:10px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Capturing&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Finish top-right. Dock = capture only.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-ph&quot;&gt;&lt;div class=&quot;pm-bar&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:38px;width:76px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:52px;width:60px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:66px;width:70px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-out&quot; style=&quot;left:8px;top:122px;width:76px;height:14px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:8px;top:142px;width:76px;height:16px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Review · send&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;One full-width primary at the bottom: Send inspection / Submit.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### PlacementMap
+
+Where the commit action goes on each kind of screen. Anything that edits saves **top-right** (page SaveBar, drawer header, mobile sheet header, mobile Finish). A dialog that asks a question answers **bottom-right**. A phone **sends** with one full-width button at the bottom of the review screen. Full rules, labels and the list of screens to fix: the &quot;Where actions go&quot; section.
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-cap&quot; style=&quot;padding:16px 16px 0&quot;&gt;Web&lt;/div&gt;
+&lt;div class=&quot;pm&quot;&gt;
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:14px;width:70px;height:9px;background:var(--foreground)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-out&quot; style=&quot;left:140px;top:12px;width:34px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:180px;top:12px;width:30px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:44px;width:160px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:58px;width:140px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:72px;width:150px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:86px;width:120px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Page that edits&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;SaveBar top-right, sticky: Discard · Save. Records: Save draft · Submit.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:14px;width:60px;height:9px;background:var(--foreground)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:44px;width:70px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:58px;width:60px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-drawer&quot;&gt;&lt;div class=&quot;pm-out&quot; style=&quot;left:22px;top:10px;width:30px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:58px;top:10px;width:30px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:10px;top:40px;width:76px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:10px;top:54px;width:60px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Side drawer that edits&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Same corner as the page: drawer header, top-right.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-scrim&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-dlg&quot; style=&quot;left:60px;top:30px;width:120px;height:86px&quot;&gt;
+      &lt;div class=&quot;pm-line&quot; style=&quot;left:12px;top:12px;width:70px;height:8px;background:var(--foreground)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:12px;top:28px;width:96px&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;pm-out&quot; style=&quot;left:44px;top:62px;width:30px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:80px;top:62px;width:30px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Dialog (a question)&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Footer bottom-right: Cancel · the verb (&quot;Delete route&quot;).&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-web&quot;&gt;&lt;div class=&quot;pm-side&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:14px;width:60px;height:9px;background:var(--foreground)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:160px;top:16px;width:50px;height:6px;background:var(--success-bg)&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:44px;width:160px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:44px;top:58px;width:120px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-out&quot; style=&quot;left:44px;top:126px;width:30px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:180px;top:126px;width:30px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Wizard&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Back left · Next right at the end of the step. Auto-saved badge top-right, no Save button.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot; style=&quot;padding:0 16px&quot;&gt;Mobile&lt;/div&gt;
+&lt;div class=&quot;pm&quot;&gt;
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-ph&quot; style=&quot;background:var(--overlay)&quot;&gt;&lt;div style=&quot;position:absolute;left:0;right:0;bottom:0;top:46px;background:var(--card);border-radius:12px 12px 0 0&quot;&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:10px;width:20px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:58px;top:7px;width:26px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:34px;width:74px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:48px;width:60px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Edit sheet&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Cancel left · Save top-right, like web.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-ph&quot;&gt;&lt;div class=&quot;pm-bar&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:10px;width:10px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:24px;top:10px;width:22px;background:var(--danger-bg)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:56px;top:7px;width:28px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:40px;width:76px;height:18px;background:var(--inset)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:64px;width:76px;height:18px;background:var(--inset)&quot;&gt;&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;left:0;right:0;bottom:0;height:40px;border-top:1px solid var(--border)&quot;&gt;&lt;div class=&quot;pm-dot&quot; style=&quot;left:37px;top:10px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Capturing&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;Finish top-right. Dock = capture only.&lt;/div&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;pm-f&quot;&gt;&lt;div class=&quot;pm-ph&quot;&gt;&lt;div class=&quot;pm-bar&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:38px;width:76px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:52px;width:60px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-line&quot; style=&quot;left:8px;top:66px;width:70px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;pm-out&quot; style=&quot;left:8px;top:122px;width:76px;height:14px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pm-btn pm-ring&quot; style=&quot;left:8px;top:142px;width:76px;height:16px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;pm-t&quot;&gt;Review · send&lt;/div&gt;&lt;div class=&quot;pm-s&quot;&gt;One full-width primary at the bottom: Send inspection / Submit.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-data">Data</h2><section class="comp" id="c-EmptyState"><div class="ch"><h3>EmptyState</h3><span></span></div><div class="cp">
 <div class="ck-stage" style="flex-direction:column"><div class="ck-cap">Everyday empty list</div><div class="ck-empty">
 <span class="ck-iconsq"><svg class="ck-ic" width="22" height="22" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg></span><h4>No work orders yet</h4>
 <p>Work orders appear here when an inspection finds something out of range.</p>
@@ -336,7 +1005,44 @@ Where the commit action goes on each kind of screen. Anything that edits saves *
 When a list has nothing yet: centred inside a card, 48px IconSquare, 15px/600 title saying what is missing (&quot;No work orders yet&quot;), one 13px sentence saying when it will appear, and at most one primary Button.
 
 **First-run variant:** when the user has never done this (no routes, no inspections yet), replace the IconSquare with Castor Cosito (`castor-cosito-compact.webp`, 120–160px tall) and make the title an invitation (&quot;Start your first inspection&quot;). Use it once per product area, not for filtered lists that happen to be empty.
-"></div></section><section class="comp" id="c-Table"><div class="ch"><h3>Table</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { EmptyState } from &quot;@/pages/inspections-v2/ui&quot;;
+
+&lt;EmptyState&gt;No work orders yet.&lt;/EmptyState&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;flex-direction:column&quot;&gt;&lt;div class=&quot;ck-cap&quot;&gt;Everyday empty list&lt;/div&gt;&lt;div class=&quot;ck-empty&quot;&gt;
+&lt;span class=&quot;ck-iconsq&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h4&gt;No work orders yet&lt;/h4&gt;
+&lt;p&gt;Work orders appear here when an inspection finds something out of range.&lt;/p&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Create work order&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;First run · with Castor Cosito&lt;/div&gt;&lt;div class=&quot;ck-empty&quot;&gt;&lt;img src=&quot;assets/castor-cosito-compact.webp&quot; alt=&quot;&quot; style=&quot;height:150px;width:auto&quot;&gt;&lt;h4&gt;Start your first inspection&lt;/h4&gt;
+&lt;p&gt;Pick a route on your phone and talk while you walk. Cosito fills in every point for you.&lt;/p&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Choose a route&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### EmptyState
+
+When a list has nothing yet: centred inside a card, 48px IconSquare, 15px/600 title saying what is missing (&quot;No work orders yet&quot;), one 13px sentence saying when it will appear, and at most one primary Button.
+
+**First-run variant:** when the user has never done this (no routes, no inspections yet), replace the IconSquare with Castor Cosito (`castor-cosito-compact.webp`, 120–160px tall) and make the title an invitation (&quot;Start your first inspection&quot;). Use it once per product area, not for filtered lists that happen to be empty.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { EmptyState } from &quot;@/pages/inspections-v2/ui&quot;;
+
+&lt;EmptyState&gt;No work orders yet.&lt;/EmptyState&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;flex-direction:column&quot;&gt;&lt;div class=&quot;ck-cap&quot;&gt;Everyday empty list&lt;/div&gt;&lt;div class=&quot;ck-empty&quot;&gt;
+&lt;span class=&quot;ck-iconsq&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;h4&gt;No work orders yet&lt;/h4&gt;
+&lt;p&gt;Work orders appear here when an inspection finds something out of range.&lt;/p&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Create work order&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;First run · with Castor Cosito&lt;/div&gt;&lt;div class=&quot;ck-empty&quot;&gt;&lt;img src=&quot;assets/castor-cosito-compact.webp&quot; alt=&quot;&quot; style=&quot;height:150px;width:auto&quot;&gt;&lt;h4&gt;Start your first inspection&lt;/h4&gt;
+&lt;p&gt;Pick a route on your phone and talk while you walk. Cosito fills in every point for you.&lt;/p&gt;
+&lt;button class=&quot;ck-btn ck-btn-primary&quot;&gt;Choose a route&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Table"><div class="ch"><h3>Table</h3><span></span></div><div class="cp">
 <div class="ck-stage">
 <table class="ck-table">
 <thead><tr><th>Inspection point</th><th>Component</th><th>Status</th><th class="ck-num">Value</th><th></th></tr></thead>
@@ -348,7 +1054,32 @@ When a list has nothing yet: centred inside a card, 48px IconSquare, 15px/600 ti
 </div>
 </div><div class="md" data-md="# Table
 Lists of records on web: white card (`rounded-xl`, `shadow-card`), header row on `inset` with 11px uppercase labels, rows 13px with 12×16 padding and a `border` hairline. Row hover = `inset`. Numbers right-aligned, tabular. Status column = Badge. Row actions = a ghost ⋯ icon button → DropdownMenu at the far right. Name column carries a 12px muted sub-line. No zebra stripes, no vertical lines.
-"></div></section><h2 class="grp" id="g-overlays">Overlays</h2><section class="comp" id="c-Dialog"><div class="ch"><h3>Dialog</h3><span>ConfirmDialog · max 420px</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;table class=&quot;ck-table&quot;&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Inspection point&lt;/th&gt;&lt;th&gt;Component&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th class=&quot;ck-num&quot;&gt;Value&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;div class=&quot;ck-strong&quot;&gt;Bearing temperature&lt;/div&gt;&lt;div class=&quot;ck-sub&quot;&gt;Measurement · °C&lt;/div&gt;&lt;/td&gt;&lt;td&gt;Motor&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ck-badge ck-tone-reject&quot;&gt;Attention&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;ck-num&quot;&gt;92.4&lt;/td&gt;&lt;td style=&quot;width:48px&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-ghost ck-btn-icon&quot; aria-label=&quot;Actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;div class=&quot;ck-strong&quot;&gt;Oil level&lt;/div&gt;&lt;div class=&quot;ck-sub&quot;&gt;Condition&lt;/div&gt;&lt;/td&gt;&lt;td&gt;Gearbox&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ck-badge ck-tone-accept&quot;&gt;OK&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;ck-num&quot;&gt;—&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;ck-btn ck-btn-ghost ck-btn-icon&quot; aria-label=&quot;Actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;div class=&quot;ck-strong&quot;&gt;Belt tension&lt;/div&gt;&lt;div class=&quot;ck-sub&quot;&gt;Observation&lt;/div&gt;&lt;/td&gt;&lt;td&gt;Drive&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ck-badge&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;ck-num&quot;&gt;—&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;ck-btn ck-btn-ghost ck-btn-icon&quot; aria-label=&quot;Actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Table
+
+Lists of records on web: white card (`rounded-xl`, `shadow-card`), header row on `inset` with 11px uppercase labels, rows 13px with 12×16 padding and a `border` hairline. Row hover = `inset`. Numbers right-aligned, tabular. Status column = Badge. Row actions = a ghost ⋯ icon button → DropdownMenu at the far right. Name column carries a 12px muted sub-line. No zebra stripes, no vertical lines.
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;table class=&quot;ck-table&quot;&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Inspection point&lt;/th&gt;&lt;th&gt;Component&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th class=&quot;ck-num&quot;&gt;Value&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;div class=&quot;ck-strong&quot;&gt;Bearing temperature&lt;/div&gt;&lt;div class=&quot;ck-sub&quot;&gt;Measurement · °C&lt;/div&gt;&lt;/td&gt;&lt;td&gt;Motor&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ck-badge ck-tone-reject&quot;&gt;Attention&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;ck-num&quot;&gt;92.4&lt;/td&gt;&lt;td style=&quot;width:48px&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-ghost ck-btn-icon&quot; aria-label=&quot;Actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;div class=&quot;ck-strong&quot;&gt;Oil level&lt;/div&gt;&lt;div class=&quot;ck-sub&quot;&gt;Condition&lt;/div&gt;&lt;/td&gt;&lt;td&gt;Gearbox&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ck-badge ck-tone-accept&quot;&gt;OK&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;ck-num&quot;&gt;—&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;ck-btn ck-btn-ghost ck-btn-icon&quot; aria-label=&quot;Actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;div class=&quot;ck-strong&quot;&gt;Belt tension&lt;/div&gt;&lt;div class=&quot;ck-sub&quot;&gt;Observation&lt;/div&gt;&lt;/td&gt;&lt;td&gt;Drive&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ck-badge&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;ck-num&quot;&gt;—&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;ck-btn ck-btn-ghost ck-btn-icon&quot; aria-label=&quot;Actions&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-overlays">Overlays</h2><section class="comp" id="c-Dialog"><div class="ch"><h3>Dialog</h3><span>ConfirmDialog · max 420px</span></div><div class="cp">
 <div class="ck-scrim">
 <div class="ck-dialog">
 <span class="ck-dialog-x"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
@@ -363,11 +1094,81 @@ Modal for a decision or a short form (`@/components/ui/dialog`, `confirm-dialog`
 - Confirm: tone icon in a 40px tinted square, title as a question (&quot;Delete this route?&quot;), one sentence of consequence, optional `inset` note naming the object.
 - Footer right-aligned: Cancel (`outline`) then the action, labelled with the verb (&quot;Delete route&quot;, never &quot;OK&quot;/&quot;Yes&quot;).
 - Long forms are pages, not dialogs. On mobile use a bottom sheet.
-"></div></section><section class="comp" id="c-Tooltip"><div class="ch"><h3>Tooltip</h3><span></span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { ConfirmDialog } from &quot;@/components/ui/confirm-dialog&quot;;
+
+{/* A question: Cancel left, the verb right, bottom-right. */}
+&lt;ConfirmDialog
+  open={open} onOpenChange={setOpen}
+  title=&quot;Delete this route?&quot;
+  description=&quot;Technicians will stop seeing it on mobile. Past inspections are kept.&quot;
+  confirmLabel=&quot;Delete route&quot; tone=&quot;destructive&quot;
+  onConfirm={deleteRoute}
+/&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-scrim&quot;&gt;
+&lt;div class=&quot;ck-dialog&quot;&gt;
+&lt;span class=&quot;ck-dialog-x&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;div class=&quot;ck-dialog-head&quot;&gt;&lt;span class=&quot;ck-dialog-ic&quot; style=&quot;background:var(--danger-bg);color:var(--danger-fg)&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;div&gt;&lt;h3&gt;Delete this route?&lt;/h3&gt;&lt;p&gt;Technicians will stop seeing it on mobile. Past inspections are kept.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-dialog-note&quot;&gt;Weekly compressor round · 21 points&lt;/div&gt;
+&lt;div class=&quot;ck-dialog-foot&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;Cancel&lt;/button&gt;&lt;button class=&quot;ck-btn ck-btn-destructive&quot;&gt;Delete route&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Dialog
+
+Modal for a decision or a short form (`@/components/ui/dialog`, `confirm-dialog`). Max 420px (`max-w-md`) for confirms, 560px for forms; `rounded-2xl`, scrim `overlay`.
+
+- Confirm: tone icon in a 40px tinted square, title as a question (&quot;Delete this route?&quot;), one sentence of consequence, optional `inset` note naming the object.
+- Footer right-aligned: Cancel (`outline`) then the action, labelled with the verb (&quot;Delete route&quot;, never &quot;OK&quot;/&quot;Yes&quot;).
+- Long forms are pages, not dialogs. On mobile use a bottom sheet.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { ConfirmDialog } from &quot;@/components/ui/confirm-dialog&quot;;
+
+{/* A question: Cancel left, the verb right, bottom-right. */}
+&lt;ConfirmDialog
+  open={open} onOpenChange={setOpen}
+  title=&quot;Delete this route?&quot;
+  description=&quot;Technicians will stop seeing it on mobile. Past inspections are kept.&quot;
+  confirmLabel=&quot;Delete route&quot; tone=&quot;destructive&quot;
+  onConfirm={deleteRoute}
+/&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-scrim&quot;&gt;
+&lt;div class=&quot;ck-dialog&quot;&gt;
+&lt;span class=&quot;ck-dialog-x&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;div class=&quot;ck-dialog-head&quot;&gt;&lt;span class=&quot;ck-dialog-ic&quot; style=&quot;background:var(--danger-bg);color:var(--danger-fg)&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;div&gt;&lt;h3&gt;Delete this route?&lt;/h3&gt;&lt;p&gt;Technicians will stop seeing it on mobile. Past inspections are kept.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-dialog-note&quot;&gt;Weekly compressor round · 21 points&lt;/div&gt;
+&lt;div class=&quot;ck-dialog-foot&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-outline&quot;&gt;Cancel&lt;/button&gt;&lt;button class=&quot;ck-btn ck-btn-destructive&quot;&gt;Delete route&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Tooltip"><div class="ch"><h3>Tooltip</h3><span></span></div><div class="cp">
 <div class="ck-stage"><button class="ck-btn ck-btn-outline ck-btn-icon" aria-label="Settings"><svg class="ck-ic" width="16" height="16" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><span class="ck-tip">Route settings</span></div>
 </div><div class="md" data-md="# Tooltip
 Ink background, white 12px text, `radius-md`. Only to name an icon-only button or explain a truncated value. Never holds information you can&#x27;t get otherwise (touch devices don&#x27;t hover).
-"></div></section><h2 class="grp" id="g-mobile">Mobile</h2><section class="comp" id="c-InspectionPointCard"><div class="ch"><h3>InspectionPointCard</h3><span>Checklist row · current point outlined</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Tooltip, TooltipTrigger, TooltipContent } from &quot;@/components/ui/tooltip&quot;;
+
+&lt;Tooltip&gt;&lt;TooltipTrigger asChild&gt;&lt;Button variant=&quot;ghost&quot; size=&quot;icon&quot; aria-label=&quot;Export&quot;&gt;&lt;Download /&gt;&lt;/Button&gt;&lt;/TooltipTrigger&gt;&lt;TooltipContent&gt;Export&lt;/TooltipContent&gt;&lt;/Tooltip&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-outline ck-btn-icon&quot; aria-label=&quot;Settings&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;ck-tip&quot;&gt;Route settings&lt;/span&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Tooltip
+
+Ink background, white 12px text, `radius-md`. Only to name an icon-only button or explain a truncated value. Never holds information you can&#x27;t get otherwise (touch devices don&#x27;t hover).
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Tooltip, TooltipTrigger, TooltipContent } from &quot;@/components/ui/tooltip&quot;;
+
+&lt;Tooltip&gt;&lt;TooltipTrigger asChild&gt;&lt;Button variant=&quot;ghost&quot; size=&quot;icon&quot; aria-label=&quot;Export&quot;&gt;&lt;Download /&gt;&lt;/Button&gt;&lt;/TooltipTrigger&gt;&lt;TooltipContent&gt;Export&lt;/TooltipContent&gt;&lt;/Tooltip&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;button class=&quot;ck-btn ck-btn-outline ck-btn-icon&quot; aria-label=&quot;Settings&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;ck-tip&quot;&gt;Route settings&lt;/span&gt;&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-mobile">Mobile</h2><section class="comp" id="c-InspectionPointCard"><div class="ch"><h3>InspectionPointCard</h3><span>Checklist row · current point outlined</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
 <div class="m-pc now"><div class="m-pc-h"><span class="m-tag m-tag-m">M</span><span class="m-tag m-tag-c">Motor</span><span class="m-st m-st-pend">Pending</span></div>
 <div class="m-pc-n">Bearing temperature</div><div class="m-pc-hint">Normal 40–85 °C</div><div class="m-pc-v">— °C</div></div>
@@ -376,7 +1177,36 @@ Ink background, white 12px text, `radius-md`. Only to name an icon-only button o
 </div></div></div>
 </div><div class="md" data-md="# InspectionPointCard
 One inspection point in the mobile checklist: white card, `radius-lg`, 12px padding. Header: type tag (M measurement / C condition / O observation) + component tag + status chip at the right. Name 15px/500, hint 13px muted, captured value 16px/700 tabular. The point being captured now gets a primary outline. Condition options are 36px segmented buttons; the chosen one turns ink (or danger for a bad condition).
-"></div></section><section class="comp" id="c-MobileButton"><div class="ch"><h3>MobileButton</h3><span>52px · full width · radius-lg</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
+&lt;div class=&quot;m-pc now&quot;&gt;&lt;div class=&quot;m-pc-h&quot;&gt;&lt;span class=&quot;m-tag m-tag-m&quot;&gt;M&lt;/span&gt;&lt;span class=&quot;m-tag m-tag-c&quot;&gt;Motor&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Pending&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;m-pc-n&quot;&gt;Bearing temperature&lt;/div&gt;&lt;div class=&quot;m-pc-hint&quot;&gt;Normal 40–85 °C&lt;/div&gt;&lt;div class=&quot;m-pc-v&quot;&gt;— °C&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;m-pc&quot;&gt;&lt;div class=&quot;m-pc-h&quot;&gt;&lt;span class=&quot;m-tag m-tag-c&quot;&gt;Gearbox&lt;/span&gt;&lt;span class=&quot;m-st m-st-ok&quot;&gt;OK&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;m-pc-n&quot;&gt;Oil level&lt;/div&gt;&lt;div class=&quot;m-seg&quot;&gt;&lt;button class=&quot;sel&quot;&gt;Normal&lt;/button&gt;&lt;button&gt;Low&lt;/button&gt;&lt;button&gt;Empty&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### InspectionPointCard
+
+One inspection point in the mobile checklist: white card, `radius-lg`, 12px padding. Header: type tag (M measurement / C condition / O observation) + component tag + status chip at the right. Name 15px/500, hint 13px muted, captured value 16px/700 tabular. The point being captured now gets a primary outline. Condition options are 36px segmented buttons; the chosen one turns ink (or danger for a bad condition).
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
+&lt;div class=&quot;m-pc now&quot;&gt;&lt;div class=&quot;m-pc-h&quot;&gt;&lt;span class=&quot;m-tag m-tag-m&quot;&gt;M&lt;/span&gt;&lt;span class=&quot;m-tag m-tag-c&quot;&gt;Motor&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Pending&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;m-pc-n&quot;&gt;Bearing temperature&lt;/div&gt;&lt;div class=&quot;m-pc-hint&quot;&gt;Normal 40–85 °C&lt;/div&gt;&lt;div class=&quot;m-pc-v&quot;&gt;— °C&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;m-pc&quot;&gt;&lt;div class=&quot;m-pc-h&quot;&gt;&lt;span class=&quot;m-tag m-tag-c&quot;&gt;Gearbox&lt;/span&gt;&lt;span class=&quot;m-st m-st-ok&quot;&gt;OK&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;m-pc-n&quot;&gt;Oil level&lt;/div&gt;&lt;div class=&quot;m-seg&quot;&gt;&lt;button class=&quot;sel&quot;&gt;Normal&lt;/button&gt;&lt;button&gt;Low&lt;/button&gt;&lt;button&gt;Empty&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-MobileButton"><div class="ch"><h3>MobileButton</h3><span>52px · full width · radius-lg</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
 <button class="m-btn m-btn-pri"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5"/></svg>Start inspection</button>
 <button class="m-btn m-btn-sec">Choose another route</button>
@@ -385,13 +1215,65 @@ One inspection point in the mobile checklist: white card, `radius-lg`, 12px padd
 </div></div></div>
 </div><div class="md" data-md="# MobileButton
 Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the action that sends (Send inspection, Submit): one per screen, pinned at the bottom of the review screen, in reach of the thumb. Saving an edit is not a MobileButton: it is the top-right Save of the sheet, `secondary` (white + border) for the alternative, soft `danger` for discard. Same purple as web: `primary`, #8647E8.
-"></div></section><section class="comp" id="c-MobileDock"><div class="ch"><h3>MobileDock</h3><span>Bottom capture dock · 68px shutter</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
+&lt;button class=&quot;m-btn m-btn-pri&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Start inspection&lt;/button&gt;
+&lt;button class=&quot;m-btn m-btn-sec&quot;&gt;Choose another route&lt;/button&gt;
+&lt;button class=&quot;m-btn m-btn-danger&quot;&gt;Discard recording&lt;/button&gt;
+&lt;button class=&quot;m-btn m-btn-pri&quot; disabled&gt;Finish&lt;/button&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### MobileButton
+
+Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the action that sends (Send inspection, Submit): one per screen, pinned at the bottom of the review screen, in reach of the thumb. Saving an edit is not a MobileButton: it is the top-right Save of the sheet, `secondary` (white + border) for the alternative, soft `danger` for discard. Same purple as web: `primary`, #8647E8.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
+&lt;button class=&quot;m-btn m-btn-pri&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Start inspection&lt;/button&gt;
+&lt;button class=&quot;m-btn m-btn-sec&quot;&gt;Choose another route&lt;/button&gt;
+&lt;button class=&quot;m-btn m-btn-danger&quot;&gt;Discard recording&lt;/button&gt;
+&lt;button class=&quot;m-btn m-btn-pri&quot; disabled&gt;Finish&lt;/button&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-MobileDock"><div class="ch"><h3>MobileDock</h3><span>Bottom capture dock · 68px shutter</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone"><div class="m-dock m-pad">
 <div class="m-ctrl"><span class="m-side"><svg class="ck-ic" width="24" height="24" style="width:24px;height:24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Photo</span><button class="m-shutter" aria-label="Record"><svg class="ck-ic" width="28" height="28" style="width:28px;height:28px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5"/></svg></button><span class="m-side"><svg class="ck-ic" width="24" height="24" style="width:24px;height:24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v6h6"/></svg>Note</span></div>
 </div></div></div>
 </div><div class="md" data-md="# MobileDock
 Bottom capture bar during an inspection: white, top hairline, `shadow-dock`, respects the safe area. Center: 68px round primary shutter (record/capture) with a 5px primary-muted halo. Sides: icon + 12px label (Photo, Note). Nothing else lives here.
-"></div></section><section class="comp" id="c-MobileOptionCard"><div class="ch"><h3>MobileOptionCard</h3><span>Pick one from a list (replaces dropdowns on mobile)</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-dock m-pad&quot;&gt;
+&lt;div class=&quot;m-ctrl&quot;&gt;&lt;span class=&quot;m-side&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Photo&lt;/span&gt;&lt;button class=&quot;m-shutter&quot; aria-label=&quot;Record&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;m-side&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Note&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### MobileDock
+
+Bottom capture bar during an inspection: white, top hairline, `shadow-dock`, respects the safe area. Center: 68px round primary shutter (record/capture) with a 5px primary-muted halo. Sides: icon + 12px label (Photo, Note). Nothing else lives here.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-dock m-pad&quot;&gt;
+&lt;div class=&quot;m-ctrl&quot;&gt;&lt;span class=&quot;m-side&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Photo&lt;/span&gt;&lt;button class=&quot;m-shutter&quot; aria-label=&quot;Record&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;m-side&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;Note&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-MobileOptionCard"><div class="ch"><h3>MobileOptionCard</h3><span>Pick one from a list (replaces dropdowns on mobile)</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
 <button class="m-opt on"><span class="m-oi"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span><div class="m-ot">Weekly compressor round</div><div class="m-os">21 points · ~25 min</div></span><span class="m-radio"></span></button>
 <button class="m-opt"><span class="m-oi"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><span><div class="m-ot">Boiler daily check</div><div class="m-os">9 points · ~10 min</div></span><span class="m-radio"></span></button>
@@ -399,7 +1281,34 @@ Bottom capture bar during an inspection: white, top hairline, `shadow-dock`, res
 </div></div></div>
 </div><div class="md" data-md="# MobileOptionCard
 Choosing one item from a short list on mobile (route, equipment, layout): a white card per option, 40px icon tile, 15px title, 13px sub-line, radio at the right. Selected = primary outline + soft tint. Languages and other tiny choices use chips (32px). This replaces dropdowns on phones.
-"></div></section><section class="comp" id="c-MobileSheet"><div class="ch"><h3>MobileSheet</h3><span>Bottom sheet: the mobile dropdown</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
+&lt;button class=&quot;m-opt on&quot;&gt;&lt;span class=&quot;m-oi&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;&lt;div class=&quot;m-ot&quot;&gt;Weekly compressor round&lt;/div&gt;&lt;div class=&quot;m-os&quot;&gt;21 points · ~25 min&lt;/div&gt;&lt;/span&gt;&lt;span class=&quot;m-radio&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;m-opt&quot;&gt;&lt;span class=&quot;m-oi&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;&lt;div class=&quot;m-ot&quot;&gt;Boiler daily check&lt;/div&gt;&lt;div class=&quot;m-os&quot;&gt;9 points · ~10 min&lt;/div&gt;&lt;/span&gt;&lt;span class=&quot;m-radio&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div style=&quot;display:flex;gap:6px;margin-top:4px&quot;&gt;&lt;span class=&quot;m-chip on&quot;&gt;Español&lt;/span&gt;&lt;span class=&quot;m-chip&quot;&gt;English&lt;/span&gt;&lt;span class=&quot;m-chip&quot;&gt;Português&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### MobileOptionCard
+
+Choosing one item from a short list on mobile (route, equipment, layout): a white card per option, 40px icon tile, 15px title, 13px sub-line, radio at the right. Selected = primary outline + soft tint. Languages and other tiny choices use chips (32px). This replaces dropdowns on phones.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
+&lt;button class=&quot;m-opt on&quot;&gt;&lt;span class=&quot;m-oi&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;&lt;div class=&quot;m-ot&quot;&gt;Weekly compressor round&lt;/div&gt;&lt;div class=&quot;m-os&quot;&gt;21 points · ~25 min&lt;/div&gt;&lt;/span&gt;&lt;span class=&quot;m-radio&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;m-opt&quot;&gt;&lt;span class=&quot;m-oi&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;&lt;div class=&quot;m-ot&quot;&gt;Boiler daily check&lt;/div&gt;&lt;div class=&quot;m-os&quot;&gt;9 points · ~10 min&lt;/div&gt;&lt;/span&gt;&lt;span class=&quot;m-radio&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div style=&quot;display:flex;gap:6px;margin-top:4px&quot;&gt;&lt;span class=&quot;m-chip on&quot;&gt;Español&lt;/span&gt;&lt;span class=&quot;m-chip&quot;&gt;English&lt;/span&gt;&lt;span class=&quot;m-chip&quot;&gt;Português&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-MobileSheet"><div class="ch"><h3>MobileSheet</h3><span>Bottom sheet: the mobile dropdown</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone" style="background:var(--overlay);padding-top:40px">
 <div class="m-sheet"><div class="m-grab"></div><h4>Unit</h4>
 <div class="m-row">°C<span class="ck-tick"><svg class="ck-ic" width="20" height="20" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
@@ -408,20 +1317,97 @@ Choosing one item from a short list on mobile (route, equipment, layout): a whit
 </div></div></div>
 </div><div class="md" data-md="# MobileSheet
 Bottom sheet = the mobile dropdown and the mobile dialog. White, top corners `radius-2xl`, grab handle, 16px/700 title, rows at least 48px with the selected one marked by a primary ✓. Opens over the `overlay` scrim; closes on swipe down or scrim tap.
-"></div></section><section class="comp" id="c-MobileStatusChip"><div class="ch"><h3>MobileStatusChip</h3><span>Same tones as the web Badge</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot; style=&quot;background:var(--overlay);padding-top:40px&quot;&gt;
+&lt;div class=&quot;m-sheet&quot;&gt;&lt;div class=&quot;m-grab&quot;&gt;&lt;/div&gt;&lt;h4&gt;Unit&lt;/h4&gt;
+&lt;div class=&quot;m-row&quot;&gt;°C&lt;span class=&quot;ck-tick&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;m-row&quot;&gt;°F&lt;/div&gt;
+&lt;div class=&quot;m-row&quot;&gt;K&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### MobileSheet
+
+Bottom sheet = the mobile dropdown and the mobile dialog. White, top corners `radius-2xl`, grab handle, 16px/700 title, rows at least 48px with the selected one marked by a primary ✓. Opens over the `overlay` scrim; closes on swipe down or scrim tap.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot; style=&quot;background:var(--overlay);padding-top:40px&quot;&gt;
+&lt;div class=&quot;m-sheet&quot;&gt;&lt;div class=&quot;m-grab&quot;&gt;&lt;/div&gt;&lt;h4&gt;Unit&lt;/h4&gt;
+&lt;div class=&quot;m-row&quot;&gt;°C&lt;span class=&quot;ck-tick&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;m-row&quot;&gt;°F&lt;/div&gt;
+&lt;div class=&quot;m-row&quot;&gt;K&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-MobileStatusChip"><div class="ch"><h3>MobileStatusChip</h3><span>Same tones as the web Badge</span></div><div class="cp">
 <div class="ck-stage">
 <span class="m-st m-st-ok">OK</span><span class="m-st m-st-att">Attention</span><span class="m-st m-st-part">Partial</span><span class="m-st m-st-note">Note</span><span class="m-st m-st-pend">Pending</span>
 </div>
 </div><div class="md" data-md="# MobileStatusChip
 The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on small screens). Same tones and words as the web Badge table: OK = success, Attention = danger, Partial = warning, Note = info, Pending = muted.
-"></div></section><section class="comp" id="c-MobileTopBar"><div class="ch"><h3>MobileTopBar</h3><span>Top bar · progress sub-bar</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;span class=&quot;m-st m-st-ok&quot;&gt;OK&lt;/span&gt;&lt;span class=&quot;m-st m-st-att&quot;&gt;Attention&lt;/span&gt;&lt;span class=&quot;m-st m-st-part&quot;&gt;Partial&lt;/span&gt;&lt;span class=&quot;m-st m-st-note&quot;&gt;Note&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Pending&lt;/span&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### MobileStatusChip
+
+The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on small screens). Same tones and words as the web Badge table: OK = success, Attention = danger, Partial = warning, Note = info, Pending = muted.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;span class=&quot;m-st m-st-ok&quot;&gt;OK&lt;/span&gt;&lt;span class=&quot;m-st m-st-att&quot;&gt;Attention&lt;/span&gt;&lt;span class=&quot;m-st m-st-part&quot;&gt;Partial&lt;/span&gt;&lt;span class=&quot;m-st m-st-note&quot;&gt;Note&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Pending&lt;/span&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-MobileTopBar"><div class="ch"><h3>MobileTopBar</h3><span>Top bar · progress sub-bar</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone">
 <div class="m-top m-pad"><button class="m-ib" aria-label="Back"><svg class="ck-ic" width="22" height="22" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="m-tt"><b>Compressor C-12</b><span>Weekly compressor round</span></div><span class="m-rec">04:12</span><button class="ck-btn ck-btn-link" style="font-size:15px;height:44px;padding:0 4px 0 10px">Finish</button></div>
 <div class="m-sub m-pad"><span><b>8</b> of 21</span><span class="m-bar"><i style="width:38%"></i></span></div>
 </div></div>
 </div><div class="md" data-md="# MobileTopBar
 Fixed white bar: 44px back/close icon button, equipment name 16px/700 with route name 12px muted below, and on the right the recording pill (`danger-bg`/`danger-fg`, tabular timer) and the **Finish** text button (primary color, 44px tap area). On edit screens the right slot is **Save**. The back arrow only leaves (with a confirm); it never finishes. Under it an optional sub-bar with &quot;8 of 21&quot; and a 6px progress bar.
-"></div></section><h2 class="grp" id="g-status">Status</h2><section class="comp" id="c-Badge"><div class="ch"><h3>Badge</h3><span>accept · review · reject · info · neutral · primary</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;
+&lt;div class=&quot;m-top m-pad&quot;&gt;&lt;button class=&quot;m-ib&quot; aria-label=&quot;Back&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;m-tt&quot;&gt;&lt;b&gt;Compressor C-12&lt;/b&gt;&lt;span&gt;Weekly compressor round&lt;/span&gt;&lt;/div&gt;&lt;span class=&quot;m-rec&quot;&gt;04:12&lt;/span&gt;&lt;button class=&quot;ck-btn ck-btn-link&quot; style=&quot;font-size:15px;height:44px;padding:0 4px 0 10px&quot;&gt;Finish&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;m-sub m-pad&quot;&gt;&lt;span&gt;&lt;b&gt;8&lt;/b&gt; of 21&lt;/span&gt;&lt;span class=&quot;m-bar&quot;&gt;&lt;i style=&quot;width:38%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### MobileTopBar
+
+Fixed white bar: 44px back/close icon button, equipment name 16px/700 with route name 12px muted below, and on the right the recording pill (`danger-bg`/`danger-fg`, tabular timer) and the **Finish** text button (primary color, 44px tap area). On edit screens the right slot is **Save**. The back arrow only leaves (with a confirm); it never finishes. Under it an optional sub-bar with &quot;8 of 21&quot; and a 6px progress bar.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+// Mobile capture app: vanilla HTML/JS in mobile/index.html + src/mobile/capture.js.
+// Use the HTML below with the kit&#x27;s CSS variables (tokens.css); class names in the app are
+// being aligned to these. Font Poppins, icons lucide (not Material Icons), purple var(--primary).
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;
+&lt;div class=&quot;m-top m-pad&quot;&gt;&lt;button class=&quot;m-ib&quot; aria-label=&quot;Back&quot;&gt;&lt;svg class=&quot;ck-ic&quot;&gt;&lt;!-- lucide icon --&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;m-tt&quot;&gt;&lt;b&gt;Compressor C-12&lt;/b&gt;&lt;span&gt;Weekly compressor round&lt;/span&gt;&lt;/div&gt;&lt;span class=&quot;m-rec&quot;&gt;04:12&lt;/span&gt;&lt;button class=&quot;ck-btn ck-btn-link&quot; style=&quot;font-size:15px;height:44px;padding:0 4px 0 10px&quot;&gt;Finish&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;m-sub m-pad&quot;&gt;&lt;span&gt;&lt;b&gt;8&lt;/b&gt; of 21&lt;/span&gt;&lt;span class=&quot;m-bar&quot;&gt;&lt;i style=&quot;width:38%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section><h2 class="grp" id="g-status">Status</h2><section class="comp" id="c-Badge"><div class="ch"><h3>Badge</h3><span>accept · review · reject · info · neutral · primary</span></div><div class="cp">
 <div class="ck-stage">
 <div class="ck-cap">Status · always the same word ↔ tone</div>
 <span class="ck-badge ck-tone-accept">OK</span>
@@ -445,7 +1431,59 @@ Status of a thing, read-only (`@/components/ui/badge`): pill, 10px uppercase, do
 | `primary` | In progress, New, Beta (no dot) |
 
 State colors live ONLY in badges, status chips and alerts: never as a button color, a heading color or a card background. The same status uses the same tone in every app, web and mobile.
-"></div></section><section class="comp" id="c-Progress"><div class="ch"><h3>Progress</h3><span>Progress · Stepper</span></div><div class="cp">
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Badge } from &quot;@/components/ui/badge&quot;;
+
+&lt;Badge tone=&quot;accept&quot;&gt;OK&lt;/Badge&gt;      {/* tone: accept | review | reject | primary | neutral */}
+&lt;Badge tone=&quot;review&quot;&gt;Review&lt;/Badge&gt;
+&lt;Badge tone=&quot;reject&quot;&gt;Attention&lt;/Badge&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Status · always the same word ↔ tone&lt;/div&gt;
+&lt;span class=&quot;ck-badge ck-tone-accept&quot;&gt;OK&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-review&quot;&gt;Review&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-reject&quot;&gt;Attention&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-info&quot;&gt;Note&lt;/span&gt;
+&lt;span class=&quot;ck-badge&quot;&gt;Pending&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-primary&quot;&gt;In progress&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-primary nodot&quot;&gt;Beta&lt;/span&gt;
+&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Badge
+
+Status of a thing, read-only (`@/components/ui/badge`): pill, 10px uppercase, dot in front.
+
+| Tone | Words (always these) |
+|---|---|
+| `accept` | OK, Done, Accepted, Active |
+| `review` | Review, Partial, Pending approval |
+| `reject` | Attention, Rejected, Out of range, Overdue |
+| `info` (new) | Note, Measured |
+| `neutral` | Pending, Draft, Not started |
+| `primary` | In progress, New, Beta (no dot) |
+
+State colors live ONLY in badges, status chips and alerts: never as a button color, a heading color or a card background. The same status uses the same tone in every app, web and mobile.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Badge } from &quot;@/components/ui/badge&quot;;
+
+&lt;Badge tone=&quot;accept&quot;&gt;OK&lt;/Badge&gt;      {/* tone: accept | review | reject | primary | neutral */}
+&lt;Badge tone=&quot;review&quot;&gt;Review&lt;/Badge&gt;
+&lt;Badge tone=&quot;reject&quot;&gt;Attention&lt;/Badge&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot;&gt;
+&lt;div class=&quot;ck-cap&quot;&gt;Status · always the same word ↔ tone&lt;/div&gt;
+&lt;span class=&quot;ck-badge ck-tone-accept&quot;&gt;OK&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-review&quot;&gt;Review&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-reject&quot;&gt;Attention&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-info&quot;&gt;Note&lt;/span&gt;
+&lt;span class=&quot;ck-badge&quot;&gt;Pending&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-primary&quot;&gt;In progress&lt;/span&gt;
+&lt;span class=&quot;ck-badge ck-tone-primary nodot&quot;&gt;Beta&lt;/span&gt;
+&lt;/div&gt;
+```
+</textarea></section><section class="comp" id="c-Progress"><div class="ch"><h3>Progress</h3><span>Progress · Stepper</span></div><div class="cp">
 <div class="ck-stage" style="flex-direction:column;align-items:flex-start">
 <div class="ck-progress"><i style="width:62%"></i></div>
 <div class="ck-steps" style="max-width:640px">
@@ -455,7 +1493,40 @@ State colors live ONLY in badges, status chips and alerts: never as a button col
 </div></div>
 </div><div class="md" data-md="# Progress &amp; Stepper
 Progress bar: 8px, `muted` track, `primary` fill (on mobile route progress the fill is `success-fg`). Stepper for multi-step wizards: numbered 28px dots, done = primary-muted with ✓, current = primary, next = muted; each step has a 10px uppercase &quot;Step N&quot; and a 13px name.
-"></div></section>
+"></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">React (web apps)</div><pre><code>import { Progress } from &quot;@/components/ui/progress&quot;;
+import { Stepper } from &quot;@/components/ui/stepper&quot;;
+
+&lt;Progress value={60} /&gt;</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot; style=&quot;flex-direction:column;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ck-progress&quot;&gt;&lt;i style=&quot;width:62%&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-steps&quot; style=&quot;max-width:640px&quot;&gt;
+&lt;div class=&quot;ck-step done&quot;&gt;&lt;span class=&quot;ck-step-dot&quot;&gt;✓&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;ck-step-k&quot;&gt;Step 1&lt;/div&gt;&lt;div class=&quot;ck-step-t&quot;&gt;Equipment&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;ck-step-line&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;ck-step now&quot;&gt;&lt;span class=&quot;ck-step-dot&quot;&gt;2&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;ck-step-k&quot;&gt;Step 2&lt;/div&gt;&lt;div class=&quot;ck-step-t&quot;&gt;Inspection points&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;ck-step-line&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;ck-step&quot;&gt;&lt;span class=&quot;ck-step-dot&quot;&gt;3&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;ck-step-k&quot;&gt;Step 3&lt;/div&gt;&lt;div class=&quot;ck-step-t&quot;&gt;Schedule&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;</code></pre></div><textarea class="ai-txt" hidden>### Progress
+
+Progress bar: 8px, `muted` track, `primary` fill (on mobile route progress the fill is `success-fg`). Stepper for multi-step wizards: numbered 28px dots, done = primary-muted with ✓, current = primary, next = muted; each step has a 10px uppercase &quot;Step N&quot; and a 13px name.
+
+**Code (React, use this in the web apps):**
+
+```tsx
+import { Progress } from &quot;@/components/ui/progress&quot;;
+import { Stepper } from &quot;@/components/ui/stepper&quot;;
+
+&lt;Progress value={60} /&gt;
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+&lt;div class=&quot;ck-stage&quot; style=&quot;flex-direction:column;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ck-progress&quot;&gt;&lt;i style=&quot;width:62%&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&quot;ck-steps&quot; style=&quot;max-width:640px&quot;&gt;
+&lt;div class=&quot;ck-step done&quot;&gt;&lt;span class=&quot;ck-step-dot&quot;&gt;✓&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;ck-step-k&quot;&gt;Step 1&lt;/div&gt;&lt;div class=&quot;ck-step-t&quot;&gt;Equipment&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;ck-step-line&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;ck-step now&quot;&gt;&lt;span class=&quot;ck-step-dot&quot;&gt;2&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;ck-step-k&quot;&gt;Step 2&lt;/div&gt;&lt;div class=&quot;ck-step-t&quot;&gt;Inspection points&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;ck-step-line&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;ck-step&quot;&gt;&lt;span class=&quot;ck-step-dot&quot;&gt;3&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;ck-step-k&quot;&gt;Step 3&lt;/div&gt;&lt;div class=&quot;ck-step-t&quot;&gt;Schedule&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+```
+</textarea></section>
 <p style="margin-top:48px;color:var(--muted-foreground);font-size:12px">Cosito UX Guidelines · source: Cosito UX Kit · updated 17 Dec 2026</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
@@ -464,5 +1535,12 @@ const README="# Cosito UX Kit\n\nOne look for every Cosito app: Plant Inspection
 const r=document.getElementById('readme'); r.innerHTML=marked.parse(README.replace(/^# .*\n/,''));
 r.querySelectorAll('h2').forEach(h=>{ if(/Where actions go/.test(h.textContent)) h.id='where'; });
 document.querySelectorAll('.md').forEach(d=>d.innerHTML=marked.parse(d.dataset.md));
+document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',async()=>{
+  const s=b.closest('.comp');
+  if(b.dataset.act==='code'){const c=s.querySelector('.code');c.hidden=!c.hidden;b.textContent=c.hidden?'View code':'Hide code';return;}
+  const txt='Follow this Cosito UX Guidelines component (full guide: https://cosito-ai.github.io/ux-guidelines/guidelines.md).\n\n'+s.querySelector('.ai-txt').value;
+  try{await navigator.clipboard.writeText(txt);}catch(e){const t=s.querySelector('.ai-txt');t.hidden=false;t.select();document.execCommand('copy');t.hidden=true;}
+  const ok=s.querySelector('.ok');ok.textContent='Copied — paste it in Claude';setTimeout(()=>ok.textContent='',2500);
+}));
 </script>
 </body></html>
