@@ -44,21 +44,22 @@ And inside system A:
 4. **One component per job.** Use the React primitive from `src/components/ui`; a `className` may set layout (width, margin), never color, radius, height or font size. Private kits (`pfUi.tsx`, inline `GM` buttons) are retired.
 5. **One type scale**: 8 web steps, 7 mobile steps (see Typography). Half-pixel sizes are gone: 12.5 → 13 (or 12), 11.5 → 12, 10.5 → 11, 13.5 → 13 or 14. Nothing below 10px.
 6. **One modal**: `ui/dialog` / `ConfirmDialog`, overlay at 40% black (`overlay` token). On mobile: bottom sheet.
-7. **One status vocabulary** (Badge on web, StatusChip on mobile): OK = success, Review/Partial = warning, Attention = danger, Note = info, Pending = neutral, In progress = primary. State colors appear only in badges, chips and alerts.
+7. **One status vocabulary** (Badge on web, StatusChip on mobile): OK = success, Review/Partial = warning, Attention = danger, Note = info, Pending = neutral, In progress = primary. State colors appear only in badges, chips, alerts and the answers of a phone form (a number with a range, Yes / No). A record that is filled and sent has its own words: see **Phone forms and records**.
 8. **Plain cream background** (`background`, no grid) in every app.
-9. **One place for Save.** Anything that edits saves top-right (page SaveBar, drawer header, mobile sheet header); a dialog answers bottom-right; a phone sends with one full-width button at the bottom of the review screen. Labels: Save, Discard changes, Save draft, Submit, Finish. Details and the list of screens to fix: **Where actions go**.
+9. **One place for Save.** Anything that edits saves top-right (page SaveBar, drawer header, mobile sheet header); a dialog answers bottom-right; a phone form submits top-right, always visible; only the review screen of a voice capture sends with a full-width button at the bottom. Labels: Save, Discard changes, Save and finish later, Submit, Finish. Details and the list of screens to fix: **Where actions go**.
 
 ## Content and voice
 
 - English UI (this is the product's language), sentence case everywhere: "New route", "Inspection points".
-- Buttons are verbs ("Delete route", "Start inspection"), never "OK", "Yes", "Submit".
+- Buttons are verbs ("Delete route", "Start inspection"), never "OK" or "Yes". **Submit** is only for sending a record. Yes / No as the answer to a question is not a button label: it is the answer.
 - Name the plant's own things: equipment, component, inspection point, route, work order. Don't invent synonyms per app ("asset", "item", "check").
 - Errors say what to do: "Enter a number." not "Invalid input".
+- Say "Out of range", never "Out of spec" or "Not as expected". Limits read "Acceptable 32–38 °F", "41 °F or less", "16 or more".
 - Numbers carry their unit ("92.4 °C"); empty values show "—".
 
 ## Visual foundations
 
-**Color.** Cream `background` (#FAF7F2) behind every page; white `card` for anything that holds content; `inset` for input fills; `border` for every hairline. Purple `primary` (#8647E8) marks the one primary action, the active nav item, selection and focus. `primary-muted` tints icon tiles and selected rows. Never use raw Tailwind palette colors (`amber-50`, `emerald-700`, `violet-100`) or hex in a component.
+**Color.** Cream `background` (#FAF7F2) behind every page; white `card` for anything that holds content; `inset` for input fills; `border` for every hairline. Purple `primary` (#8647E8) marks the one primary action, the active nav item, selection and focus. `primary-muted` tints icon tiles and selected rows. One exception: the header of a repeated block on a phone (SKU 1, SKU 2) is solid `primary`, so people know which one they are in. Never use raw Tailwind palette colors (`amber-50`, `emerald-700`, `violet-100`) or hex in a component.
 
 **Type.** Poppins 400/500/600/700. Web: display 28 (page H1), title 18, subtitle 15, body 14, body-sm 13, caption 12, overline 11 uppercase, badge 10 uppercase. Mobile: m-title 24, m-hero 26, m-value 44, m-header 16, m-body 15, m-meta 13, m-chip 12. Anything tappable on mobile is at least 15px.
 
@@ -77,10 +78,15 @@ And inside system A:
 | I need to… | Web | Mobile |
 |---|---|---|
 | Save an edit | **SaveBar**, top-right of the page or drawer | Save, top-right of the sheet / top bar |
-| Send a record (submit, send inspection) | SaveBar: Save draft · Submit | MobileButton primary, bottom of the review screen |
+| Submit a form (Goods Movement record, production format) | SaveBar: Save and finish later · Submit | **Submit**, top-right of the top bar, always visible (**MobileRecordForm**) |
+| Send a voice capture (Plant Inspections) | — | MobileButton primary, bottom of the review screen |
+| Start a new record from a list | Button `default` in the page header | Floating button bottom-right: "New inspection" |
 | Trigger the page's main action | Button `default` (one per view) | MobileButton primary, bottom of screen |
 | Trigger a secondary action | Button `outline` | MobileButton secondary |
 | Pick one value from a list | **Select** (`CositoSelect`) | **MobileOptionCard** list, or **MobileSheet** |
+| Answer a question with two options (Yes / No, Pass / Fail) | Two buttons side by side | Two large buttons side by side, green for the good answer (**MobileRecordForm**) |
+| Answer a question with three or more options | Select or Pills | Rounded options in a row |
+| Repeat a group of questions (each SKU, each product) | — | **MobileRepeatBlock** |
 | …from a long list (> 8) | Combobox (searchable Select) | MobileSheet with search |
 | Run an action on a row | ⋯ ghost icon Button → **DropdownMenu** | Swipe or ⋯ → MobileSheet |
 | Filter a list by status | **Pill** row (≤ 5 options) or Select `sm` | Chips row |
@@ -88,12 +94,12 @@ And inside system A:
 | Turn a setting on/off now | Switch | Switch |
 | Confirm a destructive action | ConfirmDialog | MobileSheet with danger MobileButton |
 | Show a status | Badge | MobileStatusChip |
-| Show a list of records | Table | InspectionPointCard / list rows |
+| Show a list of records | Table | **MobileRecordCard** (inspection points: InspectionPointCard) |
 | Show "nothing here yet" | EmptyState | EmptyState (same parts, 16px padding) |
 
 ## Iconography
 
-lucide-react only (already the only library on web). Size 16px in buttons, menus and tables; 20px in dialog headers; 22–24px in mobile bars and the dock. Icon-only buttons always have an `aria-label`. Inspection point types use letter tags (M measurement, C condition, O observation), not icons.
+lucide-react only (already the only library on web). Goods Movement is a box and Production Formats a clipboard, on web and phone: Templates `package-plus`, Inspection Records `package-check`, Production Formats `clipboard-pen`, Filled Formats `clipboard-check`. Never the same icon in two modules. Size 16px in buttons, menus and tables; 20px in dialog headers; 22–24px in mobile bars and the dock. Icon-only buttons always have an `aria-label`. Inspection point types use letter tags (M measurement, C condition, O observation), not icons.
 
 ## Logo and mascot
 
@@ -111,14 +117,14 @@ The same action is always in the same place, in every app. This page decides whe
 
 ### The rule in one line
 
-**Anything that edits saves top-right. A dialog that asks a question answers bottom-right. A phone sends at the bottom.**
+**Anything that edits saves top-right, and a form submits top-right, on web and on a phone. A dialog that asks a question answers bottom-right. Only the review screen of a voice capture sends at the bottom.**
 
 ### Web
 
 | You are in… | Where the commit action goes | What it looks like |
 |---|---|---|
 | **A page that edits something** (editor, settings, template, hierarchy, attributes, layout, master list, record) | **SaveBar** in the page header, **top-right**, sticky while you scroll | `[Unsaved changes]  [Discard changes]  [Save]` — status text, outline Discard (only when there are edits), primary Save last |
-| **A record that is filled and then sent** (GM record, production format, inspection sheet) | The same SaveBar slot, top-right | `[Save draft]  [Submit]` — draft is outline, Submit is primary |
+| **A record that is filled and then sent** (GM record, production format, inspection sheet) | The same SaveBar slot, top-right | `[Save and finish later]  [Submit]` — the first is outline, Submit is primary |
 | **A side drawer that edits** (field editor, reusable items, hierarchy alias) | Drawer header, **top-right**, like a page | `[Discard]  [Save]` |
 | **A dialog** (a question or a short form: confirm delete, create group, PO form) | Footer, **bottom-right** | `[Cancel]  [Delete route]` — Cancel outline on the left, the verb on the right |
 | **A wizard** (step 1 → 2 → 3) | Footer of each step: Back left, Next right; last step's primary says what it does ("Publish format") | Saving is automatic: an "Auto-saved · 2 min ago" badge sits top-right next to the H1 |
@@ -136,11 +142,13 @@ Never:
 | You are in… | Where | What it looks like |
 |---|---|---|
 | **A sheet or screen that edits one thing** (a row card, a photo, a field) | **Top-right of the sheet/top bar**, text button | `Cancel          Edit reading          Save` — same corner as web |
-| **Capturing an inspection** | Top bar: ← leaves (asks to confirm); **Finish** text button top-right, next to the recording pill. The bottom dock is only for capture (photo · record · note) | Finish takes you to the review screen; it never sends anything by itself |
-| **The review screen / end of a form** | **Bottom**, full-width primary MobileButton, pinned above the safe area | `Send inspection` (one primary). Secondary above it as outline: `Keep recording` / `Save draft` |
+| **Filling a form** (Goods Movement record, production format) | Top bar, **top-right**, always visible while you scroll. Grey until the required answers are in; tapping it then lists what is missing | `Submit`, then ⋮ with `Save and finish later`. A lot with several readings asks first: "Finish this lot?" |
+| **Reading a completed record** | Pencil **top-right**, then ⋮ (History, Export). The status pill opens the review or the disposition | The pencil opens the form. A production format that was reviewed has no pencil |
+| **Capturing an inspection by voice** (Plant Inspections) | Top bar: ← leaves (asks to confirm); **Finish** text button top-right, next to the recording pill. The bottom dock is only for capture (photo · record · note) | Finish takes you to the review screen; it never sends anything by itself |
+| **The review screen of a voice capture** | **Bottom**, full-width primary MobileButton, pinned above the safe area | `Send inspection` (one primary). Secondary above it as outline: `Keep recording` |
 | **A confirmation** | Bottom sheet, buttons stacked at the bottom | primary on top, Cancel below |
 
-Why mobile sends at the bottom: on the review screen you read down the list and end at the button, and a full-width 52px button at the bottom is what a gloved thumb hits. Saving an edit, which you do many times, stays top-right as on web.
+Why a form submits top-right on a phone (decided 27 Dec 2026): forms are long, people scroll up and down and come back to them several times. The button stays in sight, in the same corner as on web, and the bottom is free for the camera and the microphone. The review screen of a voice capture is different: you read down the list once and end at the button.
 
 ### One word per action
 
@@ -148,7 +156,7 @@ Why mobile sends at the bottom: on the review screen you read down the list and 
 |---|---|
 | **Save** | Save changes, Save hierarchy (3), Save route, Save list, Save layout, Save columns, Confirm route, Add and update |
 | **Discard changes** (pages) / **Cancel** (dialogs, sheets) | Reset, Back, Close when it throws work away |
-| **Save draft** + **Submit** (records) | Save as draft, Finish and submit, Submit inspection |
+| **Save and finish later** + **Submit** (records) | Save draft, Save as draft, Finish and submit, Submit inspection |
 | **Finish** (mobile capture) → **Send inspection** (review) | Done, back arrow that secretly finishes |
 | **Next** / **Back** (wizards), last step = the real verb | Next → on the last step, Save & continue later twice |
 
@@ -170,19 +178,59 @@ A count of pending edits goes in the status text ("3 unsaved changes"), not in t
 **Goods Movement**
 - Template editor: header Save **plus** a second sticky Save pill on scroll, no Discard → one sticky SaveBar.
 - Field editor drawer: Save + Discard at the top ✓ (this is the drawer pattern).
-- Record fill: Save draft + Submit inspection already top-right ✓ → rename to Save draft + Submit.
+- Record fill: Save draft + Submit inspection already top-right ✓ → rename to Save and finish later + Submit.
 - Print layout, Master list, Report header: OK in the header; make it sticky and add Discard.
 
 **Production Formats**
 - Template editor (edit mode): Save at top **and** bottom → keep top only.
 - New template wizard: OK (Back / Next / last step "Save production format" → "Create format").
-- Filling a format on the web: Save as draft + Finish and submit at the bottom of a long form → SaveBar top-right: Save draft + Submit.
-- Simulated phone: keep the bottom pair, renamed Save draft / Submit.
+- Filling a format on the web: Save as draft + Finish and submit at the bottom of a long form → SaveBar top-right: Save and finish later + Submit.
+- Phone: Save as draft + Finish and submit at the bottom → Submit top-right, Save and finish later in ⋮.
 
 **Mobile app**
 - Default layout (D) has no visible Finish, only a back arrow labelled "Finish" → add Finish top-right; ← only leaves.
 - Layouts A–C put Finish in the dock → move to top-right; dock is capture only.
 - Unclear-value and Photo sheets put Save at the bottom → top-right, like the row-card sheet.
+
+## Phone forms and records
+
+Goods Movement and Production Formats are the same kind of work: pick a blank form, fill it, submit it, review it. They look and behave the same on a phone. Decided 27 Dec 2026.
+
+### Status: one set of words, on phone and web
+
+| Step | Goods Movement | Production Formats | Tone |
+|---|---|---|---|
+| 1. Status | **In progress** or **Completed** | **In progress** or **Completed** | primary, accept |
+| 2. Only when Completed | The **dispositions** each company creates (Pending QA, Approved…) | **Waiting for review** or **Reviewed** | neutral while it waits, accept when it is approved or reviewed, reject when it is rejected |
+| Result | **OK** or **Out of range** | **OK** or **Out of range** | accept, reject |
+
+- A record is In progress until someone taps Submit. Then it is Completed. There is no "Draft" and no "Submitted".
+- In progress never goes together with a disposition, Waiting for review or Reviewed.
+- Correcting an answer of a Completed record puts it back In progress until it is submitted again.
+
+### Menu
+
+Two rows per module, blank forms and filled records, with the same names as on web: Templates and Inspection Records; Production Formats and Filled Formats. What the whole app shares (Pending uploads) goes below a thin line.
+
+### Lists
+
+- **Filled records:** search, status pills with their count ("In progress 3"), grouped by day. Each record is a **MobileRecordCard**. "New inspection" floats at the bottom right.
+- **Blank forms:** one list with the name of the template or format, never a product. The title says what to do ("Select the template", "Select the format you want to fill") with no text below it. Turned off by an admin: grey, at the end, with the reason.
+
+### Filling a form
+
+- One long scroll with every section open. Tapping a section name closes it.
+- The section name stays pinned on top with its count ("4/7") until the next section begins. Whatever people need all the time, such as the next reading, stays pinned the same way: a white card like the sections.
+- Progress under the top bar: "9 of 24 answered", a bar, and in red how many answers are out of range.
+- **Number with a range:** the range goes above the box, once. In range: the whole box green. Out of range: the whole box red, and the line above turns red: "Acceptable 32–38 °F · Out of range". No range: white box.
+- **Yes / No, Pass / Fail:** two large buttons side by side. Green is the good answer and red the bad one, also when the good answer is No ("Any leaks?"). Whoever sets up the question on web chooses which one is green.
+- **Three or more options:** rounded options, purple when picked.
+- Required questions have an asterisk. Camera and microphone float at the bottom right.
+- A repeated group of questions is a **MobileRepeatBlock**.
+
+### Reading a completed record
+
+A page to read, not a locked form. Section names stay pinned. An answer out of range is a red row that also says the acceptable range.
 
 ## Migration order (suggested)
 
@@ -207,14 +255,16 @@ Status of a thing, read-only (`@/components/ui/badge`): pill, 10px uppercase, do
 
 | Tone | Words (always these) |
 |---|---|
-| `accept` | OK, Done, Accepted, Active |
+| `accept` | OK, Done, Completed, Reviewed, Accepted, Active |
 | `review` | Review, Partial, Pending approval |
 | `reject` | Attention, Rejected, Out of range, Overdue |
 | `info` (new) | Note, Measured |
-| `neutral` | Pending, Draft, Not started |
+| `neutral` | Pending, Not started, Waiting for review, Draft (a blank form or route not yet in use, never a filled record) |
 | `primary` | In progress, New, Beta (no dot) |
 
-State colors live ONLY in badges, status chips and alerts: never as a button color, a heading color or a card background. The same status uses the same tone in every app, web and mobile.
+Dispositions of a Goods Movement record are named by each company; pick the tone by meaning: approved = `accept`, on hold = `review`, rejected = `reject`, still waiting = `neutral`.
+
+State colors live ONLY in badges, status chips, alerts and the answers of a phone form: never as a button color, a heading color or a card background. The same status uses the same tone in every app, web and mobile.
 
 **Code (React, use this in the web apps):**
 
@@ -296,7 +346,7 @@ import { Button } from "@/components/ui/button";
 
 ### Card
 
-White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no border**, padding 24px (16px when dense). Clickable cards lift to `shadow-card-hover`. Title 18px/600; description 13px muted. An `IconSquare` (28px, primary-muted) may lead the title. Never: colored left stripes, gradients, nested cards.
+White surface on the cream background: `rounded-xl` (18px), `shadow-card`, **no border**, padding 24px (16px when dense). Clickable cards lift to `shadow-card-hover`. Title 18px/600; description 13px muted. An `IconSquare` (28px, primary-muted) may lead the title. Never: colored left stripes, gradients, nested cards (only a MobileRepeatBlock holds section cards inside its frame).
 
 **Code (React, use this in the web apps):**
 
@@ -508,7 +558,7 @@ The three logo files and the ground each one goes on. The white wordmark is invi
 
 ### MobileButton
 
-Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the action that sends (Send inspection, Submit): one per screen, pinned at the bottom of the review screen, in reach of the thumb. Saving an edit is not a MobileButton: it is the top-right Save of the sheet, `secondary` (white + border) for the alternative, soft `danger` for discard. Same purple as web: `primary`, #8647E8.
+Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the main action of a screen (Start inspection, Send inspection): one per screen, at the bottom, in reach of the thumb. A form does not use it to submit: **Submit** goes top-right (MobileRecordForm). Saving an edit is not a MobileButton: it is the top-right Save of the sheet, `secondary` (white + border) for the alternative, soft `danger` for discard. Same purple as web: `primary`, #8647E8.
 
 **Code (React, use this in the web apps):**
 
@@ -531,7 +581,7 @@ Full-width, 52px tall, `radius-lg`, 15px/500. `primary` for the action that send
 
 ### MobileDock
 
-Bottom capture bar during an inspection: white, top hairline, `shadow-dock`, respects the safe area. Center: 68px round primary shutter (record/capture) with a 5px primary-muted halo. Sides: icon + 12px label (Photo, Note). Nothing else lives here.
+Bottom capture bar during a voice inspection (a form uses two floating buttons instead, see MobileRecordForm): white, top hairline, `shadow-dock`, respects the safe area. Center: 68px round primary shutter (record/capture) with a 5px primary-muted halo. Sides: icon + 12px label (Photo, Note). Nothing else lives here.
 
 **Code (React, use this in the web apps):**
 
@@ -571,6 +621,100 @@ Choosing one item from a short list on mobile (route, equipment, layout): a whit
 </div></div></div>
 ```
 
+### MobileRecordCard
+
+One filled record in a list, the same in Goods Movement and Production Formats: white card, `radius-lg`, 12px 14px padding.
+
+- Name on the left, 15px/600; person and time on the right, 12px muted.
+- Below, one line about the record. In Goods Movement the title is chosen in the template and the line says the template. In Production Formats the title is always the format, and each format chooses its line ("Green beans · Flume 2").
+- A red line only when something is out of range: "2 answers out of range".
+- Last row: status chips on the left (In progress or Completed, then the disposition or the review), record number on the right. An open lot adds a grey chip with its next reading.
+
+**Code (phone app):**
+
+```tsx
+// Android app (Goods Movement and Production Formats): build it with the app's own UI toolkit.
+// Use the HTML below as the reference for look and order, with the kit's colors (tokens.json),
+// Poppins and lucide icons.
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<div class="m-rc"><div class="m-rc-h"><b>Wash System</b><span>maria · 9:12 a.m.</span></div><div class="m-rc-l">Green beans · Flume 2 · 2 readings</div>
+<div class="m-rc-f"><span class="m-st m-st-prog">In progress</span><span class="m-st m-st-pend">Next reading 10:12 a.m.</span><span class="m-rc-no">PF-10912</span></div></div>
+<div class="m-rc"><div class="m-rc-h"><b>Pre-Operational Inspection</b><span>maria · 7:47 a.m.</span></div><div class="m-rc-bad">2 answers out of range</div>
+<div class="m-rc-f"><span class="m-st m-st-ok">Completed</span><span class="m-st m-st-pend">Waiting for review</span><span class="m-rc-no">PF-10911</span></div></div>
+</div></div></div>
+```
+
+### MobileRecordForm
+
+Filling a record on a phone, the same in Goods Movement and Production Formats.
+
+- **Top bar:** ← · name, with the record number and "In progress" below · **Submit** (44px tall, `radius-full`, grey until the required answers are in) · ⋮ (Save and finish later).
+- **Progress:** "8 of 9 answered", in red how many are out of range, and a 4px `primary` bar.
+- **Sections:** white cards, all open. The name stays pinned with its number (✓ when done, red when something is out of range) and its count. Tapping it closes the section.
+- **Pinned card:** what people need all the time looks like a section name, same width, height and type, with its action at the right: "Next reading at 10:42 a.m." · Stop. Stopped: "Stopped at 10:20 a.m." · Resume.
+- **Number:** the range above the box, once. Green box in range, red box and red line out of range, white box with no range. The unit goes after the box.
+- **Yes / No:** two large buttons, 46px. The good answer is green when picked and the bad one red.
+- **Camera and microphone:** two round floating buttons, bottom right.
+
+**Code (phone app):**
+
+```tsx
+// Android app (Goods Movement and Production Formats): build it with the app's own UI toolkit.
+// Use the HTML below as the reference for look and order, with the kit's colors (tokens.json),
+// Poppins and lucide icons.
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone" style="position:relative">
+<div class="m-top m-pad"><button class="m-ib" aria-label="Back"><svg class="ck-ic"><!-- lucide icon --></svg></button><div class="m-tt"><b>Wash System</b><span>PF-10912 · In progress</span></div><button class="m-submit">Submit</button><button class="m-ib" aria-label="More"><svg class="ck-ic"><!-- lucide icon --></svg></button></div>
+<div class="m-prog m-pad"><div><span>8 of 9 answered</span><b>1 out of range</b></div><span class="m-bar m-bar-pri"><i style="width:88%"></i></span></div>
+<div class="m-main m-pad" style="padding-bottom:88px">
+<div class="m-sec m-sec-h"><span class="m-no"><svg class="ck-ic"><!-- lucide icon --></svg></span><b>Next reading at 10:42 a.m.</b><button class="m-act">Stop</button></div>
+<div class="m-sec"><div class="m-sec-h"><span class="m-no is-bad">3</span><b>Reading 3 · 10:12 a.m.</b><span class="m-cnt">2/3</span><svg class="ck-ic"><!-- lucide icon --></svg></div>
+<div class="m-q"><b>Water temperature *</b><span>Acceptable 41 °F or less</span><div class="m-num is-ok"><i>40</i>°F</div></div>
+<div class="m-q bad"><b>PAA level *</b><span>Acceptable 30–80 ppm · Out of range</span><div class="m-num is-bad"><i>28</i>ppm</div></div>
+<div class="m-q"><b>Any leaks? *</b><div class="m-yn"><button class="bad">YES</button><button class="good on">NO</button></div></div></div>
+</div>
+<div class="m-float"><button aria-label="Photo"><svg class="ck-ic"><!-- lucide icon --></svg></button><button class="mic" aria-label="Voice"><svg class="ck-ic"><!-- lucide icon --></svg></button></div>
+</div></div>
+```
+
+### MobileRepeatBlock
+
+A group of sections that repeats inside one record (each SKU, each product, each pallet). The name comes from the template.
+
+- Its own `primary` frame, with space before the next one, and a solid `primary` header with the name and "1 of 2 sections done". The header stays pinned until the next block begins.
+- The arrow (or a tap on the header) closes and opens the whole block. The three dots always sit in the right corner, after the arrow, and hold **Remove**, which asks first. The first block cannot be removed, so it has no dots.
+- Sections are numbered straight through the record: two blocks never both have a section 2.
+- "Add new SKU" is a dashed button below the last block.
+
+**Code (phone app):**
+
+```tsx
+// Android app (Goods Movement and Production Formats): build it with the app's own UI toolkit.
+// Use the HTML below as the reference for look and order, with the kit's colors (tokens.json),
+// Poppins and lucide icons.
+```
+
+**Reference markup (HTML + components.css):**
+
+```html
+<div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
+<div class="m-rep"><div class="m-rep-h"><div><b>SKU 1</b><span>2 of 2 sections done</span></div><button aria-label="Expand SKU 1"><svg class="ck-ic"><!-- lucide icon --></svg></button><i></i></div></div>
+<div class="m-rep"><div class="m-rep-h"><div><b>SKU 2</b><span>1 of 2 sections done</span></div><button aria-label="Collapse SKU 2"><svg class="ck-ic"><!-- lucide icon --></svg></button><button aria-label="More options for SKU 2"><svg class="ck-ic"><!-- lucide icon --></svg></button></div>
+<div class="m-rep-b"><div class="m-sec m-sec-h"><span class="m-no is-ok"><svg class="ck-ic"><!-- lucide icon --></svg></span><b>Quality</b><span class="m-cnt">7/7</span><svg class="ck-ic"><!-- lucide icon --></svg></div>
+<div class="m-sec m-sec-h"><span class="m-no">5</span><b>Weights</b><span class="m-cnt">2/6</span><svg class="ck-ic"><!-- lucide icon --></svg></div></div></div>
+<button class="m-add"><svg class="ck-ic"><!-- lucide icon --></svg>Add new SKU</button>
+</div></div></div>
+```
+
 ### MobileSheet
 
 Bottom sheet = the mobile dropdown and the mobile dialog. White, top corners `radius-2xl`, grab handle, 16px/700 title, rows at least 48px with the selected one marked by a primary ✓. Opens over the `overlay` scrim; closes on swipe down or scrim tap.
@@ -596,7 +740,7 @@ Bottom sheet = the mobile dropdown and the mobile dialog. White, top corners `ra
 
 ### MobileStatusChip
 
-The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on small screens). Same tones and words as the web Badge table: OK = success, Attention = danger, Partial = warning, Note = info, Pending = muted.
+The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on small screens). Same tones and words as the web Badge table: OK, Completed and Reviewed = success, In progress = primary, Waiting for review = muted, Attention = danger, Partial = warning, Note = info, Pending = muted.
 
 **Code (React, use this in the web apps):**
 
@@ -616,7 +760,7 @@ The mobile form of Badge: 24px pill, 12px/500, sentence case (no uppercase on sm
 
 ### MobileTopBar
 
-Fixed white bar: 44px back/close icon button, equipment name 16px/700 with route name 12px muted below, and on the right the recording pill (`danger-bg`/`danger-fg`, tabular timer) and the **Finish** text button (primary color, 44px tap area). On edit screens the right slot is **Save**. The back arrow only leaves (with a confirm); it never finishes. Under it an optional sub-bar with "8 of 21" and a 6px progress bar.
+Fixed white bar: 44px back/close icon button, equipment name 16px/700 with route name 12px muted below, and on the right the recording pill (`danger-bg`/`danger-fg`, tabular timer) and the **Finish** text button (primary color, 44px tap area). On edit screens the right slot is **Save**; on a form it is **Submit** followed by ⋮ (MobileRecordForm). The back arrow only leaves (with a confirm); it never finishes. Under it an optional sub-bar with "8 of 21" and a 6px progress bar.
 
 **Code (React, use this in the web apps):**
 
@@ -685,7 +829,7 @@ import { Pill } from "@/components/ui/pill";
 
 ### PlacementMap
 
-Where the commit action goes on each kind of screen. Anything that edits saves **top-right** (page SaveBar, drawer header, mobile sheet header, mobile Finish). A dialog that asks a question answers **bottom-right**. A phone **sends** with one full-width button at the bottom of the review screen. Full rules, labels and the list of screens to fix: the "Where actions go" section.
+Where the commit action goes on each kind of screen. Anything that edits saves **top-right** (page SaveBar, drawer header, mobile sheet header, mobile Finish, mobile Submit). A dialog that asks a question answers **bottom-right**. A phone form **submits** top-right too; only the review screen of a voice capture sends with a full-width button at the bottom. Full rules, labels and the list of screens to fix: the "Where actions go" section.
 
 **Reference markup (HTML + components.css):**
 
@@ -696,7 +840,7 @@ Where the commit action goes on each kind of screen. Anything that edits saves *
     <div class="pm-line" style="left:44px;top:14px;width:70px;height:9px;background:var(--foreground)"></div>
     <div class="pm-out" style="left:140px;top:12px;width:34px"></div><div class="pm-btn pm-ring" style="left:180px;top:12px;width:30px"></div>
     <div class="pm-line" style="left:44px;top:44px;width:160px"></div><div class="pm-line" style="left:44px;top:58px;width:140px"></div><div class="pm-line" style="left:44px;top:72px;width:150px"></div><div class="pm-line" style="left:44px;top:86px;width:120px"></div>
-  </div><div class="pm-t">Page that edits</div><div class="pm-s">SaveBar top-right, sticky: Discard · Save. Records: Save draft · Submit.</div></div>
+  </div><div class="pm-t">Page that edits</div><div class="pm-s">SaveBar top-right, sticky: Discard · Save. Records: Save and finish later · Submit.</div></div>
 
   <div class="pm-f"><div class="pm-web"><div class="pm-side"></div>
     <div class="pm-line" style="left:44px;top:14px;width:60px;height:9px;background:var(--foreground)"></div>
@@ -732,9 +876,15 @@ Where the commit action goes on each kind of screen. Anything that edits saves *
   </div><div class="pm-t">Capturing</div><div class="pm-s">Finish top-right. Dock = capture only.</div></div>
 
   <div class="pm-f"><div class="pm-ph"><div class="pm-bar"></div>
+    <div class="pm-line" style="left:8px;top:10px;width:10px"></div><div class="pm-line" style="left:22px;top:10px;width:24px"></div><div class="pm-btn pm-ring" style="left:52px;top:7px;width:28px"></div>
+    <div class="pm-line" style="left:8px;top:40px;width:76px;height:18px;background:var(--success-bg)"></div><div class="pm-line" style="left:8px;top:64px;width:76px;height:18px;background:var(--danger-bg)"></div><div class="pm-line" style="left:8px;top:88px;width:76px;height:18px;background:var(--inset)"></div>
+    <div class="pm-dot" style="left:64px;top:142px"></div>
+  </div><div class="pm-t">Filling a form</div><div class="pm-s">Submit top-right, always visible. Save and finish later in ⋮.</div></div>
+
+  <div class="pm-f"><div class="pm-ph"><div class="pm-bar"></div>
     <div class="pm-line" style="left:8px;top:38px;width:76px"></div><div class="pm-line" style="left:8px;top:52px;width:60px"></div><div class="pm-line" style="left:8px;top:66px;width:70px"></div>
     <div class="pm-out" style="left:8px;top:122px;width:76px;height:14px"></div><div class="pm-btn pm-ring" style="left:8px;top:142px;width:76px;height:16px"></div>
-  </div><div class="pm-t">Review · send</div><div class="pm-s">One full-width primary at the bottom: Send inspection / Submit.</div></div>
+  </div><div class="pm-t">Review · send</div><div class="pm-s">Voice capture only: one full-width primary at the bottom, Send inspection.</div></div>
 </div>
 ```
 
@@ -767,7 +917,7 @@ import { Stepper } from "@/components/ui/stepper";
 
 Where Save lives on every web page that edits something: the page header, top-right, sticky while scrolling (`inspections-v2/SaveBar.tsx` `SaveControls`, `settings/SettingsSaveBar.tsx`).
 
-Order, left to right: status text ("All changes saved" / "3 unsaved changes" / "Draft") → **Discard changes** (outline, only when there are edits) → **Save** (primary, disabled when nothing changed). For records: **Save draft** (outline) → **Submit** (primary).
+Order, left to right: status text ("All changes saved" / "3 unsaved changes" / "In progress") → **Discard changes** (outline, only when there are edits) → **Save** (primary, disabled when nothing changed). For records: **Save and finish later** (outline) → **Submit** (primary).
 
 - One per page. Never a second Save at the bottom or a second bar that appears on scroll.
 - Labels never change per screen: "Save", not "Save hierarchy (3)" — the count goes in the status text.
@@ -819,8 +969,8 @@ import { SaveControls, WithSaveBar } from "@/pages/inspections-v2/SaveBar";
 <div class="ck-savebar">
   <div style="flex:1"><div class="ck-crumb">PO 4512</div><h2>Receiving</h2></div>
   <div class="ck-savebar-actions">
-  <span class="ck-status dirty">Draft</span>
-  <button class="ck-btn ck-btn-outline">Save draft</button>
+  <span class="ck-status dirty">In progress</span>
+  <button class="ck-btn ck-btn-outline">Save and finish later</button>
   <button class="ck-btn ck-btn-primary">Submit</button></div>
 </div>
 </div>
