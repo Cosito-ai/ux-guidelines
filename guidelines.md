@@ -626,7 +626,7 @@ Choosing one item from a short list on mobile (route, equipment, layout): a whit
 One filled record in a list, the same in Goods Movement and Production Formats: white card, `radius-lg`, 12px 14px padding.
 
 - Name on the left, 15px/600; person and time on the right, 12px muted.
-- Below, one line about the record. In Goods Movement the title is chosen in the template and the line says the template. In Production Formats the title is always the format, and each format chooses its line ("Green beans · Flume 2").
+- In Goods Movement the title is chosen in the template and one line below says the template. In Production Formats the card shows only the name of the format, with no line below: no product, no number of readings.
 - A red line only when something is out of range: "2 answers out of range".
 - Last row: status chips on the left (In progress or Completed, then the disposition or the review), record number on the right. An open lot adds a grey chip with its next reading.
 
@@ -642,7 +642,7 @@ One filled record in a list, the same in Goods Movement and Production Formats: 
 
 ```html
 <div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
-<div class="m-rc"><div class="m-rc-h"><b>Wash System</b><span>maria · 9:12 a.m.</span></div><div class="m-rc-l">Green beans · Flume 2 · 2 readings</div>
+<div class="m-rc"><div class="m-rc-h"><b>Wash System</b><span>maria · 9:12 a.m.</span></div>
 <div class="m-rc-f"><span class="m-st m-st-prog">In progress</span><span class="m-st m-st-pend">Next reading 10:12 a.m.</span><span class="m-rc-no">PF-10912</span></div></div>
 <div class="m-rc"><div class="m-rc-h"><b>Pre-Operational Inspection</b><span>maria · 7:47 a.m.</span></div><div class="m-rc-bad">2 answers out of range</div>
 <div class="m-rc-f"><span class="m-st m-st-ok">Completed</span><span class="m-st m-st-pend">Waiting for review</span><span class="m-rc-no">PF-10911</span></div></div>

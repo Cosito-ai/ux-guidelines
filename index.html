@@ -1312,7 +1312,7 @@ Choosing one item from a short list on mobile (route, equipment, layout): a whit
 ```
 </textarea></section><section class="comp" id="c-MobileRecordCard"><div class="ch"><h3>MobileRecordCard</h3><span>One record in a list · red line when something is out of range</span></div><div class="cp">
 <div class="ck-stage"><div class="m-phone"><div class="m-main m-pad">
-<div class="m-rc"><div class="m-rc-h"><b>Wash System</b><span>maria · 9:12 a.m.</span></div><div class="m-rc-l">Green beans · Flume 2 · 2 readings</div>
+<div class="m-rc"><div class="m-rc-h"><b>Wash System</b><span>maria · 9:12 a.m.</span></div>
 <div class="m-rc-f"><span class="m-st m-st-prog">In progress</span><span class="m-st m-st-pend">Next reading 10:12 a.m.</span><span class="m-rc-no">PF-10912</span></div></div>
 <div class="m-rc"><div class="m-rc-h"><b>Pre-Operational Inspection</b><span>maria · 7:47 a.m.</span></div><div class="m-rc-bad">2 answers out of range</div>
 <div class="m-rc-f"><span class="m-st m-st-ok">Completed</span><span class="m-st m-st-pend">Waiting for review</span><span class="m-rc-no">PF-10911</span></div></div>
@@ -1321,13 +1321,13 @@ Choosing one item from a short list on mobile (route, equipment, layout): a whit
 One filled record in a list, the same in Goods Movement and Production Formats: white card, `radius-lg`, 12px 14px padding.
 
 - Name on the left, 15px/600; person and time on the right, 12px muted.
-- Below, one line about the record. In Goods Movement the title is chosen in the template and the line says the template. In Production Formats the title is always the format, and each format chooses its line (&quot;Green beans · Flume 2&quot;).
+- In Goods Movement the title is chosen in the template and one line below says the template. In Production Formats the card shows only the name of the format, with no line below: no product, no number of readings.
 - A red line only when something is out of range: &quot;2 answers out of range&quot;.
 - Last row: status chips on the left (In progress or Completed, then the disposition or the review), record number on the right. An open lot adds a grey chip with its next reading.
 "></div><div class="tools"><button class="tb" data-act="code">View code</button><button class="tb" data-act="copy">Copy for AI</button><span class="ok"></span></div><div class="code" hidden><div class="cl">Phone app</div><pre><code>// Android app (Goods Movement and Production Formats): build it with the app&#x27;s own UI toolkit.
 // Use the HTML below as the reference for look and order, with the kit&#x27;s colors (tokens.json),
 // Poppins and lucide icons.</code></pre><div class="cl">HTML reference</div><pre><code>&lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
-&lt;div class=&quot;m-rc&quot;&gt;&lt;div class=&quot;m-rc-h&quot;&gt;&lt;b&gt;Wash System&lt;/b&gt;&lt;span&gt;maria · 9:12 a.m.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;m-rc-l&quot;&gt;Green beans · Flume 2 · 2 readings&lt;/div&gt;
+&lt;div class=&quot;m-rc&quot;&gt;&lt;div class=&quot;m-rc-h&quot;&gt;&lt;b&gt;Wash System&lt;/b&gt;&lt;span&gt;maria · 9:12 a.m.&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;m-rc-f&quot;&gt;&lt;span class=&quot;m-st m-st-prog&quot;&gt;In progress&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Next reading 10:12 a.m.&lt;/span&gt;&lt;span class=&quot;m-rc-no&quot;&gt;PF-10912&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;m-rc&quot;&gt;&lt;div class=&quot;m-rc-h&quot;&gt;&lt;b&gt;Pre-Operational Inspection&lt;/b&gt;&lt;span&gt;maria · 7:47 a.m.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;m-rc-bad&quot;&gt;2 answers out of range&lt;/div&gt;
 &lt;div class=&quot;m-rc-f&quot;&gt;&lt;span class=&quot;m-st m-st-ok&quot;&gt;Completed&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Waiting for review&lt;/span&gt;&lt;span class=&quot;m-rc-no&quot;&gt;PF-10911&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
@@ -1336,7 +1336,7 @@ One filled record in a list, the same in Goods Movement and Production Formats: 
 One filled record in a list, the same in Goods Movement and Production Formats: white card, `radius-lg`, 12px 14px padding.
 
 - Name on the left, 15px/600; person and time on the right, 12px muted.
-- Below, one line about the record. In Goods Movement the title is chosen in the template and the line says the template. In Production Formats the title is always the format, and each format chooses its line (&quot;Green beans · Flume 2&quot;).
+- In Goods Movement the title is chosen in the template and one line below says the template. In Production Formats the card shows only the name of the format, with no line below: no product, no number of readings.
 - A red line only when something is out of range: &quot;2 answers out of range&quot;.
 - Last row: status chips on the left (In progress or Completed, then the disposition or the review), record number on the right. An open lot adds a grey chip with its next reading.
 
@@ -1352,7 +1352,7 @@ One filled record in a list, the same in Goods Movement and Production Formats: 
 
 ```html
 &lt;div class=&quot;ck-stage&quot;&gt;&lt;div class=&quot;m-phone&quot;&gt;&lt;div class=&quot;m-main m-pad&quot;&gt;
-&lt;div class=&quot;m-rc&quot;&gt;&lt;div class=&quot;m-rc-h&quot;&gt;&lt;b&gt;Wash System&lt;/b&gt;&lt;span&gt;maria · 9:12 a.m.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;m-rc-l&quot;&gt;Green beans · Flume 2 · 2 readings&lt;/div&gt;
+&lt;div class=&quot;m-rc&quot;&gt;&lt;div class=&quot;m-rc-h&quot;&gt;&lt;b&gt;Wash System&lt;/b&gt;&lt;span&gt;maria · 9:12 a.m.&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;m-rc-f&quot;&gt;&lt;span class=&quot;m-st m-st-prog&quot;&gt;In progress&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Next reading 10:12 a.m.&lt;/span&gt;&lt;span class=&quot;m-rc-no&quot;&gt;PF-10912&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;m-rc&quot;&gt;&lt;div class=&quot;m-rc-h&quot;&gt;&lt;b&gt;Pre-Operational Inspection&lt;/b&gt;&lt;span&gt;maria · 7:47 a.m.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;m-rc-bad&quot;&gt;2 answers out of range&lt;/div&gt;
 &lt;div class=&quot;m-rc-f&quot;&gt;&lt;span class=&quot;m-st m-st-ok&quot;&gt;Completed&lt;/span&gt;&lt;span class=&quot;m-st m-st-pend&quot;&gt;Waiting for review&lt;/span&gt;&lt;span class=&quot;m-rc-no&quot;&gt;PF-10911&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
